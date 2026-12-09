@@ -1,0 +1,578 @@
+/* ==========================================================================
+   UI UX design hero
+   ========================================================================== */
+.uiux-hero {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #EFE7E0;
+    position: relative;
+    padding: clamp(2.5rem, 2rem + 4vw, 4rem) 0;
+    background-image: url("../images/uiuxdesign/hero-image2.png");
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-hero__inner {
+    display: grid;
+    max-width: 1920px;
+    min-height: 800px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(1rem, 1rem + 1vw, 1rem);
+    margin-inline: auto;
+    padding: clamp(5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
+}
+
+.uiux-hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* ---------- Heading + paragraph ---------- */
+.uiux-hero__heading {
+    margin: 0;
+    font-size: clamp(2rem, 1.1rem + 2.8vw, 60px);
+    font-weight: 400;
+    line-height: 1.18;
+    color: #000;
+}
+
+.uiux-hero__accent {
+    display: block;
+    font-size: 1.06em;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--brand-red);
+}
+
+.uiux-hero__lead {
+    max-width: 45em;
+    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem);
+    line-height: 1.2;
+    color: #222;
+}
+
+/* ---------- Buttons (stacked, left aligned; primary solid + secondary outline) ---------- */
+.uiux-hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+}
+
+.uiux-hero__btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    line-height: normal;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.2rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: var(--brand-red);
+    color: #D9D9D9;
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    font-weight: 300;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.4s ease;
+}
+
+.uiux-hero__btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-hero__btn:hover,
+.uiux-hero__btn:focus-visible {
+    color: var(--brand-red);
+}
+
+.uiux-hero__btn:hover::before,
+.uiux-hero__btn:focus-visible::before {
+    left: 0;
+}
+
+/* Secondary Outline Pill Button ("View Our Design Work") */
+.uiux-hero__btn--outline {
+    background: transparent;
+    color: var(--brand-red);
+}
+
+.uiux-hero__btn--outline::before {
+    background-color: var(--brand-red);
+}
+
+.uiux-hero__btn--outline:hover,
+.uiux-hero__btn--outline:focus-visible {
+    color: #fff;
+}
+
+/* ---------- Image ---------- */
+.uiux-hero__media {
+    margin: 0;
+    width: 100%;
+}
+
+.uiux-hero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    -webkit-user-drag: none;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-hero.js-anim .uiux-hero__text,
+.uiux-hero.js-anim .uiux-hero__actions,
+.uiux-hero.js-anim .uiux-hero__media {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiux-hero.js-anim .uiux-hero__actions {
+    transition-delay: 0.2s;
+}
+
+.uiux-hero.js-anim .uiux-hero__media {
+    transform: translateY(3rem);
+    transition-delay: 0.35s;
+}
+
+.uiux-hero.js-anim.is-visible .uiux-hero__text,
+.uiux-hero.js-anim.is-visible .uiux-hero__actions,
+.uiux-hero.js-anim.is-visible .uiux-hero__media {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Large Screens ---------- */
+@media (min-width: 1200px) {
+    .uiux-hero__media {
+        margin-right: calc(var(--gutter) * -0.65);
+    }
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 1199.98px) {
+    .uiux-hero {
+        padding: clamp(2.5rem, 2rem + 4vw, 5rem) 0;
+    }
+
+    .uiux-hero__inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .uiux-hero__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .uiux-hero__content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .uiux-hero__lead {
+        margin-inline: auto;
+    }
+
+    .uiux-hero__actions {
+        align-items: center;
+    }
+
+    .uiux-hero__media {
+        max-width: 680px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .uiux-hero__btn {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .uiux-hero__media {
+        width: 106%;
+        max-width: none;
+        margin-inline: -3%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-hero.js-anim .uiux-hero__text,
+    .uiux-hero.js-anim .uiux-hero__actions,
+    .uiux-hero.js-anim .uiux-hero__media {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   UI UX design hero
+   ========================================================================== */
+
+/* ==========================================================================
+   UI UX design services (Accordion + Owl Carousel)
+   ========================================================================== */
+.uiux-services {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #EFE7E0;
+    --card-height: clamp(390px, 34vw, 400px);
+    --card-collapsed-w: clamp(112px, 10.5vw, 180px);
+    --card-expanded-w: clamp(275px, 24vw, 320px);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-services__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header + Custom Arrows ---------- */
+.uiux-services__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.uiux-services__intro {
+    max-width: 820px;
+}
+
+.uiux-services__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.1rem + 2.2vw, 44px);
+    font-weight: 400;
+    line-height: 1.22;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.uiux-services__accent {
+    /* Make sure this font is loaded on the page (Google Fonts etc.) */
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.14em;
+    font-style: italic;
+    font-weight: 500;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-services__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.48;
+    color: #1f1f1f;
+}
+
+.uiux-services__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+    padding-bottom: 0.25rem;
+}
+
+.uiux-services__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-services__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.uiux-services__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+.uiux-services__arrow:focus-visible,
+.uiux-services__card:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 3px;
+}
+
+/* ---------- Slider Wrapper ----------
+   Starts exactly at the heading's left edge (inside the padded .inner)
+   and bleeds to the right edge of the viewport. No 100vw on the left,
+   so there's no scrollbar-width offset. The section's overflow:hidden
+   clips anything past the viewport. */
+.uiux-services__slider-wrap {
+    margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - 1920px) / 2)));
+}
+
+.uiux-services__carousel .owl-stage {
+    display: flex;
+    align-items: stretch;
+    width: max-content !important;
+    will-change: transform;
+}
+
+.uiux-services__carousel .owl-item {
+    flex-shrink: 0;
+}
+
+/* Used by JS while Owl re-measures card widths */
+.uiux-services.is-measuring .uiux-services__card,
+.uiux-services.is-measuring .uiux-services__card-bg,
+.uiux-services.is-measuring .uiux-services__card::after,
+.uiux-services.is-measuring .uiux-services__card-desc {
+    transition: none !important;
+}
+
+/* ---------- Individual Service Card ---------- */
+.uiux-services__card {
+    position: relative;
+    width: var(--card-collapsed-w);
+    height: var(--card-height);
+    border: 1px solid var(--brand-red);
+    border-radius: 15px;
+    background: #fff;
+    overflow: hidden;
+    cursor: pointer;
+    will-change: width;
+    transition:
+        width 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+        background-color 0.45s ease,
+        border-color 0.45s ease;
+}
+
+.uiux-services__card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+        opacity 0.5s ease,
+        transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+}
+
+.uiux-services__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    /* background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.08) 0%,
+            rgba(0, 0, 0, 0.45) 52%,
+            rgba(0, 0, 0, 0.86) 100%); */
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+/* ---------- Collapsed Vertical Title State ---------- */
+.uiux-services__card-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.uiux-services__card-title {
+    margin: 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    margin-block: auto 0.75rem;
+    font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.18rem);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    color: var(--brand-red);
+    text-transform: uppercase;
+    max-height: 78%;
+    transition: color 0.35s ease;
+}
+
+.uiux-services__card-desc {
+    margin: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(10px);
+    font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.92);
+    transition:
+        max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.4s ease 0.12s,
+        transform 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.12s,
+        margin-top 0.4s ease;
+}
+
+/* ---------- Expanded / Active Card State ---------- */
+.uiux-services__card.is-active {
+    width: var(--card-expanded-w);
+    background: #232323;
+}
+
+.uiux-services__card.is-active .uiux-services__card-bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.uiux-services__card.is-active::after {
+    opacity: 1;
+}
+
+.uiux-services__card.is-active .uiux-services__card-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    align-self: flex-start;
+    margin-block: 0;
+    max-height: none;
+    font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+    color: #fff;
+}
+
+.uiux-services__card.is-active .uiux-services__card-desc {
+    margin-top: 0.75rem;
+    max-height: 160px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-services.js-anim .uiux-services__header,
+.uiux-services.js-anim .uiux-services__slider-wrap {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiux-services.js-anim .uiux-services__slider-wrap {
+    transition-delay: 0.2s;
+}
+
+.uiux-services.js-anim.is-visible .uiux-services__header,
+.uiux-services.js-anim.is-visible .uiux-services__slider-wrap {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-services__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .uiux-services__nav {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .uiux-services {
+        --card-height: 410px;
+        --card-collapsed-w: 84vw;
+        --card-expanded-w: 84vw;
+    }
+
+    /* Full-bleed slider so the centered card is centered on the real screen,
+       with a peek of the previous / next card on both sides */
+    .uiux-services__slider-wrap {
+        margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .uiux-services__card {
+        background: #232323;
+    }
+
+    .uiux-services__card .uiux-services__card-bg,
+    .uiux-services__card::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .uiux-services__card .uiux-services__card-title {
+        writing-mode: horizontal-tb;
+        transform: none;
+        align-self: flex-start;
+        margin-block: 0;
+        max-height: none;
+        font-size: 1.2rem;
+        color: #fff;
+    }
+
+    .uiux-services__card .uiux-services__card-desc {
+        margin-top: 0.75rem;
+        max-height: 160px;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-services__card,
+    .uiux-services__card-bg,
+    .uiux-services__card::after,
+    .uiux-services__card-desc,
+    .uiux-services__arrow {
+        /* transition: none; */
+    }
+
+    .uiux-services.js-anim .uiux-services__header,
+    .uiux-services.js-anim .uiux-services__slider-wrap {
+        /* opacity: 1; */
+        /* transform: none; */
+        /* transition: none; */
+    }
+}
+
+/* ==========================================================================
+   UI UX design services
+   ========================================================================== */
