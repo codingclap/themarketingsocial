@@ -7,7 +7,7 @@
     --bg: #EFE7E0;
     position: relative;
     padding: clamp(2.5rem, 2rem + 4vw, 4rem) 0;
-    background-image: url("../images/uiuxdesign/hero-image2.png");
+    background-image: url("../images/uiuxdesign/image-2.jpeg");
     background-position: top;
     background-size: cover;
     background-repeat: no-repeat;
@@ -15,15 +15,25 @@
     overflow: hidden;
 }
 
+.uiux-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(241, 232, 224, 0) 0%, #F1E8E0 98%);
+    z-index: 1;
+}
+
 .uiux-hero__inner {
     display: grid;
     max-width: 1920px;
-    min-height: 800px;
+    min-height: 1000px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(1rem, 1rem + 1vw, 1rem);
     margin-inline: auto;
-    padding: clamp(5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
+    background: linear-gradient(113.14deg, #F1E8E0 21.9%, rgba(241, 232, 224, 0) 66%);
+    padding: clamp(10rem, 8vw, 5rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
 }
 
 .uiux-hero__content {
