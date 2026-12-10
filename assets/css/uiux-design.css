@@ -580,7 +580,7 @@
 
 @media (max-width: 650px) {
     .uiux-services {
-        --card-height: 410px;
+        --card-height: 380px;
         --card-collapsed-w: 72vw;
         --card-expanded-w: 72vw;
     }
@@ -588,7 +588,7 @@
 
 @media (max-width: 500px) {
     .uiux-services {
-        --card-height: 410px;
+        --card-height: 360px;
         --card-collapsed-w: 78vw;
         --card-expanded-w: 78vw;
     }
@@ -824,7 +824,7 @@
 @media (max-width: 767.98px) {
     .uiux-capabilities {
         --card-w: 82vw;
-        --card-h: 320px;
+        --card-h: 280px;
     }
 }
 
