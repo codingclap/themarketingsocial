@@ -90,7 +90,7 @@
     gap: 0.8rem;
     width: fit-content;
     line-height: normal;
-    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.2rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
     border: 1px solid var(--brand-red);
     border-radius: 999px;
     background: var(--brand-red);
@@ -332,7 +332,9 @@
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
-
+.uiux-services__arrow svg{
+    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
+}
 .uiux-services__arrow--prev:hover {
     transform: translateX(-4px);
 }
@@ -695,7 +697,9 @@
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
-
+.uiux-capabilities__arrow svg{
+    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
+}
 .uiux-capabilities__arrow--prev:hover {
     transform: translateX(-4px);
 }
@@ -983,7 +987,7 @@
     -webkit-backdrop-filter: blur(6px);
     color: #fff;
     font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1rem);
-    line-height:normal;
+    line-height: normal;
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.4s ease, border-color 0.4s ease;
@@ -1027,7 +1031,7 @@
     gap: 0.8rem;
     width: fit-content;
     line-height: normal;
-    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.15rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
     border: 1px solid var(--brand-red);
     border-radius: 999px;
     background: var(--brand-red);
@@ -1179,7 +1183,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.2rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
     border-radius: 999px;
     background: var(--brand-red);
     color: #fff;
@@ -1244,12 +1247,16 @@
     }
 
     .uiux-portfolio__card-btn {
-        padding: 0.70rem 1rem;
+        padding: 0.55rem 1rem;
     }
 
     .uiux-portfolio__filters {
         margin-inline: calc(var(--gutter) * -1);
         padding-inline: var(--gutter);
+    }
+
+    .uiux-portfolio__filter { 
+        padding: 0.55rem 1.45rem;
     }
 }
 
