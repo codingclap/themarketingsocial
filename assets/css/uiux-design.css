@@ -307,7 +307,7 @@
 
 .uiux-services__lead {
     max-width: 56em;
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: #000;
@@ -670,7 +670,7 @@
 
 .uiux-capabilities__lead {
     max-width: 52em;
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.48;
     color: rgba(255, 255, 255, 0.9);
@@ -888,7 +888,7 @@
 
 .uiux-portfolio__lead {
     max-width: 50em;
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: #000;
