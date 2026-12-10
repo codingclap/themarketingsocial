@@ -7,7 +7,7 @@
     --bg: #F1E8E0;
     position: relative;
     padding: clamp(2.5rem, 2rem + 4vw, 4rem) 0;
-    background-image: url("../images/uiuxdesign/image-2.jpeg");
+    background-image: url("../images/uiuxdesign/hero-image.webp");
     background-position: top;
     background-size: cover;
     background-repeat: no-repeat;
@@ -57,9 +57,9 @@
 
 .uiux-hero__accent {
     display: block;
-    font-size: 1.06em;
+    font-size: 1.1em;
     font-style: italic;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1.2;
     color: var(--brand-red);
 }
@@ -289,7 +289,7 @@
 .uiux-services__heading {
     margin: 0;
     max-width: 30em;
-    font-size: clamp(1.75rem, 1.1rem + 2.2vw, 44px);
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
     font-weight: 400;
     line-height: 1.2;
     color: #000;
@@ -297,11 +297,10 @@
 }
 
 .uiux-services__accent {
-    /* Make sure this font is loaded on the page (Google Fonts etc.) */
-    font-family: 'Playfair Display', Georgia, serif;
     font-size: 1.2em;
+    line-height: 1;
     font-style: italic;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: none;
     color: var(--brand-red);
 }
@@ -440,7 +439,7 @@
     transform: rotate(180deg);
     align-self: center;
     /* margin-block: auto 0.75rem; */
-    font-size: clamp(1rem, 1rem + 0.35vw, 1.58rem);
+    font-size: clamp(1rem, 1rem + 0.40vw, 1.58rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.02em;
@@ -487,7 +486,7 @@
     align-self: flex-start;
     margin-block: 0;
     max-height: none;
-    font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+    font-size: clamp(1.20rem, 1rem + 0.45vw, 1.4rem);
     color: #F9F9F9;
 }
 
@@ -586,6 +585,7 @@
         --card-expanded-w: 72vw;
     }
 }
+
 @media (max-width: 500px) {
     .uiux-services {
         --card-height: 410px;
@@ -593,6 +593,7 @@
         --card-expanded-w: 78vw;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
 
     .uiux-services__card,
@@ -613,4 +614,231 @@
 
 /* ==========================================================================
    UI UX design services
+   ========================================================================== */
+
+/* ==========================================================================
+   UI UX design capabilities (Owl Carousel)
+   ========================================================================== */
+.uiux-capabilities {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F3F3F3;
+    --card-w: clamp(275px, 21.5vw, 310px);
+    --card-h: clamp(325px, 25vw, 300px);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--brand-red);
+    color: #fff;
+    overflow: hidden;
+}
+
+.uiux-capabilities__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header + Custom Arrows ---------- */
+.uiux-capabilities__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+}
+
+.uiux-capabilities__intro {
+    max-width: 760px;
+}
+
+.uiux-capabilities__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.uiux-capabilities__accent {
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1;
+    font-weight: 400;
+    text-transform: none;
+    color: #fff;
+}
+
+.uiux-capabilities__lead {
+    max-width: 52em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.uiux-capabilities__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+    padding-bottom: 0.25rem;
+}
+
+.uiux-capabilities__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-capabilities__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.uiux-capabilities__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+/* ---------- Slider Wrapper: Left-Aligned with Header + Right Bleed ---------- */
+.uiux-capabilities__slider-wrap {
+    width: 100%;
+    overflow: visible;
+    /* Top: -20px (keeps hover lift visible), Right: -100vw (bleeds to viewport edge), Bottom: -20px, Left: 0 (clips at heading edge) */
+    clip-path: inset(-20px -100vw -20px 0);
+}
+
+.uiux-capabilities__carousel .owl-stage-outer {
+    overflow: visible;
+}
+
+.uiux-capabilities__carousel .owl-stage {
+    display: flex;
+    align-items: stretch;
+    width: max-content !important;
+    will-change: transform;
+}
+
+.uiux-capabilities__carousel .owl-item {
+    flex-shrink: 0;
+}
+
+/* ---------- Individual Capability Card ---------- */
+.uiux-capabilities__card {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    padding: clamp(1.5rem, 1.25rem + 0.8vw, 2.1rem);
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--brand-red);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+}
+
+.uiux-capabilities__card:hover {
+    transform: translateY(-4px);
+}
+
+/* Oversized faded step number ("01", "02", ...) behind the heading */
+.uiux-capabilities__num {
+    position: absolute;
+    top: clamp(0.85rem, 0.6rem + 0.7vw, 1.35rem);
+    left: clamp(1.35rem, 1.1rem + 0.8vw, 1.95rem);
+    z-index: 1;
+    font-size: clamp(8rem, 4rem + 8vw, 10rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--brand-red); 
+    background: linear-gradient(180deg, #6D2732 0%, rgba(109, 39, 50, 0) 58.86%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent; 
+    opacity: 0.2;
+    pointer-events: none;
+    user-select: none;
+}
+
+.uiux-capabilities__card-body {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(4.4rem, 3.8rem + 1.8vw, 5.75rem);
+}
+
+.uiux-capabilities__card-title {
+    margin: 0;
+    font-size: clamp(1.20rem, 1rem + 0.45vw, 1.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.uiux-capabilities__card-desc {
+    margin: clamp(0.65rem, 0.5rem + 0.4vw, 0.9rem) 0 0;
+    font-size: clamp(0.85rem, 0.8rem + 0.22vw, 0.96rem);
+    line-height: 1.2;
+    font-weight: 300;
+    color: var(--brand-red);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-capabilities.js-anim .uiux-capabilities__header,
+.uiux-capabilities.js-anim .uiux-capabilities__slider-wrap {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiux-capabilities.js-anim .uiux-capabilities__slider-wrap {
+    transition-delay: 0.2s;
+}
+
+.uiux-capabilities.js-anim.is-visible .uiux-capabilities__header,
+.uiux-capabilities.js-anim.is-visible .uiux-capabilities__slider-wrap {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-capabilities__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .uiux-capabilities__nav {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .uiux-capabilities {
+        --card-w: 82vw;
+        --card-h: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-capabilities__card,
+    .uiux-capabilities.js-anim .uiux-capabilities__header,
+    .uiux-capabilities.js-anim .uiux-capabilities__slider-wrap {
+        /* opacity: 1;
+        transform: none;
+        transition: none; */
+    }
+}
+
+/* ==========================================================================
+   UI UX design capabilities
    ========================================================================== */
