@@ -263,7 +263,7 @@
     --bg: #F1E8E0;
     --card-height: clamp(360px, 27vw, 380px);
     --card-collapsed-w: clamp(112px, 10.5vw, 150px);
-    --card-expanded-w: clamp(330px, 24vw, 330px);
+    --card-expanded-w: clamp(330px, 24vw, 350px);
     padding: clamp(3rem, 1rem + 2vw, 3rem) 0 clamp(3.5rem, 3rem + 4vw, 6rem) 0;
     background: var(--bg);
     color: #000;
