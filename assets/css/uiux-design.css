@@ -4,7 +4,7 @@
 .uiux-hero {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
-    --bg: #EFE7E0;
+    --bg: #F1E8E0;
     position: relative;
     padding: clamp(2.5rem, 2rem + 4vw, 4rem) 0;
     background-image: url("../images/uiuxdesign/image-2.jpeg");
@@ -18,8 +18,9 @@
 .uiux-hero::before {
     content: "";
     position: absolute;
-    inset: 0;
     bottom: 0;
+    height: 50%;
+    width: 100%;
     background: linear-gradient(180deg, rgba(241, 232, 224, 0) 0%, #F1E8E0 98%);
     z-index: 1;
 }
@@ -27,13 +28,13 @@
 .uiux-hero__inner {
     display: grid;
     max-width: 1920px;
-    min-height: 1000px;
+    min-height: 880px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: start;
     gap: clamp(1rem, 1rem + 1vw, 1rem);
     margin-inline: auto;
     background: linear-gradient(113.14deg, #F1E8E0 21.9%, rgba(241, 232, 224, 0) 66%);
-    padding: clamp(10rem, 8vw, 5rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
+    padding: clamp(8rem, 8vw, 5rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
 }
 
 .uiux-hero__content {
@@ -50,7 +51,7 @@
     margin: 0;
     font-size: clamp(2rem, 1.1rem + 2.8vw, 60px);
     font-weight: 400;
-    line-height: 1.18;
+    line-height: 1.2;
     color: #000;
 }
 
@@ -59,7 +60,7 @@
     font-size: 1.06em;
     font-style: italic;
     font-weight: 500;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--brand-red);
 }
 
@@ -199,6 +200,11 @@
 @media (max-width: 991.98px) {
     .uiux-hero__inner {
         grid-template-columns: 1fr;
+        padding: clamp(5rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem) 0 clamp(1.25rem, 5vw, 5rem);
+    }
+
+    .uiux-hero::before {
+        height: 35%;
     }
 
     .uiux-hero__content {
@@ -254,11 +260,11 @@
 .uiux-services {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
-    --bg: #EFE7E0;
-    --card-height: clamp(390px, 34vw, 400px);
-    --card-collapsed-w: clamp(112px, 10.5vw, 180px);
-    --card-expanded-w: clamp(275px, 24vw, 320px);
-    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    --bg: #F1E8E0;
+    --card-height: clamp(360px, 27vw, 380px);
+    --card-collapsed-w: clamp(112px, 10.5vw, 150px);
+    --card-expanded-w: clamp(330px, 24vw, 330px);
+    padding: clamp(3rem, 1rem + 2vw, 3rem) 0 clamp(3.5rem, 3rem + 4vw, 6rem) 0;
     background: var(--bg);
     color: #000;
     overflow: hidden;
@@ -279,15 +285,13 @@
     margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
 }
 
-.uiux-services__intro {
-    max-width: 820px;
-}
 
 .uiux-services__heading {
     margin: 0;
+    max-width: 30em;
     font-size: clamp(1.75rem, 1.1rem + 2.2vw, 44px);
     font-weight: 400;
-    line-height: 1.22;
+    line-height: 1.2;
     color: #000;
     text-transform: uppercase;
 }
@@ -295,7 +299,7 @@
 .uiux-services__accent {
     /* Make sure this font is loaded on the page (Google Fonts etc.) */
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.14em;
+    font-size: 1.2em;
     font-style: italic;
     font-weight: 500;
     text-transform: none;
@@ -306,8 +310,8 @@
     max-width: 56em;
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
-    line-height: 1.48;
-    color: #1f1f1f;
+    line-height: 1.2;
+    color: #000;
 }
 
 .uiux-services__nav {
@@ -424,7 +428,7 @@
     z-index: 2;
     width: 100%;
     height: 100%;
-    padding: 1.5rem 1.35rem;
+    padding: 1.5rem 1.35rem 1.5rem 1.35rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -435,10 +439,10 @@
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     align-self: center;
-    margin-block: auto 0.75rem;
-    font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.18rem);
+    /* margin-block: auto 0.75rem; */
+    font-size: clamp(1rem, 1rem + 0.35vw, 1.58rem);
     font-weight: 700;
-    line-height: 1.28;
+    line-height: 1.2;
     letter-spacing: 0.02em;
     color: var(--brand-red);
     text-transform: uppercase;
@@ -452,9 +456,9 @@
     opacity: 0;
     overflow: hidden;
     transform: translateY(10px);
-    font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    line-height: 1.2;
+    color: #F9F9F9;
     transition:
         max-height 0.5s cubic-bezier(0.25, 1, 0.5, 1),
         opacity 0.4s ease 0.12s,
@@ -484,7 +488,7 @@
     margin-block: 0;
     max-height: none;
     font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
-    color: #fff;
+    color: #F9F9F9;
 }
 
 .uiux-services__card.is-active .uiux-services__card-desc {
@@ -513,6 +517,16 @@
 }
 
 /* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 1199.98px) {
+    .uiux-services__heading {
+        max-width: 50em;
+    }
+
+    .uiux-services__lead {
+        max-width: 50em;
+    }
+}
+
 @media (max-width: 991.98px) {
     .uiux-services__header {
         flex-direction: column;
@@ -527,8 +541,8 @@
 @media (max-width: 767.98px) {
     .uiux-services {
         --card-height: 410px;
-        --card-collapsed-w: 84vw;
-        --card-expanded-w: 84vw;
+        --card-collapsed-w: 55vw;
+        --card-expanded-w: 55vw;
     }
 
     /* Full-bleed slider so the centered card is centered on the real screen,
@@ -565,6 +579,20 @@
     }
 }
 
+@media (max-width: 650px) {
+    .uiux-services {
+        --card-height: 410px;
+        --card-collapsed-w: 72vw;
+        --card-expanded-w: 72vw;
+    }
+}
+@media (max-width: 500px) {
+    .uiux-services {
+        --card-height: 410px;
+        --card-collapsed-w: 78vw;
+        --card-expanded-w: 78vw;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
 
     .uiux-services__card,
