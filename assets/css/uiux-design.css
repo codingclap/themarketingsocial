@@ -733,7 +733,7 @@
     width: var(--card-w);
     height: var(--card-h);
     padding: clamp(1.5rem, 1.25rem + 0.8vw, 2.1rem);
-    border-radius: 16px;
+    border-radius: 15px;
     background: var(--bg);
     color: var(--brand-red);
     overflow: hidden;
@@ -756,12 +756,12 @@
     font-weight: 700;
     line-height: 0.88;
     letter-spacing: -0.03em;
-    color: var(--brand-red); 
+    color: var(--brand-red);
     background: linear-gradient(180deg, #6D2732 0%, rgba(109, 39, 50, 0) 58.86%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-fill-color: transparent; 
+    text-fill-color: transparent;
     opacity: 0.2;
     pointer-events: none;
     user-select: none;
@@ -842,3 +842,447 @@
 /* ==========================================================================
    UI UX design capabilities
    ========================================================================== */
+
+/* ==========================================================================
+   UI UX design portfolio (Filter Tabs + Owl Carousel)
+   ========================================================================== */
+.uiux-portfolio {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --card-w: clamp(300px, 41vw, 638px);
+    --card-h: clamp(320px, 35vw, 509px);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-portfolio__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header ---------- */
+.uiux-portfolio__header {
+    margin-bottom: clamp(1.5rem, 1.15rem + 1.2vw, 2.15rem);
+}
+
+.uiux-portfolio__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.uiux-portfolio__accent {
+    font-size: 1.2em;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-portfolio__lead {
+    max-width: 50em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #000;
+}
+
+/* ---------- Filter Pills (Matches .uiux-hero__btn--outline Slide Fill) ---------- */
+.uiux-portfolio__filters {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.62rem;
+    margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+}
+
+.uiux-portfolio__filter {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.62rem 1.55rem;
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand-red);
+    font-size: clamp(0.85rem, 0.8rem + 0.2vw, 0.95rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.uiux-portfolio__filters::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.uiux-portfolio__filter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-portfolio__filter:hover,
+.uiux-portfolio__filter:focus-visible {
+    color: #fff;
+}
+
+.uiux-portfolio__filter:hover::before,
+.uiux-portfolio__filter:focus-visible::before {
+    left: 0;
+}
+
+.uiux-portfolio__filter.is-active {
+    background: var(--brand-red);
+    color: #fff;
+}
+
+.uiux-portfolio__filter.is-active::before {
+    left: 0;
+}
+
+/* ---------- Card Glass Pill Button ("View case study") ---------- */
+.uiux-portfolio__card-btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.83rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.9rem);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.uiux-portfolio__card-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-portfolio__card-btn:hover,
+.uiux-portfolio__card-btn:focus-visible {
+    border-color: #fff;
+    color: var(--brand-red);
+}
+
+.uiux-portfolio__card-btn:hover::before,
+.uiux-portfolio__card-btn:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Bottom Primary CTA (Matches .uiux-hero__btn Solid Fill) ---------- */
+.uiux-portfolio__footer {
+    margin-top: clamp(2rem, 1.6rem + 1.4vw, 2.85rem);
+}
+
+.uiux-portfolio__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: fit-content;
+    line-height: normal;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.15rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: var(--brand-red);
+    color: #fff;
+    font-size: clamp(0.85rem, 0.8rem + 0.25vw, 0.98rem);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.4s ease;
+}
+
+.uiux-portfolio__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-portfolio__cta:hover,
+.uiux-portfolio__cta:focus-visible {
+    color: var(--brand-red);
+}
+
+.uiux-portfolio__cta:hover::before,
+.uiux-portfolio__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Slider Wrapper: Left-Aligned with Header + Bleeds Right ---------- */
+.uiux-portfolio__slider-wrap {
+    width: 100%;
+    overflow: visible;
+    clip-path: inset(-20px -100vw -20px 0);
+}
+
+.uiux-portfolio__carousel .owl-stage-outer {
+    overflow: visible;
+}
+
+.uiux-portfolio__carousel .owl-stage {
+    display: flex;
+    align-items: stretch;
+    width: max-content !important;
+    will-change: transform;
+}
+
+.uiux-portfolio__carousel .owl-item {
+    flex-shrink: 0;
+}
+
+/* ---------- Individual Portfolio Card ---------- */
+.uiux-portfolio__card {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.uiux-portfolio__card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+}
+
+.uiux-portfolio__card:hover .uiux-portfolio__card-bg {
+    transform: scale(1.04);
+}
+
+.uiux-portfolio__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.uiux-portfolio__card-body {
+    position: relative;
+    z-index: 2;
+    padding: clamp(1.35rem, 1.1rem + 0.9vw, 2rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.uiux-portfolio__card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.uiux-portfolio__card-tag {
+    font-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.88rem);
+    line-height: 1.2;
+    color: #ADADAD;
+}
+
+.uiux-portfolio__card-title {
+    margin: 0;
+    font-size: clamp(1.15rem, 1rem + 0.55vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.uiux-portfolio__card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.83rem 1.4rem;
+    border: 1px solid #FFFFFF;
+    border-radius: 33px;
+    background: rgba(255, 255, 255, 0);
+    color: #fff;
+    font-size: clamp(0.88rem, 0.76rem + 0.15vw, 1rem);
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.uiux-portfolio__card-btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--brand-red);
+}
+
+/* ---------- Bottom CTA ---------- */
+.uiux-portfolio__footer {
+    margin-top: clamp(2rem, 1.6rem + 1.4vw, 2.85rem);
+}
+
+.uiux-portfolio__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 1.2rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border-radius: 999px;
+    background: var(--brand-red);
+    color: #fff;
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    line-height: normal;
+    text-decoration: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-portfolio__cta:hover {
+    /* opacity: 0.92;
+    transform: translateY(-2px); */
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-portfolio.js-anim .uiux-portfolio__header,
+.uiux-portfolio.js-anim .uiux-portfolio__filters,
+.uiux-portfolio.js-anim .uiux-portfolio__slider-wrap,
+.uiux-portfolio.js-anim .uiux-portfolio__footer {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uiux-portfolio.js-anim .uiux-portfolio__filters {
+    transition-delay: 0.1s;
+}
+
+.uiux-portfolio.js-anim .uiux-portfolio__slider-wrap {
+    transition-delay: 0.2s;
+}
+
+.uiux-portfolio.js-anim .uiux-portfolio__footer {
+    transition-delay: 0.3s;
+}
+
+.uiux-portfolio.js-anim.is-visible .uiux-portfolio__header,
+.uiux-portfolio.js-anim.is-visible .uiux-portfolio__filters,
+.uiux-portfolio.js-anim.is-visible .uiux-portfolio__slider-wrap,
+.uiux-portfolio.js-anim.is-visible .uiux-portfolio__footer {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 1024px) {
+    .uiux-portfolio {
+        --card-w: 460px;
+        --card-h: 400px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .uiux-portfolio {
+        --card-w: 460px;
+        --card-h: 400px;
+    }
+
+    .uiux-portfolio__card-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .uiux-portfolio__card-btn {
+        padding: 0.70rem 1rem;
+    }
+
+    .uiux-portfolio__filters {
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+    }
+}
+
+@media (max-width: 500px) {
+    .uiux-portfolio {
+        --card-w: 330px;
+        --card-h: 280px;
+    }
+}
+
+@media (max-width: 330px) {
+    .uiux-portfolio {
+        --card-w: 280px;
+        --card-h: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-portfolio__card-bg,
+    .uiux-portfolio__card-btn,
+    .uiux-portfolio__cta,
+    .uiux-portfolio.js-anim .uiux-portfolio__header,
+    .uiux-portfolio.js-anim .uiux-portfolio__filters,
+    .uiux-portfolio.js-anim .uiux-portfolio__slider-wrap,
+    .uiux-portfolio.js-anim .uiux-portfolio__footer {
+        /* opacity: 1;
+        transform: none;
+        transition: none; */
+    }
+}
+
+/* ==========================================================================
+   UI UX design portfolio
+   ========================================================================== */
+F
