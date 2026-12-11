@@ -1686,6 +1686,36 @@
 
     <script>
         jQuery(function ($) {
+            const $section = $('.uiux-redesign');
+            if (!$section.length) return;
+
+            const $compare = $section.find('.uiux-redesign__compare');
+            const $range = $section.find('.uiux-redesign__range');
+
+            function updatePosition(value) {
+                const clamped = Math.max(0, Math.min(100, Number(value)));
+                $compare[0].style.setProperty('--pos', clamped + '%');
+            }
+
+            // Set initial split position from data-initial (76%)
+            updatePosition($compare.data('initial') || 76);
+
+            $range.on('input change', function () {
+                updatePosition(this.value);
+            });
+
+            $range.on('mousedown touchstart', function () {
+                $compare.addClass('is-dragging');
+            });
+
+            $(window).on('mouseup touchend touchcancel', function () {
+                $compare.removeClass('is-dragging');
+            });
+        });
+    </script>
+
+    <script>
+        jQuery(function ($) {
             const $section = $('.uiux-responsive');
             if (!$section.length) return;
 
