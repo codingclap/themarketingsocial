@@ -2096,13 +2096,10 @@
 
 /* ---------- Taupe Interactive Band ---------- */
 .uiux-process__band {
-   display: flex;
-    align-items: center;
-    min-height: calc(100vh - 100px); /* Fills viewport below the 100px top offset */
     padding: clamp(3.5rem, 3rem + 3.5vw, 5.5rem) 0;
     background: var(--taupe-bg);
 }
- 
+
 .uiux-process__stage {
     display: grid;
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
