@@ -1998,7 +1998,7 @@
    ========================================================================== */
 
 /* ==========================================================================
-   Our UI UX design process (Synchronized 8-Step Number/Text + Right Owl Slider)
+   Our UI UX design process (GSAP ScrollTrigger Vertical Stack + Synced Text)
    ========================================================================== */
 .uiux-process {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -2080,6 +2080,12 @@
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+.uiux-process__arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+    pointer-events: none;
+}
+
 .uiux-process__arrow--prev:hover {
     transform: translateX(-4px);
 }
@@ -2090,10 +2096,13 @@
 
 /* ---------- Taupe Interactive Band ---------- */
 .uiux-process__band {
+   display: flex;
+    align-items: center;
+    min-height: calc(100vh - 100px); /* Fills viewport below the 100px top offset */
     padding: clamp(3.5rem, 3rem + 3.5vw, 5.5rem) 0;
     background: var(--taupe-bg);
 }
-
+ 
 .uiux-process__stage {
     display: grid;
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
@@ -2160,7 +2169,7 @@
     color: rgba(255, 255, 255, 0.86);
 }
 
-/* ---------- Right Column: Owl Carousel Stage ---------- */
+/* ---------- Right Column: Vertical Stacked Image Stage ---------- */
 .uiux-process__media {
     width: 100%;
     min-width: 0;
@@ -2169,13 +2178,28 @@
     isolation: isolate;
 }
 
-.uiux-process__slide {
-    direction: ltr;
-    margin: 0;
+.uiux-process__slides {
+    position: relative;
     width: 100%;
-    aspect-ratio: auto;
+    aspect-ratio: 960 / 680;
     border-radius: var(--radius);
     overflow: hidden;
+}
+
+.uiux-process__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    will-change: transform;
+}
+
+.uiux-process__slide:first-child {
+    position: relative;
+    z-index: 1;
 }
 
 .uiux-process__slide img {
@@ -2184,39 +2208,6 @@
     height: 100%;
     object-fit: cover;
     -webkit-user-drag: none;
-}
-
-/* Smooth fade/up slide transition */
-@keyframes uiux-proc-in {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes uiux-proc-out {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    to {
-        opacity: 0;
-        transform: translateY(-18px);
-    }
-}
-
-.uiux-process .owl-carousel .uiux-proc-in {
-    animation: uiux-proc-in 0.65s var(--ease) both;
-}
-
-.uiux-process .owl-carousel .uiux-proc-out {
-    animation: uiux-proc-out 0.65s var(--ease) both;
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -2268,24 +2259,9 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    /* .uiux-process__step.is-active,
-    .uiux-process .owl-carousel .uiux-proc-in,
-    .uiux-process .owl-carousel .uiux-proc-out,
-    .uiux-process.js-anim .uiux-process__header,
-    .uiux-process.js-anim .uiux-process__info,
-    .uiux-process.js-anim .uiux-process__media {
-        animation: none;
-        opacity: 1;
-        transform: none;
-        transition: none;
-    } */
-}
-
 /* ==========================================================================
    Our UI UX design process
    ========================================================================== */
-
 
 /* ==========================================================================
    UI UX Redesign Services (Before/After Slider + Continuous Marquee)

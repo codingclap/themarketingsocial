@@ -918,7 +918,7 @@
                         <div class="uiux-process__step" data-step="1">
                             <span class="uiux-process__num" data-fontfamily="Helventica-Bold">02</span>
                             <h3 class="uiux-process__step-title" data-fontfamily="Helventica-Bold">
-                                UX Research & User<br> Understanding
+                                UX Research &amp; User<br> Understanding
                             </h3>
                             <p class="uiux-process__step-desc" data-fontfamily="Helventica-Light">
                                 We identify user needs, behaviours, pain points, and important tasks to establish the
@@ -929,7 +929,7 @@
                         <div class="uiux-process__step" data-step="2">
                             <span class="uiux-process__num" data-fontfamily="Helventica-Bold">03</span>
                             <h3 class="uiux-process__step-title" data-fontfamily="Helventica-Bold">
-                                Information Architecture & <br>User Flows
+                                Information Architecture &amp; <br>User Flows
                             </h3>
                             <p class="uiux-process__step-desc" data-fontfamily="Helventica-Light">
                                 We organise content, features, navigation, and user journeys to create a logical digital
@@ -973,7 +973,7 @@
                         <div class="uiux-process__step" data-step="6">
                             <span class="uiux-process__num" data-fontfamily="Helventica-Bold">07</span>
                             <h3 class="uiux-process__step-title" data-fontfamily="Helventica-Bold">
-                                Testing & Refinement
+                                Testing &amp; Refinement
                             </h3>
                             <p class="uiux-process__step-desc" data-fontfamily="Helventica-Light">
                                 The experience is reviewed for usability, consistency, responsiveness, and important
@@ -993,10 +993,10 @@
                         </div>
                     </div>
 
-                    <!-- Right Side: Owl Carousel Screen Stages -->
+                    <!-- Right Side: Vertical Stacked Slides for GSAP ScrollTrigger -->
                     <div class="uiux-process__media">
-                        <div class="owl-carousel uiux-process__owl">
-                            <figure class="uiux-process__slide">
+                        <div class="uiux-process__slides">
+                            <figure class="uiux-process__slide is-active">
                                 <img src="assets/images/uiuxdesign/process-step-01.svg"
                                     alt="Step 01 - Discovery & Requirement Analysis Wireframe" width="960" height="680"
                                     draggable="false">
@@ -1043,7 +1043,6 @@
 
     </section>
     <!------------------------------------ uiux-process ------------------------------->
-
 
     <!------------------------------------ uiux-redesign ------------------------------->
     <section class="uiux-redesign" id="uiuxRedesign" aria-labelledby="uiuxRedesignTitle">
@@ -1635,54 +1634,7 @@
         });
     </script>
 
-    <script>
-        jQuery(function ($) {
-            const $section = $('.uiux-process');
-            if (!$section.length) return;
 
-            const $owl = $section.find('.uiux-process__owl');
-            const $steps = $section.find('.uiux-process__step');
-            const $prevBtn = $section.find('.uiux-process__arrow--prev');
-            const $nextBtn = $section.find('.uiux-process__arrow--next');
-            const totalSteps = $steps.length;
-
-            function syncStep(index) {
-                const normalizedIndex = ((index % totalSteps) + totalSteps) % totalSteps;
-                $steps.removeClass('is-active');
-                $steps.filter('[data-step="' + normalizedIndex + '"]').addClass('is-active');
-            }
-
-            $owl.owlCarousel({
-                items: 1,
-                loop: true,
-                rtl: true,
-                margin: 0,
-                nav: false,
-                dots: false,
-                mouseDrag: true,
-                touchDrag: true,
-                autoplay: true,
-                autoplayTimeout: 4000,
-                autoplayHoverPause: true,
-                smartSpeed: 650,
-                slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)',
-                onChanged: function (event) {
-                    if (!event.item) return;
-                    const realIndex = event.item.index - event.relatedTarget._clones.length / 2;
-                    syncStep(realIndex);
-                }
-            });
-
-            // Top-right manual arrow controls
-            $prevBtn.on('click', function () {
-                $owl.trigger('prev.owl.carousel', [650]);
-            });
-
-            $nextBtn.on('click', function () {
-                $owl.trigger('next.owl.carousel', [650]);
-            });
-        });
-    </script>
 
     <script>
         jQuery(function ($) {
@@ -1870,9 +1822,107 @@
         });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="assets/js/common-gsap.js"></script>
 
+    <script>
+        jQuery(function ($) {
+            const $section = $('.uiux-process');
+            if (!$section.length || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
+            gsap.registerPlugin(ScrollTrigger);
+
+            const sectionEl = $section[0];
+            const $steps = $section.find('.uiux-process__step');
+            const slides = gsap.utils.toArray($section.find('.uiux-process__slide'));
+            const $prevBtn = $section.find('.uiux-process__arrow--prev');
+            const $nextBtn = $section.find('.uiux-process__arrow--next');
+            const totalSteps = slides.length;
+            let currentStep = 0;
+
+            function syncStep(index) {
+                const clamped = Math.max(0, Math.min(totalSteps - 1, index));
+
+                $prevBtn.prop('disabled', clamped === 0);
+                $nextBtn.prop('disabled', clamped === totalSteps - 1);
+
+                if (currentStep === clamped) return;
+                currentStep = clamped;
+
+                $steps.removeClass('is-active');
+                $steps.filter('[data-step="' + clamped + '"]').addClass('is-active');
+            }
+
+            // Stack slides 02–08 below the viewport ready to slide up vertically
+            slides.forEach(function (slide, idx) {
+                gsap.set(slide, {
+                    zIndex: idx + 1,
+                    yPercent: idx === 0 ? 0 : 100
+                });
+            });
+
+            // Build vertical slide timeline scrubbed by mouse scroll
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: sectionEl,
+                    start: function () {
+                        if (window.innerWidth < 576) return '160px top';  // Mobile
+                        if (window.innerWidth < 992) return '80px top';  // Tablet
+                        return '140px top';                              // Desktop
+                    },
+                    end: function () {
+                        return '+=' + (totalSteps - 1) * window.innerHeight * 0.85;
+                    },
+                    pin: true,
+                    pinSpacing: true,
+                    scrub: 0.65,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                    snap: {
+                        snapTo: 1 / (totalSteps - 1),
+                        duration: { min: 0.2, max: 0.45 },
+                        delay: 0.08,
+                        ease: 'power2.out'
+                    },
+                    onUpdate: function (self) {
+                        const activeIdx = Math.round(self.progress * (totalSteps - 1));
+                        syncStep(activeIdx);
+                    }
+                }
+            });
+
+            slides.forEach(function (slide, idx) {
+                if (idx === 0) return;
+                tl.to(slide, {
+                    yPercent: 0,
+                    duration: 1,
+                    ease: 'none'
+                }, idx - 1);
+            });
+
+            // Top-right arrows smoothly scroll the ScrollTrigger to the previous/next step
+            function goToStep(targetIndex) {
+                const st = tl.scrollTrigger;
+                if (!st) return;
+                const clamped = Math.max(0, Math.min(totalSteps - 1, targetIndex));
+                const targetScroll = st.start + (st.end - st.start) * (clamped / (totalSteps - 1));
+                window.scrollTo({
+                    top: targetScroll,
+                    behavior: 'smooth'
+                });
+            }
+
+            $prevBtn.on('click', function () {
+                goToStep(currentStep - 1);
+            });
+
+            $nextBtn.on('click', function () {
+                goToStep(currentStep + 1);
+            });
+
+            syncStep(0);
+        });
+    </script>
 </body>
 
 </html>
