@@ -66,7 +66,7 @@
 
 .uiux-hero__lead {
     max-width: 45em;
-    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem);
     line-height: 1.2;
     color: #222;
@@ -307,7 +307,7 @@
 
 .uiux-services__lead {
     max-width: 56em;
-    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: #000;
@@ -674,7 +674,7 @@
 
 .uiux-capabilities__lead {
     max-width: 52em;
-    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.48;
     color: rgba(255, 255, 255, 0.9);
@@ -896,7 +896,7 @@
 
 .uiux-portfolio__lead {
     max-width: 50em;
-    margin: clamp(0.9rem, 0.6rem + 1vw, 1.5rem) 0 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: #000;
@@ -1641,7 +1641,7 @@
 
 .uiux-journeys__lead {
     max-width: 55em;
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.2rem) auto 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) auto 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: rgba(255, 255, 255, 0.88);
@@ -1818,7 +1818,7 @@
 
 .uiux-visual-identity__lead {
     max-width: 55em;
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.2rem) auto 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) auto 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.2;
     color: #1f1f1f;
@@ -2054,7 +2054,7 @@
 }
 
 .uiux-process__lead {
-    margin: clamp(0.75rem, 0.55rem + 0.6vw, 1rem) 0 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.02rem);
     line-height: 1.2;
     color: var(--brand-red);
@@ -2147,7 +2147,7 @@
     margin: 0;
     font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.42rem);
     font-weight: 700;
-    line-height: 1.2; 
+    line-height: 1.2;
     color: #fff;
     text-transform: uppercase;
 }
@@ -2170,12 +2170,12 @@
 }
 
 .uiux-process__slide {
+    direction: ltr;
     margin: 0;
     width: 100%;
     aspect-ratio: auto;
     border-radius: var(--radius);
     overflow: hidden;
-    background: #ffffff00;
 }
 
 .uiux-process__slide img {
@@ -2284,4 +2284,972 @@
 
 /* ==========================================================================
    Our UI UX design process
+   ========================================================================== */
+
+
+/* ==========================================================================
+   UI UX Redesign Services (Before/After Slider + Continuous Marquee)
+   ========================================================================== */
+.uiux-redesign {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --pos: 74%;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background-image: url('../images/uiuxdesign/uiux-redesign-bg.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    overflow: hidden;
+}
+
+.uiux-redesign__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header ---------- */
+.uiux-redesign__head {
+    max-width: 1000px;
+    margin-bottom: clamp(2rem, 1.6rem + 2.8vw, 4rem);
+}
+
+.uiux-redesign__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.uiux-redesign__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: #fff;
+}
+
+.uiux-redesign__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* ---------- Before / After Comparison Box ---------- */
+.uiux-redesign__compare {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 22 / 9;
+    min-height: 310px;
+    max-height: 650px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #1b1918;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.uiux-redesign__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.uiux-redesign__before-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+/* Vertical Brand-Red Divider & Circular Handle */
+.uiux-redesign__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 2;
+    width: 8px;
+    background: var(--brand-red);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.uiux-redesign__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 7px;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(44px, 4.8vw, 66px);
+    height: clamp(44px, 4.8vw, 66px);
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.uiux-redesign__compare:hover .uiux-redesign__handle,
+.uiux-redesign__compare.is-dragging .uiux-redesign__handle {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+}
+
+/* Invisible Range Input for Full-Area Drag & Keyboard Accessibility */
+.uiux-redesign__range {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* ---------- Continuous Full-Width Marquee Strip ---------- */
+.uiux-redesign__marquee {
+    width: 100%;
+    margin-top: clamp(2rem, 2.5rem + 3.5vw, 4.75rem);
+    padding-block: clamp(0.85rem, 0.65rem + 0.45vw, 1.15rem);
+    background: var(--brand-red);
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+}
+
+.uiux-redesign__marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: uiuxRedesignMarquee 28s linear infinite;
+}
+
+.uiux-redesign__marquee:hover .uiux-redesign__marquee-track {
+    animation-play-state: paused;
+}
+
+.uiux-redesign__marquee-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.35rem, 1rem + 1.4vw, 2.35rem);
+    padding-right: clamp(1.35rem, 1rem + 1.4vw, 2.35rem);
+    font-size: clamp(0.88rem, 0.8rem + 0.35vw, 1.08rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.uiux-redesign__star {
+    font-size: 1.05em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes uiuxRedesignMarquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* ---------- Bottom Centered CTA (Matches .uiux-hero__btn Slide Fill) ---------- */
+.uiux-redesign__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+}
+
+.uiux-redesign__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    line-height: normal;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-red);
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.uiux-redesign__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-redesign__cta:hover,
+.uiux-redesign__cta:focus-visible {
+    border-color: #fff;
+    color: #fff;
+}
+
+.uiux-redesign__cta:hover::before,
+.uiux-redesign__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-redesign.js-anim .uiux-redesign__head,
+.uiux-redesign.js-anim .uiux-redesign__compare,
+.uiux-redesign.js-anim .uiux-redesign__footer {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s var(--ease);
+}
+
+.uiux-redesign.js-anim .uiux-redesign__compare {
+    transition-delay: 0.15s;
+}
+
+.uiux-redesign.js-anim .uiux-redesign__footer {
+    transition-delay: 0.25s;
+}
+
+.uiux-redesign.js-anim.is-visible .uiux-redesign__head,
+.uiux-redesign.js-anim.is-visible .uiux-redesign__compare,
+.uiux-redesign.js-anim.is-visible .uiux-redesign__footer {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 767.98px) {
+    .uiux-redesign__compare {
+        aspect-ratio: 4 / 3;
+    }
+
+    .uiux-redesign__compare {
+        min-height: 210px;
+        max-height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* .uiux-redesign__marquee-track {
+        animation: none;
+    }
+
+    .uiux-redesign__cta,
+    .uiux-redesign__cta::before,
+    .uiux-redesign__handle,
+    .uiux-redesign.js-anim .uiux-redesign__head,
+    .uiux-redesign.js-anim .uiux-redesign__compare,
+    .uiux-redesign.js-anim .uiux-redesign__footer {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    } */
+}
+
+/* ==========================================================================
+   UI UX Redesign Services
+   ========================================================================== */
+
+/* ==========================================================================
+   UI UX Design for SaaS Platforms & Dashboards (Hover Pills + Showcase)
+   ========================================================================== */
+.uiux-saas {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --radius: 15px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-saas__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- 2-Column Layout ---------- */
+.uiux-saas__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.7fr);
+    align-items: stretch;
+    gap: clamp(2rem, 1.5rem + 2vw, 2rem);
+}
+
+/* ---------- Left Column: Top Heading + Bottom Pills ---------- */
+.uiux-saas__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+    padding-block: clamp(0.25rem, 0.2rem + 0.4vw, 0.75rem);
+}
+
+.uiux-saas__head {
+    max-width: 900px;
+}
+
+.uiux-saas__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.uiux-saas__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 200;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-saas__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #000000;
+}
+
+/* ---------- Feature Pills (Left-to-Right Fill Animation on Hover) ---------- */
+.uiux-saas__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(0.6rem, 0.45rem + 0.35vw, 0.85rem);
+    max-width: 900px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uiux-saas__pill {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.58rem, 0.48rem + 0.25vw, 0.72rem) clamp(1.15rem, 0.95rem + 0.5vw, 1.5rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand-red);
+    font-size: clamp(0.82rem, 0.78rem + 0.2vw, 0.94rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: default;
+    transition:
+        color 0.4s ease,
+        transform 0.35s var(--ease),
+        box-shadow 0.35s var(--ease);
+}
+
+.uiux-saas__pill::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-saas__pill:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(109, 39, 50, 0.16);
+}
+
+.uiux-saas__pill:hover::before {
+    left: 0;
+}
+
+/* ---------- Right Column: Showcase Card with Hover Animation ---------- */
+.uiux-saas__media {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1.04 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #dcdcdc;
+    transition: box-shadow 0.5s var(--ease);
+}
+
+.uiux-saas__media:hover {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.1);
+}
+
+.uiux-saas__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease);
+    -webkit-user-drag: none;
+}
+
+.uiux-saas__media:hover img {
+    transform: scale(1.035);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-saas.js-anim .uiux-saas__head,
+.uiux-saas.js-anim .uiux-saas__pills,
+.uiux-saas.js-anim .uiux-saas__media {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s var(--ease);
+}
+
+.uiux-saas.js-anim .uiux-saas__pills {
+    transition-delay: 0.15s;
+}
+
+.uiux-saas.js-anim .uiux-saas__media {
+    transition-delay: 0.25s;
+}
+
+.uiux-saas.js-anim.is-visible .uiux-saas__head,
+.uiux-saas.js-anim.is-visible .uiux-saas__pills,
+.uiux-saas.js-anim.is-visible .uiux-saas__media {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-saas__stage {
+        display: flex;
+        gap: 2.25rem;
+        flex-direction: column-reverse;
+    }
+
+    .uiux-saas__media {
+        order: -1;
+        max-width: 680px;
+        margin-inline: auto;
+    }
+
+    .uiux-saas__head,
+    .uiux-saas__pills {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* .uiux-saas__pill,
+    .uiux-saas__pill::before,
+    .uiux-saas__media,
+    .uiux-saas__media img,
+    .uiux-saas.js-anim .uiux-saas__head,
+    .uiux-saas.js-anim .uiux-saas__pills,
+    .uiux-saas.js-anim .uiux-saas__media {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    } */
+}
+
+/* ==========================================================================
+   UI UX Design for SaaS Platforms & Dashboards
+   ========================================================================== */
+
+/* ==========================================================================
+   Responsive UI UX Design Across Every Screen (Scroll + Click + Draggable Dot)
+   ========================================================================== */
+.uiux-responsive {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --progress: 27%;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    height: 240vh;
+    background: var(--bg);
+    color: #000;
+}
+
+.uiux-responsive__sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.uiux-responsive__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header ---------- */
+.uiux-responsive__head {
+    max-width: 1000px;
+    margin-bottom: clamp(1.75rem, 1.3rem + 1.5vw, 4.75rem);
+}
+
+.uiux-responsive__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.uiux-responsive__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 200;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-responsive__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #0F1218;
+}
+
+/* ---------- Device Pills & Interactive Progress Track ---------- */
+.uiux-responsive__controls {
+    width: 100%;
+    margin-bottom: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+}
+
+.uiux-responsive__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 960px;
+    margin: 0 auto 2rem;
+}
+
+.uiux-responsive__tab {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.62rem 1.45rem;
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand-red);
+    font-size: clamp(0.78rem, 0.74rem + 0.22vw, 1rem);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.4s ease;
+}
+
+.uiux-responsive__tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-responsive__tab:hover,
+.uiux-responsive__tab:focus-visible {
+    color: #fff;
+}
+
+.uiux-responsive__tab:hover::before,
+.uiux-responsive__tab:focus-visible::before {
+    left: 0;
+}
+
+.uiux-responsive__tab.is-active {
+    background: var(--brand-red);
+    color: #fff;
+}
+
+.uiux-responsive__tab.is-active::before {
+    left: 0;
+}
+
+/* Horizontal Progress Line + Interactive Draggable Dot */
+.uiux-responsive__track {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+}
+
+.uiux-responsive__track::before {
+    content: "";
+    width: 100%;
+    height: 2px;
+    background:#BDBDBD;
+    border-radius: 999px;
+}
+
+.uiux-responsive__track-fill {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 2px;
+    width: var(--progress);
+    transform: translateY(-50%);
+    background: var(--brand-red);
+    border-radius: 999px;
+    pointer-events: none;
+    transition: width 0.55s var(--ease);
+}
+
+.uiux-responsive__track-dot {
+    position: absolute;
+    top: 50%;
+    left: var(--progress);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--brand-red);
+    transform: translate(-50%, -50%); 
+    cursor: grab;
+    transition: left 0.55s var(--ease), transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uiux-responsive__track-dot:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 0 6px rgba(109, 39, 50, 0.2);
+}
+
+.uiux-responsive__track.is-dragging .uiux-responsive__track-fill,
+.uiux-responsive__track.is-dragging .uiux-responsive__track-dot {
+    transition: none;
+}
+
+.uiux-responsive__track.is-dragging .uiux-responsive__track-dot {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.25);
+    box-shadow: 0 0 0 7px rgba(109, 39, 50, 0.24);
+}
+
+/* ---------- 3-Image Responsive Showcase ---------- */
+.uiux-responsive__stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: clamp(320px, 36vw, 490px);
+}
+
+.uiux-responsive__device {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: min(906px, 92vw);
+    transition: max-width 0.55s var(--ease);
+}
+
+.uiux-responsive__device[data-mode="desktop"] {
+    max-width: min(906px, 92vw);
+}
+
+.uiux-responsive__device[data-mode="tablet"] {
+    max-width: min(640px, 84vw);
+}
+
+.uiux-responsive__device[data-mode="mobile"] {
+    max-width: min(375px, 74vw);
+}
+
+.uiux-responsive__screen-img {
+    display: none;
+    width: 100%;
+    height: auto;
+    max-height: clamp(320px, 54vh, 580px);
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.uiux-responsive__screen-img.is-active {
+    display: block;
+    animation: uiuxScreenSwap 0.45s var(--ease) both;
+}
+
+@keyframes uiuxScreenSwap {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-responsive.js-anim .uiux-responsive__head,
+.uiux-responsive.js-anim .uiux-responsive__controls,
+.uiux-responsive.js-anim .uiux-responsive__stage {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s var(--ease);
+}
+
+.uiux-responsive.js-anim .uiux-responsive__controls {
+    transition-delay: 0.12s;
+}
+
+.uiux-responsive.js-anim .uiux-responsive__stage {
+    transition-delay: 0.24s;
+}
+
+.uiux-responsive.js-anim.is-visible .uiux-responsive__head,
+.uiux-responsive.js-anim.is-visible .uiux-responsive__controls,
+.uiux-responsive.js-anim.is-visible .uiux-responsive__stage {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 767.98px) {
+    .uiux-responsive {
+        height: auto;
+    }
+
+    .uiux-responsive__sticky {
+        position: relative;
+        min-height: auto;
+    }
+
+    .uiux-responsive__tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.25rem;
+    }
+
+    .uiux-responsive__tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .uiux-responsive__tab {
+        flex-shrink: 0;
+        padding: 0.55rem 1.15rem;
+    }
+
+    .uiux-responsive__stage {
+        min-height: 360px;
+    }
+}
+
+/* ==========================================================================
+   Responsive UI UX Design Across Every Screen
+   ========================================================================== */
+
+/* ==========================================================================
+   Why Choose The Marketing Socials (Dotted BG + 4x2 Glass Grid)
+   ========================================================================== */
+.uiux-why-choose {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    isolation: isolate;
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: #3d1c22 radial-gradient(circle at 50% 42%, #7c333f 0%, #3d1c22 72%);
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Dotted background texture overlay */
+.uiux-why-choose::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('../images/uiuxdesign/uiux-why-choose-bg.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.uiux-why-choose__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Centered Header ---------- */
+.uiux-why-choose__head {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.uiux-why-choose__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    line-height: 1.2;
+    font-style: italic;
+    font-weight: 400;
+    color: #fff;
+}
+
+
+.uiux-why-choose__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) auto 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #AA9D8E;
+}
+
+/* ---------- 4x2 Feature Cards Grid ---------- */
+.uiux-why-choose__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem);
+    margin: clamp(2.5rem, 2rem + 2.2vw, 3.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uiux-why-choose__card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(120px, 11vw, 160px);
+    padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    border: 0;
+    border-radius: 15px;
+    background: rgba(50, 45, 42, 0.42);
+    backdrop-filter: blur(2.4px);
+    -webkit-backdrop-filter: blur(2.4px);
+    font-size: clamp(0.88rem, 0.8rem + 0.3vw, 1.05rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+    transition: transform 0.35s var(--ease), background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.uiux-why-choose__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            #999999 100%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.uiux-why-choose__card:hover {
+    transform: translateY(-4px);
+    background: rgba(109, 39, 50, 0.72);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-why-choose.js-anim .uiux-why-choose__head,
+.uiux-why-choose.js-anim .uiux-why-choose__card {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.85s ease, transform 0.95s var(--ease);
+}
+
+.uiux-why-choose.js-anim.is-visible .uiux-why-choose__head,
+.uiux-why-choose.js-anim.is-visible .uiux-why-choose__card {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 991.98px) {
+    .uiux-why-choose__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 479.98px) {
+    .uiux-why-choose__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   Why Choose The Marketing Socials
    ========================================================================== */
