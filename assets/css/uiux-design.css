@@ -332,9 +332,11 @@
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.uiux-services__arrow svg{
+
+.uiux-services__arrow svg {
     width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
 }
+
 .uiux-services__arrow--prev:hover {
     transform: translateX(-4px);
 }
@@ -697,9 +699,11 @@
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.uiux-capabilities__arrow svg{
+
+.uiux-capabilities__arrow svg {
     width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
 }
+
 .uiux-capabilities__arrow--prev:hover {
     transform: translateX(-4px);
 }
@@ -1137,7 +1141,7 @@
 }
 
 .uiux-portfolio__card-tag {
-    font-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.88rem);
+    font-size: clamp(0.80rem, 0.74rem + 0.20vw, 1rem);
     line-height: 1.2;
     color: #ADADAD;
 }
@@ -1157,7 +1161,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 0.83rem 1.4rem;
+    padding: 0.81rem 1.4rem;
     border: 1px solid #FFFFFF;
     border-radius: 33px;
     background: rgba(255, 255, 255, 0);
@@ -1255,7 +1259,7 @@
         padding-inline: var(--gutter);
     }
 
-    .uiux-portfolio__filter { 
+    .uiux-portfolio__filter {
         padding: 0.55rem 1.45rem;
     }
 }
@@ -1292,4 +1296,992 @@
 /* ==========================================================================
    UI UX design portfolio
    ========================================================================== */
-F
+
+
+
+/* ==========================================================================
+   UI UX design solutions for different industries (list + vertical slider)
+   ========================================================================== */
+.uiux-design-solutions {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --radius: 15px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(2.5rem, 2rem + 4vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.uiux-design-solutions__inner {
+    margin-inline: auto;
+    padding: 0 var(--gutter);
+}
+
+/* ---------- Header (Left-Aligned Single Column) ---------- */
+.uiux-design-solutions__head {
+    max-width: 1000px;
+}
+
+.uiux-design-solutions__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    ;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.uiux-design-solutions__accent {
+    font-size: 1.2em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-design-solutions__lead {
+    max-width: 55em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.11rem);
+    line-height: 1.38;
+    color: #1f1f1f;
+}
+
+/* ---------- Stage: list LEFT, slider RIGHT ---------- */
+.uiux-design-solutions__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 1rem + 2vw, 1rem);
+    margin-top: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+}
+
+/* ---------- List (Border & Active State on <li>) ---------- */
+.uiux-design-solutions__list {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.45rem, 0.3rem + 1vw, 2rem);
+    max-width: 460px;
+}
+
+.uiux-design-solutions__list>li {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    transition:
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.uiux-design-solutions__list>li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 7px;
+    background: #fff;
+    opacity: 0;
+    transform: scaleX(0.96);
+    transform-origin: left center;
+    transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+
+.uiux-design-solutions__list>li.is-active {
+    border-color: var(--brand-red);
+    box-shadow: 0 6px 18px rgba(109, 39, 50, 0.06);
+}
+
+.uiux-design-solutions__list>li.is-active::before {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.uiux-design-solutions__item {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: clamp(0.5rem, 0.5rem + 0.4vw, 0.85rem) clamp(1rem, 0.85rem + 0.4vw, 1.35rem);
+    border: 0;
+    background: transparent;
+    color: #1E1E1E;
+    font: inherit;
+    font-size: clamp(0.98rem, 0.85rem + 0.70vw, 1.40rem);
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.35s ease;
+}
+
+.uiux-design-solutions__item:hover,
+.uiux-design-solutions__item:focus-visible {
+    color: var(--brand-red);
+}
+
+.uiux-design-solutions__list>li.is-active .uiux-design-solutions__item {
+    color: #1E1E1E;
+}
+
+.uiux-design-solutions__item:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+    border-radius: 7px;
+}
+
+/* ---------- Slider ---------- */
+.uiux-design-solutions__media {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius);
+}
+
+.uiux-design-solutions__slide {
+    margin: 0;
+    aspect-ratio: 1.40 / 1;
+}
+
+.uiux-design-solutions__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+/* Vertical slide animations */
+@keyframes uiux-ds-in-up {
+    from {
+        transform: translate3d(0, 100%, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes uiux-ds-out-up {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, -100%, 0);
+    }
+}
+
+.uiux-design-solutions .owl-carousel .uiux-ds-in {
+    animation: uiux-ds-in-up 0.75s var(--ease) both;
+}
+
+.uiux-design-solutions .owl-carousel .uiux-ds-out {
+    animation: uiux-ds-out-up 0.75s var(--ease) both;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-design-solutions.js-anim .uiux-design-solutions__head,
+.uiux-design-solutions.js-anim .uiux-design-solutions__list,
+.uiux-design-solutions.js-anim .uiux-design-solutions__media {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s var(--ease);
+}
+
+.uiux-design-solutions.js-anim .uiux-design-solutions__list {
+    transition-delay: 0.2s;
+}
+
+.uiux-design-solutions.js-anim .uiux-design-solutions__media {
+    transform: translateY(3rem);
+    transition-delay: 0.35s;
+}
+
+.uiux-design-solutions.js-anim.is-visible .uiux-design-solutions__head,
+.uiux-design-solutions.js-anim.is-visible .uiux-design-solutions__list,
+.uiux-design-solutions.js-anim.is-visible .uiux-design-solutions__media {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet / Mobile: heading, slider, then list ---------- */
+@media (max-width: 1199.98px) {
+    .uiux-design-solutions__list {
+        gap: clamp(0rem, 0rem + 1vw, 0.5rem);
+    }
+
+    .uiux-design-solutions__slide {
+        aspect-ratio: 1.15 / 1;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .uiux-design-solutions__head {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .uiux-design-solutions__lead {
+        margin-inline: auto;
+    }
+
+    .uiux-design-solutions__stage {
+        grid-template-columns: 1fr;
+        gap: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);
+    }
+
+    .uiux-design-solutions__list,
+    .uiux-design-solutions__media {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .uiux-design-solutions__list {
+        max-width: 100%;
+    }
+
+    .uiux-design-solutions__media {
+        order: -1;
+        max-width: 700px;
+        margin-inline: auto;
+    }
+
+    .uiux-design-solutions__slide {
+        aspect-ratio: 1.35 / 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-design-solutions .owl-carousel .uiux-ds-in,
+    .uiux-design-solutions .owl-carousel .uiux-ds-out {
+        /* animation-duration: 0.4s; */
+    }
+
+    .uiux-design-solutions__list>li,
+    .uiux-design-solutions__list>li::before {
+        /* transition-duration: 0.3s; */
+    }
+
+    .uiux-design-solutions.js-anim .uiux-design-solutions__head,
+    .uiux-design-solutions.js-anim .uiux-design-solutions__list,
+    .uiux-design-solutions.js-anim .uiux-design-solutions__media {
+        /* opacity: 1;
+        transform: none;
+        transition: none; */
+    }
+}
+
+/* ==========================================================================
+   UI UX design solutions for different industries (list + vertical slider)
+   ========================================================================== */
+
+/* ==========================================================================
+   User experience design built around real customer journeys
+   ========================================================================== */
+.uiux-journeys {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --taupe-bg: #A09183;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--taupe-bg);
+    color: #fff;
+    overflow: hidden;
+}
+
+.uiux-journeys__inner {
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Centered Header ---------- */
+.uiux-journeys__head {
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.uiux-journeys__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.1rem + 2.2vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.uiux-journeys__accent {
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1;
+    font-weight: 400;
+    text-transform: none;
+    color: #fff;
+}
+
+.uiux-journeys__lead {
+    max-width: 55em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.2rem) auto 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- 5-Column Feature Grid ---------- */
+.uiux-journeys__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    margin: clamp(2.75rem, 2rem + 2.5vw, 4.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uiux-journeys__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(1rem, 0.75rem + 0.6vw, 1.35rem);
+    transition: transform 0.35s var(--ease);
+}
+
+.uiux-journeys__item:hover {
+    transform: translateY(-2px);
+}
+
+.uiux-journeys__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(54px, 4.5vw, 64px);
+    height: clamp(54px, 4.5vw, 64px);
+    color: #0b0b0b;
+    transition: transform 0.35s var(--ease);
+}
+
+.uiux-journeys__item:hover .uiux-journeys__icon {
+    transform: scale(1.06);
+}
+
+.uiux-journeys__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.uiux-journeys__label {
+    margin: 0;
+    font-size: clamp(0.88rem, 0.8rem + 0.3vw, 1.05rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-journeys.js-anim .uiux-journeys__head,
+.uiux-journeys.js-anim .uiux-journeys__item {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.85s ease, transform 0.95s var(--ease);
+}
+
+.uiux-journeys.js-anim .uiux-journeys__item:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.uiux-journeys.js-anim .uiux-journeys__item:nth-child(2) {
+    transition-delay: 0.18s;
+}
+
+.uiux-journeys.js-anim .uiux-journeys__item:nth-child(3) {
+    transition-delay: 0.26s;
+}
+
+.uiux-journeys.js-anim .uiux-journeys__item:nth-child(4) {
+    transition-delay: 0.34s;
+}
+
+.uiux-journeys.js-anim .uiux-journeys__item:nth-child(5) {
+    transition-delay: 0.42s;
+}
+
+.uiux-journeys.js-anim.is-visible .uiux-journeys__head,
+.uiux-journeys.js-anim.is-visible .uiux-journeys__item {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-journeys__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 2.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .uiux-journeys__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.25rem;
+    }
+
+    .uiux-journeys__item:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .uiux-journeys__item,
+    .uiux-journeys__icon,
+    .uiux-journeys.js-anim .uiux-journeys__head,
+    .uiux-journeys.js-anim .uiux-journeys__item {
+        /* opacity: 1;
+        transform: none;
+        transition: none; */
+    }
+}
+
+/* ==========================================================================
+   User experience design built around real customer journeys
+   ========================================================================== */
+
+
+/* ==========================================================================
+   UI Design that combines functionality with visual identity
+   ========================================================================== */
+.uiux-visual-identity {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --radius: 20px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-visual-identity__inner {
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Centered Header ---------- */
+.uiux-visual-identity__head {
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.uiux-visual-identity__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.uiux-visual-identity__accent {
+    font-size: 1.2em;
+    font-style: italic;
+    line-height: 1;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-visual-identity__lead {
+    max-width: 55em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.2rem) auto 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #1f1f1f;
+}
+
+/* ---------- 3-Column Feature Stage (Left Labels | Center Image | Right Labels) ---------- */
+.uiux-visual-identity__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 600px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(1.5rem, 1rem + 2.5vw, 2rem);
+    margin-top: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+}
+
+/* ---------- Side Lists ---------- */
+.uiux-visual-identity__list {
+    margin: 0;
+    padding: clamp(0.5rem, 0.3rem + 0.5vw, 1rem) 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+}
+
+.uiux-visual-identity__list--left {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.uiux-visual-identity__list--right {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.uiux-visual-identity__item {
+    font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: #1E1E1E;
+    text-transform: uppercase;
+    transition: color 0.3s ease, transform 0.35s var(--ease);
+}
+
+.uiux-visual-identity__list--left .uiux-visual-identity__item:hover {
+    color: var(--brand-red);
+    transform: translateX(-4px);
+}
+
+.uiux-visual-identity__list--right .uiux-visual-identity__item:hover {
+    color: var(--brand-red);
+    transform: translateX(4px);
+}
+
+/* ---------- Center Visual Showcase ---------- */
+.uiux-visual-identity__media {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #141414;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+}
+
+.uiux-visual-identity__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+    -webkit-user-drag: none;
+}
+
+.uiux-visual-identity__media:hover img {
+    transform: scale(1.02);
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-visual-identity.js-anim .uiux-visual-identity__head,
+.uiux-visual-identity.js-anim .uiux-visual-identity__media,
+.uiux-visual-identity.js-anim .uiux-visual-identity__item {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.85s ease, transform 0.95s var(--ease);
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__media {
+    transition-delay: 0.15s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(1) {
+    transition-delay: 0.15s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(2) {
+    transition-delay: 0.22s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(3) {
+    transition-delay: 0.29s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(4) {
+    transition-delay: 0.36s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(5) {
+    transition-delay: 0.43s;
+}
+
+.uiux-visual-identity.js-anim .uiux-visual-identity__item:nth-child(6) {
+    transition-delay: 0.50s;
+}
+
+.uiux-visual-identity.js-anim.is-visible .uiux-visual-identity__head,
+.uiux-visual-identity.js-anim.is-visible .uiux-visual-identity__media,
+.uiux-visual-identity.js-anim.is-visible .uiux-visual-identity__item {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-visual-identity__stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
+    }
+
+    .uiux-visual-identity__media {
+        grid-column: 1 / -1;
+        order: -1;
+        max-width: 460px;
+        margin-inline: auto;
+    }
+
+    .uiux-visual-identity__list {
+        justify-content: flex-start;
+        gap: 1.15rem;
+        padding: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .uiux-visual-identity__stage {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .uiux-visual-identity__list--left,
+    .uiux-visual-identity__list--right {
+        text-align: center;
+        align-items: center;
+    }
+
+    .uiux-visual-identity__item br {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* .uiux-visual-identity__item,
+    .uiux-visual-identity__media img,
+    .uiux-visual-identity.js-anim .uiux-visual-identity__head,
+    .uiux-visual-identity.js-anim .uiux-visual-identity__media,
+    .uiux-visual-identity.js-anim .uiux-visual-identity__item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    } */
+}
+
+/* ==========================================================================
+   UI Design that combines functionality with visual identity
+   ========================================================================== */
+
+/* ==========================================================================
+   Our UI UX design process (Synchronized 8-Step Number/Text + Right Owl Slider)
+   ========================================================================== */
+.uiux-process {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --taupe-bg: #A09183;
+    --radius: 20px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--bg);
+    color: #fff;
+    overflow: hidden;
+}
+
+.uiux-process__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Top Light Header Band + Right-Aligned Arrows ---------- */
+.uiux-process__head-wrap {
+    padding: clamp(3.5rem, 3rem + 3vw, 5.25rem) 0 clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem);
+    background: var(--bg);
+}
+
+.uiux-process__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.uiux-process__head {
+    max-width: 780px;
+}
+
+.uiux-process__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.uiux-process__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-process__lead {
+    margin: clamp(0.75rem, 0.55rem + 0.6vw, 1rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.02rem);
+    line-height: 1.2;
+    color: var(--brand-red);
+}
+
+.uiux-process__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+    padding-bottom: 0.25rem;
+}
+
+.uiux-process__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-process__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.uiux-process__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+/* ---------- Taupe Interactive Band ---------- */
+.uiux-process__band {
+    padding: clamp(3.5rem, 3rem + 3.5vw, 5.5rem) 0;
+    background: var(--taupe-bg);
+}
+
+.uiux-process__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+}
+
+/* ---------- Left Column: Step Number + Title + Description ---------- */
+.uiux-process__info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(270px, 24vw, 370px);
+}
+
+.uiux-process__step {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.uiux-process__step.is-active {
+    display: flex;
+    animation: uiuxProcessTextIn 0.55s var(--ease) both;
+}
+
+@keyframes uiuxProcessTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uiux-process__num {
+    display: block;
+    margin: 0 0 clamp(0.85rem, 0.6rem + 0.6vw, 1.25rem);
+    font-size: clamp(4.25rem, 3.4rem + 5.8vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.uiux-process__step-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.42rem);
+    font-weight: 700;
+    line-height: 1.2; 
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.uiux-process__step-desc {
+    max-width: 45em;
+    margin: clamp(0.75rem, 0.55rem + 1.4vw, 2rem) 0 0;
+    font-size: clamp(0.88rem, 0.82rem + 0.25vw, 1rem);
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- Right Column: Owl Carousel Stage ---------- */
+.uiux-process__media {
+    width: 100%;
+    min-width: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.uiux-process__slide {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #ffffff00;
+}
+
+.uiux-process__slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+/* Smooth fade/up slide transition */
+@keyframes uiux-proc-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes uiux-proc-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+}
+
+.uiux-process .owl-carousel .uiux-proc-in {
+    animation: uiux-proc-in 0.65s var(--ease) both;
+}
+
+.uiux-process .owl-carousel .uiux-proc-out {
+    animation: uiux-proc-out 0.65s var(--ease) both;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.uiux-process.js-anim .uiux-process__header,
+.uiux-process.js-anim .uiux-process__info,
+.uiux-process.js-anim .uiux-process__media {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition: opacity 0.9s ease, transform 1s var(--ease);
+}
+
+.uiux-process.js-anim .uiux-process__info {
+    transition-delay: 0.15s;
+}
+
+.uiux-process.js-anim .uiux-process__media {
+    transition-delay: 0.25s;
+}
+
+.uiux-process.js-anim.is-visible .uiux-process__header,
+.uiux-process.js-anim.is-visible .uiux-process__info,
+.uiux-process.js-anim.is-visible .uiux-process__media {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-process__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .uiux-process__nav {
+        align-self: flex-end;
+    }
+
+    .uiux-process__stage {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .uiux-process__media {
+        order: -1;
+    }
+
+    .uiux-process__info {
+        min-height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* .uiux-process__step.is-active,
+    .uiux-process .owl-carousel .uiux-proc-in,
+    .uiux-process .owl-carousel .uiux-proc-out,
+    .uiux-process.js-anim .uiux-process__header,
+    .uiux-process.js-anim .uiux-process__info,
+    .uiux-process.js-anim .uiux-process__media {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+    } */
+}
+
+/* ==========================================================================
+   Our UI UX design process
+   ========================================================================== */
