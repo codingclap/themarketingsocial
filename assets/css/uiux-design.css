@@ -2007,7 +2007,7 @@
     --taupe-bg: #A09183;
     --radius: 20px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --sticky-top: 0px; /* Change to your navbar height (e.g. 80px) if needed */
+    --sticky-top: -100px; /* Change to your navbar height (e.g. 80px) if needed */
     position: relative;
     background: var(--bg);
     color: #fff;
