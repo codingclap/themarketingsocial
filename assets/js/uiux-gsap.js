@@ -551,11 +551,12 @@ jQuery(function ($) {
 /************************************** UI/UX Responsive *******************************/
 
 /************************************** UI/UX PROCESS *******************************/
-(() => {
+ (() => {
     const showcase = document.getElementById('uiuxProcess');
     const stage = document.getElementById('uiuxProcessStage');
     if (!showcase || !stage) return;
 
+    const band = showcase.querySelector('.uiux-process__band');
     const panels = Array.from(showcase.querySelectorAll('.uiux-process__slide'));
     const steps = Array.from(showcase.querySelectorAll('.uiux-process__step'));
     const prevBtn = showcase.querySelector('.uiux-process__arrow--prev');
@@ -563,6 +564,7 @@ jQuery(function ($) {
     const total = panels.length;
     if (!total) return;
 
+    // Pre-decode all SVGs/images up front so first mobile swipe never stalls
     panels.forEach(p => {
         p.querySelectorAll('img').forEach(img => {
             if (img.decode) img.decode().catch(() => { });
@@ -573,11 +575,13 @@ jQuery(function ($) {
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // ---- TUNE THESE ----
-    const SEGMENT_SVH = { desktop: 55, mobile: 30 }; // scroll distance per step (smaller = faster)
-    const SPEED = { desktop: 1.15, mobile: 1.8 };    // >1 = reveal finishes sooner, then holds
+    const SEGMENT_SVH = { desktop: 55, mobile: 50 };
+    const SPEED = { desktop: 1.15 };
     // --------------------
 
+    // Cached layout metrics (avoids layout thrashing during scroll)
     let stickyTop = 0;
+    let totalDistance = 1;
     let isTicking = false;
     let activeStep = -1;
 
@@ -587,6 +591,20 @@ jQuery(function ($) {
 
         if (activeStep === active) return;
         activeStep = active;
+
+        if (band) {
+            band.classList.toggle('is-even', active % 2 === 1);
+        }
+
+        if (mqMobile.matches) {
+            panels.forEach((panel, i) => {
+                const isMatch = i === active;
+                panel.style.clipPath = '';
+                panel.style.zIndex = isMatch ? '2' : '1';
+                panel.classList.toggle('is-active', isMatch);
+                panel.inert = !isMatch;
+            });
+        }
 
         steps.forEach((step, idx) => {
             const isMatch = idx === active;
@@ -599,35 +617,50 @@ jQuery(function ($) {
         const key = mqMobile.matches ? 'mobile' : 'desktop';
         showcase.style.height = ((total - 1) * SEGMENT_SVH[key] + 100) + 'svh';
         stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
+        totalDistance = Math.max(1, showcase.offsetHeight - stage.offsetHeight);
+
+        if (window.AOS) {
+            AOS.refresh();
+        }
     }
 
     function updateStack() {
         isTicking = false;
 
         const rect = showcase.getBoundingClientRect();
-        const totalDistance = Math.max(1, showcase.offsetHeight - stage.offsetHeight);
         const progress = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalDistance));
         const phase = progress * (total - 1);
 
-        const speed = mqMobile.matches ? SPEED.mobile : SPEED.desktop;
-        const reduced = mqReduced.matches;
-        const active = Math.min(total - 1, Math.floor(phase + 0.5));
+        // Hysteresis buffer (0.12) prevents iOS momentum bounce from flickering between steps
+        let active = activeStep;
+        if (active === -1) {
+            active = Math.min(total - 1, Math.floor(phase + 0.5));
+        } else if (phase > active + 0.62) {
+            active = Math.min(total - 1, Math.floor(phase + 0.38));
+        } else if (phase < active - 0.62) {
+            active = Math.max(0, Math.ceil(phase - 0.38));
+        }
 
-        panels.forEach((panel, i) => {
-            let cover = i === 0 ? 1 : Math.max(0, Math.min(1, (phase - (i - 1)) * speed));
-            if (reduced) cover = i <= active ? 1 : 0;
+        if (!mqMobile.matches) {
+            const speed = SPEED.desktop;
+            const reduced = mqReduced.matches;
 
-            panel.style.zIndex = String(i + 1);
-            panel.style.clipPath = `inset(${((1 - cover) * 100).toFixed(2)}% 0px 0px 0px)`;
-            panel.inert = i !== active;
-        });
+            panels.forEach((panel, i) => {
+                let cover = i === 0 ? 1 : Math.max(0, Math.min(1, (phase - (i - 1)) * speed));
+                if (reduced) cover = i <= active ? 1 : 0;
+
+                panel.classList.toggle('is-active', i === active);
+                panel.style.zIndex = String(i + 1);
+                panel.style.clipPath = `inset(${((1 - cover) * 100).toFixed(2)}% 0px 0px 0px)`;
+                panel.inert = i !== active;
+            });
+        }
 
         syncStep(active);
     }
 
     function goToStep(targetIndex) {
         const clamped = Math.max(0, Math.min(total - 1, targetIndex));
-        const totalDistance = Math.max(1, showcase.offsetHeight - stage.offsetHeight);
         const showcaseTop = window.scrollY + showcase.getBoundingClientRect().top;
         const targetScroll = (showcaseTop - stickyTop) + totalDistance * (clamped / (total - 1));
 
@@ -637,13 +670,8 @@ jQuery(function ($) {
         });
     }
 
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => goToStep(activeStep - 1));
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => goToStep(activeStep + 1));
-    }
+    if (prevBtn) prevBtn.addEventListener('click', () => goToStep(activeStep - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToStep(activeStep + 1));
 
     function onScroll() {
         if (!isTicking) {
@@ -652,11 +680,11 @@ jQuery(function ($) {
         }
     }
 
-    // Recalc only when width changes (ignores mobile address-bar resizes)
     let lastW = window.innerWidth;
     window.addEventListener('resize', () => {
         if (window.innerWidth !== lastW) {
             lastW = window.innerWidth;
+            activeStep = -1;
             setup();
         }
         onScroll();

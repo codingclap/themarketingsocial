@@ -2234,6 +2234,17 @@
 
 /* ---------- Tablet & Mobile Responsiveness ---------- */
 @media (max-width: 991.98px) {
+    .uiux-process__slide {
+        opacity: 0;
+        visibility: hidden;
+        clip-path: none !important;
+    }
+
+    .uiux-process__slide.is-active {
+        opacity: 1;
+        visibility: visible;
+        animation: uiuxProcessTextIn 0.45s var(--ease) both;
+    }
     .uiux-process__head-wrap {
         padding: clamp(2rem, 1.5rem + 2vw, 3rem) 0 clamp(1.25rem, 1rem + 3vw, 3.75rem);
     }
