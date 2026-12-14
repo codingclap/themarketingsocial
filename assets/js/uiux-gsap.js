@@ -367,188 +367,143 @@ jQuery(function ($) {
 
 
 /************************************** UI/UX Responsive *******************************/
- jQuery(function ($) {
-    const $section = $('.uiux-responsive');
-    if (!$section.length) return;
+ (() => {
+    const showcase = document.getElementById('uiuxProcess');
+    const stage = document.getElementById('uiuxProcessStage');
+    if (!showcase || !stage) return;
 
-    const $title = $section.find('.uiux-responsive__title');
-    const $tabs = $section.find('.uiux-responsive__tab');
-    const $track = $section.find('.uiux-responsive__track');
-    const $device = $section.find('.uiux-responsive__device');
-    const $screens = $section.find('.uiux-responsive__screen-img');
+    const band = showcase.querySelector('.uiux-process__band');
+    const panels = Array.from(showcase.querySelectorAll('.uiux-process__slide'));
+    const steps = Array.from(showcase.querySelectorAll('.uiux-process__step'));
+    const prevBtn = showcase.querySelector('.uiux-process__arrow--prev');
+    const nextBtn = showcase.querySelector('.uiux-process__arrow--next');
+    const total = panels.length;
+    if (!total) return;
 
-    const modes = ['desktop', 'tablet', 'mobile'];
+    panels.forEach(p => {
+        p.querySelectorAll('img').forEach(img => {
+            if (img.decode) img.decode().catch(() => { });
+        });
+    });
 
-    let activeIndex = 0;
-    let manualOverrideUntil = 0;
-    let isDraggingTrack = false;
+    const mqMobile = window.matchMedia('(max-width: 991.98px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Dynamically calculate the center % of each tab relative to the track
-    function getTabCenters() {
-        const trackRect = $track[0].getBoundingClientRect();
-        if (!trackRect.width) return [27, 50, 73];
+    // ---- TUNE THESE ----
+    const SEGMENT_SVH = { desktop: 55, mobile: 95 };
+    const SPEED = { desktop: 1.15 };
+    // --------------------
 
-        return modes.map(function (modeName) {
-            const $tab = $tabs.filter('[data-device="' + modeName + '"]');
-            if (!$tab.length) return 50;
-            const tabRect = $tab[0].getBoundingClientRect();
-            const tabCenter = tabRect.left + (tabRect.width / 2);
-            const percent = ((tabCenter - trackRect.left) / trackRect.width) * 100;
-            return Math.max(0, Math.min(100, percent));
+    let stickyTop = 0;
+    let isTicking = false;
+    let activeStep = -1;
+
+    function syncStep(active) {
+        if (prevBtn) prevBtn.disabled = active === 0;
+        if (nextBtn) nextBtn.disabled = active === total - 1;
+
+        if (activeStep === active) return;
+        activeStep = active;
+
+        // Alternate band background: 01/03/05/07 = taupe, 02/04/06/08 = dark charcoal
+        if (band) {
+            band.classList.toggle('is-even', active % 2 === 1);
+        }
+
+        // On mobile, switch image instantly with the number
+        if (mqMobile.matches) {
+            panels.forEach((panel, i) => {
+                const isMatch = i === active;
+                panel.classList.toggle('is-active', isMatch);
+                panel.style.zIndex = isMatch ? '2' : '1';
+                panel.style.clipPath = isMatch ? 'inset(0% 0px 0px 0px)' : 'inset(100% 0px 0px 0px)';
+                panel.inert = !isMatch;
+            });
+        }
+
+        steps.forEach((step, idx) => {
+            const isMatch = idx === active;
+            step.classList.toggle('is-active', isMatch);
+            step.inert = !isMatch;
         });
     }
 
-    function setDeviceByIndex(index, customProgress) {
-        const clampedIndex = Math.max(0, Math.min(modes.length - 1, index));
-        const modeName = modes[clampedIndex];
-        const centers = getTabCenters();
-        const progress = typeof customProgress === 'number' ? customProgress : centers[clampedIndex];
-
-        $section[0].style.setProperty('--progress', progress + '%');
-
-        if (activeIndex === clampedIndex) return;
-        activeIndex = clampedIndex;
-
-        $tabs.removeClass('is-active').attr('aria-selected', 'false');
-        $tabs.filter('[data-device="' + modeName + '"]')
-            .addClass('is-active')
-            .attr('aria-selected', 'true');
-
-        $device.attr('data-mode', modeName);
-
-        $screens.removeClass('is-active');
-        $screens.filter('[data-screen="' + modeName + '"]').addClass('is-active');
+    function setup() {
+        const key = mqMobile.matches ? 'mobile' : 'desktop';
+        showcase.style.height = ((total - 1) * SEGMENT_SVH[key] + 100) + 'svh';
+        stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     }
 
-    // 1. Tab Click Handler
-    $tabs.on('click', function () {
-        const device = $(this).data('device');
-        const targetIndex = modes.indexOf(device);
+    function updateStack() {
+        isTicking = false;
 
-        manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(targetIndex);
-    });
+        const rect = showcase.getBoundingClientRect();
+        const totalDistance = Math.max(1, showcase.offsetHeight - stage.offsetHeight);
+        const progress = Math.max(0, Math.min(1, (stickyTop - rect.top) / totalDistance));
+        const phase = progress * (total - 1);
+        const active = Math.min(total - 1, Math.floor(phase + 0.5));
 
-    // 2. Draggable Track Dot & Track Click (Mouse + Touch)
-    function getPercentFromClientX(clientX) {
-        const centers = getTabCenters();
-        const rect = $track[0].getBoundingClientRect();
-        const raw = ((clientX - rect.left) / rect.width) * 100;
-        return Math.max(centers[0], Math.min(centers[centers.length - 1], raw));
-    }
+        // Desktop: smooth scroll-driven clip-path wipe
+        if (!mqMobile.matches) {
+            const speed = SPEED.desktop;
+            const reduced = mqReduced.matches;
 
-    function getNearestModeIndex(percent) {
-        const centers = getTabCenters();
-        let nearestIndex = 0;
-        let minDistance = Math.abs(percent - centers[0]);
+            panels.forEach((panel, i) => {
+                let cover = i === 0 ? 1 : Math.max(0, Math.min(1, (phase - (i - 1)) * speed));
+                if (reduced) cover = i <= active ? 1 : 0;
 
-        for (let i = 1; i < centers.length; i++) {
-            const dist = Math.abs(percent - centers[i]);
-            if (dist < minDistance) {
-                minDistance = dist;
-                nearestIndex = i;
-            }
-        }
-        return nearestIndex;
-    }
-
-    function handleTrackMove(clientX) {
-        const percent = getPercentFromClientX(clientX);
-        const nearestIndex = getNearestModeIndex(percent);
-        manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(nearestIndex, percent);
-    }
-
-    function handleTrackRelease(clientX) {
-        if (!isDraggingTrack) return;
-        isDraggingTrack = false;
-        $track.removeClass('is-dragging');
-
-        const percent = getPercentFromClientX(clientX);
-        const nearestIndex = getNearestModeIndex(percent);
-        manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(nearestIndex); // Snaps cleanly to active tab's calculated center
-    }
-
-    $track.on('mousedown', function (e) {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        isDraggingTrack = true;
-        $track.addClass('is-dragging');
-        handleTrackMove(e.clientX);
-    });
-
-    $(window).on('mousemove', function (e) {
-        if (!isDraggingTrack) return;
-        handleTrackMove(e.clientX);
-    });
-
-    $(window).on('mouseup', function (e) {
-        if (!isDraggingTrack) return;
-        handleTrackRelease(e.clientX);
-    });
-
-    $track.on('touchstart', function (e) {
-        const touch = e.originalEvent.touches[0];
-        if (!touch) return;
-        isDraggingTrack = true;
-        $track.addClass('is-dragging');
-        handleTrackMove(touch.clientX);
-    });
-
-    $(window).on('touchmove', function (e) {
-        if (!isDraggingTrack) return;
-        const touch = e.originalEvent.touches[0];
-        if (touch) handleTrackMove(touch.clientX);
-    });
-
-    $(window).on('touchend touchcancel', function (e) {
-        if (!isDraggingTrack) return;
-        const touch = e.originalEvent.changedTouches[0];
-        handleTrackRelease(touch ? touch.clientX : 0);
-    });
-
-    // 3. Scroll-Linked Progression
-    let ticking = false;
-    function onScroll() {
-        if (window.innerWidth < 768 || isDraggingTrack || Date.now() < manualOverrideUntil) return;
-
-        const rect = $section[0].getBoundingClientRect();
-        const titleOffset = $title.length ? $title[0].offsetHeight : 0;
-        const scrollableDistance = $section[0].offsetHeight - window.innerHeight - titleOffset;
-        if (scrollableDistance <= 0) return;
-
-        const rawProgress = (-rect.top - titleOffset) / scrollableDistance;
-        const clamped = Math.max(0, Math.min(1, rawProgress));
-
-        if (clamped < 0.34) {
-            setDeviceByIndex(0);
-        } else if (clamped < 0.68) {
-            setDeviceByIndex(1);
-        } else {
-            setDeviceByIndex(2);
-        }
-    }
-
-    // Recalculate dot alignment on window resize and initial load
-    function syncAlignment() {
-        const centers = getTabCenters();
-        $section[0].style.setProperty('--progress', centers[activeIndex] + '%');
-    }
-
-    $(window).on('scroll', function () {
-        if (!ticking) {
-            window.requestAnimationFrame(function () {
-                onScroll();
-                ticking = false;
+                panel.classList.toggle('is-active', i === active);
+                panel.style.zIndex = String(i + 1);
+                panel.style.clipPath = `inset(${((1 - cover) * 100).toFixed(2)}% 0px 0px 0px)`;
+                panel.inert = i !== active;
             });
-            ticking = true;
         }
+
+        syncStep(active);
+    }
+
+    function goToStep(targetIndex) {
+        const clamped = Math.max(0, Math.min(total - 1, targetIndex));
+        const totalDistance = Math.max(1, showcase.offsetHeight - stage.offsetHeight);
+        const showcaseTop = window.scrollY + showcase.getBoundingClientRect().top;
+        const targetScroll = (showcaseTop - stickyTop) + totalDistance * (clamped / (total - 1));
+
+        window.scrollTo({
+            top: targetScroll,
+            behavior: 'smooth'
+        });
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => goToStep(activeStep - 1));
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => goToStep(activeStep + 1));
+    }
+
+    function onScroll() {
+        if (!isTicking) {
+            isTicking = true;
+            requestAnimationFrame(updateStack);
+        }
+    }
+
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+        if (window.innerWidth !== lastW) {
+            lastW = window.innerWidth;
+            activeStep = -1; // Force resync when crossing desktop/mobile breakpoint
+            setup();
+        }
+        onScroll();
     });
 
-    $(window).on('resize load', syncAlignment);
-    syncAlignment();
-});
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    setup();
+    updateStack();
+})();
 /************************************** UI/UX Responsive *******************************/
 
 /************************************** UI/UX PROCESS *******************************/

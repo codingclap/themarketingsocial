@@ -1,6 +1,6 @@
 <svg width="731" height="503" viewBox="0 0 731 503" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="1.14171" y="1.14171" width="728.409" height="500.03" rx="20.1701" fill="white"/>
-<rect x="1.14171" y="1.14171" width="728.409" height="500.03" rx="20.1701" stroke="#555B69" stroke-width="2.28341" stroke-dasharray="9.13 6.09"/>
+<rect x="1.14171" y="1.14171" width="728.409" height="500.03" fill="#A8A2A2"/>
+<rect x="1.14171" y="1.14171" width="728.409" height="500.03" stroke="black" stroke-width="2.28341" stroke-dasharray="9.13 6.09"/>
 <g clip-path="url(#clip0_37_699)">
 <g clip-path="url(#clip1_37_699)">
 <rect x="26.6399" y="39.8115" width="33.4901" height="33.4901" rx="4.56683" fill="#D6D9D0"/>

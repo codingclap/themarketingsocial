@@ -501,7 +501,7 @@
     transform: translateY(0);
 }
 
- 
+
 
 /* ---------- Tablet & Mobile Responsiveness ---------- */
 @media (max-width: 1199.98px) {
@@ -2093,13 +2093,19 @@
 
 /* ---------- Taupe Interactive Band (Fills Remaining Viewport) ---------- */
 .uiux-process__band {
+   position: relative;
     flex: 1;
     display: flex;
     align-items: center;
     padding: clamp(2.5rem, 2rem + 2.5vw, 4.5rem) 0;
     background: var(--taupe-bg);
+    overflow: hidden;
+    isolation: isolate;
 }
 
+.uiux-process__band.is-even {
+    background-color: rgba(50, 45, 42, 1); /* Dark charcoal for 02, 04, 06, 08 */
+}
 .uiux-process__stage {
     display: grid;
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
@@ -2552,14 +2558,36 @@
 }
 
 /* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 1024px) {
+    .uiux-redesign__compare {
+        min-height: 280px;
+        max-height: 353px;
+    }
+}
+
 @media (max-width: 767.98px) {
+    .uiux-redesign__img {
+        object-position: top left;
+    }
+
     .uiux-redesign__compare {
         aspect-ratio: 4 / 3;
     }
 
     .uiux-redesign__compare {
-        min-height: 210px;
-        max-height: 220px;
+        min-height: 185px;
+        max-height: 197px;
+    }
+}
+
+@media (max-width: 425px) {
+    .uiux-redesign__compare {
+        aspect-ratio: 4 / 3;
+    }
+
+    .uiux-redesign__compare {
+        min-height: 145px;
+        max-height: 165px;
     }
 }
 
@@ -3880,7 +3908,8 @@
     --row-gap: clamp(0.75rem, 0.3rem + 2.6vw, 2.25rem);
     padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
     background: var(--bg);
-    color: var(--text-dark); 
+    color: var(--text-dark);
+    overflow: hidden;
 }
 
 .uiux-footerservices__inner {
