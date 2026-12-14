@@ -3424,7 +3424,6 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 100%);
     pointer-events: none;
 }
 
@@ -3451,8 +3450,8 @@
 .uiux-work__logo {
     display: block;
     width: auto;
-    max-width: min(241px, 41%);
-    max-height: 41%;
+    max-width: min(235px, 40%);
+    max-height: 35%;
     object-fit: contain;
     -webkit-user-drag: none;
 }
@@ -3460,7 +3459,7 @@
 /* Hover Overlay Layer: Dark Charcoal Fade + Staggered Text Reveal */
 .uiux-work__back {
     z-index: 3;
-    background: rgba(44, 40, 37, 0.95);
+    background: rgba(50, 45, 42, 1);
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -3495,7 +3494,7 @@
 
 .uiux-work__value {
     margin: 0;
-    font-size: clamp(1.02rem, 0.92rem + 0.45vw, 1.20rem);
+    font-size: clamp(1.02rem, 0.92rem + 0.30vw, 1.23rem);
     font-weight: 700;
     line-height: 1.22;
     color: #fff;
