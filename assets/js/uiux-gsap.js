@@ -367,7 +367,7 @@ jQuery(function ($) {
 
 
 /************************************** UI/UX Responsive *******************************/
-jQuery(function ($) {
+ jQuery(function ($) {
     const $section = $('.uiux-responsive');
     if (!$section.length) return;
 
@@ -377,20 +377,32 @@ jQuery(function ($) {
     const $device = $section.find('.uiux-responsive__device');
     const $screens = $section.find('.uiux-responsive__screen-img');
 
-    const modes = [
-        { name: 'desktop', progress: 27 },
-        { name: 'tablet', progress: 50 },
-        { name: 'mobile', progress: 73 }
-    ];
+    const modes = ['desktop', 'tablet', 'mobile'];
 
     let activeIndex = 0;
     let manualOverrideUntil = 0;
     let isDraggingTrack = false;
 
+    // Dynamically calculate the center % of each tab relative to the track
+    function getTabCenters() {
+        const trackRect = $track[0].getBoundingClientRect();
+        if (!trackRect.width) return [27, 50, 73];
+
+        return modes.map(function (modeName) {
+            const $tab = $tabs.filter('[data-device="' + modeName + '"]');
+            if (!$tab.length) return 50;
+            const tabRect = $tab[0].getBoundingClientRect();
+            const tabCenter = tabRect.left + (tabRect.width / 2);
+            const percent = ((tabCenter - trackRect.left) / trackRect.width) * 100;
+            return Math.max(0, Math.min(100, percent));
+        });
+    }
+
     function setDeviceByIndex(index, customProgress) {
         const clampedIndex = Math.max(0, Math.min(modes.length - 1, index));
-        const modeObj = modes[clampedIndex];
-        const progress = typeof customProgress === 'number' ? customProgress : modeObj.progress;
+        const modeName = modes[clampedIndex];
+        const centers = getTabCenters();
+        const progress = typeof customProgress === 'number' ? customProgress : centers[clampedIndex];
 
         $section[0].style.setProperty('--progress', progress + '%');
 
@@ -398,38 +410,46 @@ jQuery(function ($) {
         activeIndex = clampedIndex;
 
         $tabs.removeClass('is-active').attr('aria-selected', 'false');
-        $tabs.filter('[data-device="' + modeObj.name + '"]')
+        $tabs.filter('[data-device="' + modeName + '"]')
             .addClass('is-active')
             .attr('aria-selected', 'true');
 
-        $device.attr('data-mode', modeObj.name);
+        $device.attr('data-mode', modeName);
 
         $screens.removeClass('is-active');
-        $screens.filter('[data-screen="' + modeObj.name + '"]').addClass('is-active');
+        $screens.filter('[data-screen="' + modeName + '"]').addClass('is-active');
     }
 
     // 1. Tab Click Handler
     $tabs.on('click', function () {
-        const $btn = $(this);
-        const device = $btn.data('device');
-        const progress = Number($btn.data('progress'));
-        const targetIndex = modes.findIndex(function (m) { return m.name === device; });
+        const device = $(this).data('device');
+        const targetIndex = modes.indexOf(device);
 
         manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(targetIndex, progress);
+        setDeviceByIndex(targetIndex);
     });
 
     // 2. Draggable Track Dot & Track Click (Mouse + Touch)
     function getPercentFromClientX(clientX) {
+        const centers = getTabCenters();
         const rect = $track[0].getBoundingClientRect();
         const raw = ((clientX - rect.left) / rect.width) * 100;
-        return Math.max(27, Math.min(73, raw));
+        return Math.max(centers[0], Math.min(centers[centers.length - 1], raw));
     }
 
     function getNearestModeIndex(percent) {
-        if (percent < 38.5) return 0; // Desktop (27%)
-        if (percent < 61.5) return 1; // Tablet (50%)
-        return 2;                     // Mobile (73%)
+        const centers = getTabCenters();
+        let nearestIndex = 0;
+        let minDistance = Math.abs(percent - centers[0]);
+
+        for (let i = 1; i < centers.length; i++) {
+            const dist = Math.abs(percent - centers[i]);
+            if (dist < minDistance) {
+                minDistance = dist;
+                nearestIndex = i;
+            }
+        }
+        return nearestIndex;
     }
 
     function handleTrackMove(clientX) {
@@ -447,7 +467,7 @@ jQuery(function ($) {
         const percent = getPercentFromClientX(clientX);
         const nearestIndex = getNearestModeIndex(percent);
         manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(nearestIndex, modes[nearestIndex].progress);
+        setDeviceByIndex(nearestIndex); // Snaps cleanly to active tab's calculated center
     }
 
     $track.on('mousedown', function (e) {
@@ -488,7 +508,7 @@ jQuery(function ($) {
         handleTrackRelease(touch ? touch.clientX : 0);
     });
 
-    // 3. Scroll-Linked Progression (Starts after title scrolls past)
+    // 3. Scroll-Linked Progression
     let ticking = false;
     function onScroll() {
         if (window.innerWidth < 768 || isDraggingTrack || Date.now() < manualOverrideUntil) return;
@@ -502,15 +522,21 @@ jQuery(function ($) {
         const clamped = Math.max(0, Math.min(1, rawProgress));
 
         if (clamped < 0.34) {
-            setDeviceByIndex(0, 27);
+            setDeviceByIndex(0);
         } else if (clamped < 0.68) {
-            setDeviceByIndex(1, 50);
+            setDeviceByIndex(1);
         } else {
-            setDeviceByIndex(2, 73);
+            setDeviceByIndex(2);
         }
     }
 
-    $(window).on('scroll resize', function () {
+    // Recalculate dot alignment on window resize and initial load
+    function syncAlignment() {
+        const centers = getTabCenters();
+        $section[0].style.setProperty('--progress', centers[activeIndex] + '%');
+    }
+
+    $(window).on('scroll', function () {
         if (!ticking) {
             window.requestAnimationFrame(function () {
                 onScroll();
@@ -519,6 +545,9 @@ jQuery(function ($) {
             ticking = true;
         }
     });
+
+    $(window).on('resize load', syncAlignment);
+    syncAlignment();
 });
 /************************************** UI/UX Responsive *******************************/
 
