@@ -1997,7 +1997,7 @@
    UI Design that combines functionality with visual identity
    ========================================================================== */
 
- /* ==========================================================================
+/* ==========================================================================
    Our UI UX design process  
    ========================================================================== */
 .uiux-process {
@@ -2007,7 +2007,8 @@
     --taupe-bg: #A09183;
     --radius: 20px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --sticky-top: -100px; /* Change to your navbar height (e.g. 80px) if needed */
+    --sticky-top: -100px;
+    /* Change to your navbar height (e.g. 80px) if needed */
     position: relative;
     background: var(--bg);
     color: #fff;
@@ -2264,7 +2265,7 @@
     }
 
     .uiux-process__media {
-        order: -1; 
+        order: -1;
         margin-inline: auto;
     }
 
@@ -2297,11 +2298,12 @@
         min-height: 205px;
     }
 }
- /* ==========================================================================
+
+/* ==========================================================================
    Our UI UX design process  
    ========================================================================== */
 
-   
+
 /* ==========================================================================
    UI UX Redesign Services (Before/After Slider + Continuous Marquee)
    ========================================================================== */
@@ -2961,7 +2963,7 @@
     content: "";
     width: 100%;
     height: 2px;
-    background:#BDBDBD;
+    background: #BDBDBD;
     border-radius: 999px;
 }
 
@@ -2986,7 +2988,7 @@
     height: 18px;
     border-radius: 50%;
     background: var(--brand-red);
-    transform: translate(-50%, -50%); 
+    transform: translate(-50%, -50%);
     cursor: grab;
     transition: left 0.55s var(--ease), transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -3056,6 +3058,7 @@
         opacity: 0;
         transform: translateY(10px) scale(0.985);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -3204,7 +3207,7 @@
     background: rgba(50, 45, 42, 0.42);
     backdrop-filter: blur(2.4px);
     -webkit-backdrop-filter: blur(2.4px);
-    font-size: clamp(0.88rem, 0.8rem + 0.3vw, 1.05rem);
+    font-size: clamp(0.96rem, 0.8rem + 0.50vw, 1.3rem);
     font-weight: 700;
     line-height: 1.35;
     letter-spacing: 0.02em;
@@ -3268,3 +3271,805 @@
 /* ==========================================================================
    Why Choose The Marketing Socials
    ========================================================================== */
+
+
+/* ==========================================================================
+   Our UI UX Design Work in Action (2-Card Grid / Auto-Slider + Smooth Hover Fade)
+   ========================================================================== */
+.uiux-work {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --card-back: #2C2825;
+    --radius: 15px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --gap: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+    padding: clamp(3.5rem, 3rem + 3.5vw, 5.75rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.uiux-work__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header Row ---------- */
+.uiux-work__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+}
+
+.uiux-work__head {
+    max-width: 820px;
+}
+
+.uiux-work__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.uiux-work__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 200;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.uiux-work__lead {
+    margin: clamp(0.65rem, 0.5rem + 0.5vw, 0.95rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--brand-red);
+}
+
+/* ---------- Top-Right Slider Arrows (Matching .uiux-process) ---------- */
+.uiux-work__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+    padding-bottom: 0.25rem;
+}
+
+.uiux-work__nav[hidden] {
+    display: none !important;
+}
+
+.uiux-work__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-work__arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+    pointer-events: none;
+}
+
+.uiux-work__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.uiux-work__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+/* ---------- Viewport & Track (2-Column Grid when <=2 cards, Slider when >2) ---------- */
+.uiux-work__viewport {
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.uiux-work__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+    transition: transform 0.65s var(--ease);
+    will-change: transform;
+}
+
+/* Slider Mode (Auto-enabled by JS when cards > 2 on desktop or > 1 on mobile) */
+.uiux-work__track.is-slider {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--gap);
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.uiux-work__track.owl-carousel {
+    display: block;
+}
+
+.uiux-work__track.is-slider .uiux-work__card {
+    flex: 0 0 calc((100% - var(--gap)) / 2);
+    max-width: calc((100% - var(--gap)) / 2);
+}
+
+.uiux-work__track.owl-carousel .uiux-work__card {
+    width: 100%;
+}
+
+/* ---------- Card Container & Smooth Fade Transition ---------- */
+.uiux-work__card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 760 / 560;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #1b1918;
+    cursor: pointer;
+    outline: none;
+}
+
+.uiux-work__card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.uiux-work__front,
+.uiux-work__back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.uiux-work__front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 100%);
+    pointer-events: none;
+}
+
+.uiux-work__bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease);
+    -webkit-user-drag: none;
+}
+
+.uiux-work__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+}
+
+.uiux-work__logo {
+    display: block;
+    width: auto;
+    max-width: min(241px, 41%);
+    max-height: 41%;
+    object-fit: contain;
+    -webkit-user-drag: none;
+}
+
+/* Hover Overlay Layer: Dark Charcoal Fade + Staggered Text Reveal */
+.uiux-work__back {
+    z-index: 3;
+    background: rgba(44, 40, 37, 0.95);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.75rem, 1.4rem + 2vw, 3.25rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+}
+
+.uiux-work__meta {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.1rem, 0.85rem + 1.1vw, 1.85rem);
+}
+
+.uiux-work__meta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
+}
+
+.uiux-work__label {
+    font-size: clamp(0.82rem, 0.78rem + 0.2vw, 1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 1);
+}
+
+.uiux-work__value {
+    margin: 0;
+    font-size: clamp(1.02rem, 0.92rem + 0.45vw, 1.20rem);
+    font-weight: 700;
+    line-height: 1.22;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* Active / Hover / Keyboard Focus States */
+.uiux-work__card:hover .uiux-work__bg,
+.uiux-work__card:focus-visible .uiux-work__bg,
+.uiux-work__card.is-active .uiux-work__bg {
+    transform: scale(1.05);
+}
+
+.uiux-work__card:hover .uiux-work__overlay,
+.uiux-work__card:focus-visible .uiux-work__overlay,
+.uiux-work__card.is-active .uiux-work__overlay {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.uiux-work__card:hover .uiux-work__back,
+.uiux-work__card:focus-visible .uiux-work__back,
+.uiux-work__card.is-active .uiux-work__back {
+    opacity: 1;
+    visibility: visible;
+}
+
+.uiux-work__card:hover .uiux-work__meta-group,
+.uiux-work__card:focus-visible .uiux-work__meta-group,
+.uiux-work__card.is-active .uiux-work__meta-group {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.uiux-work__card:hover .uiux-work__meta-group:nth-child(1),
+.uiux-work__card:focus-visible .uiux-work__meta-group:nth-child(1),
+.uiux-work__card.is-active .uiux-work__meta-group:nth-child(1) {
+    transition-delay: 0.06s;
+}
+
+.uiux-work__card:hover .uiux-work__meta-group:nth-child(2),
+.uiux-work__card:focus-visible .uiux-work__meta-group:nth-child(2),
+.uiux-work__card.is-active .uiux-work__meta-group:nth-child(2) {
+    transition-delay: 0.13s;
+}
+
+.uiux-work__card:hover .uiux-work__meta-group:nth-child(3),
+.uiux-work__card:focus-visible .uiux-work__meta-group:nth-child(3),
+.uiux-work__card.is-active .uiux-work__meta-group:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+/* ---------- Centered Outlined Pill CTA Button ---------- */
+.uiux-work__cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2.25rem, 1.8rem + 1.8vw, 3.5rem);
+}
+
+.uiux-work__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--brand-red);
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+.uiux-work__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-work__cta:hover,
+.uiux-work__cta:focus-visible {
+    color: #fff;
+}
+
+.uiux-work__cta:hover::before,
+.uiux-work__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .uiux-work__card {
+        aspect-ratio: 4 / 3.4;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .uiux-work__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .uiux-work__nav {
+        align-self: flex-end;
+    }
+
+    .uiux-work__track {
+        grid-template-columns: 1fr;
+    }
+
+    .uiux-work__track.is-slider .uiux-work__card {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .uiux-work__card {
+        aspect-ratio: 4 / 3.8;
+    }
+
+    .uiux-work__back {
+        padding: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   Our UI UX Design Work in Action
+   ========================================================================== */
+
+/* ==========================================================================
+   UI UX Design vs Web Design Comparison Section (Interactive Hover Polish)
+   ========================================================================== */
+.uiux-vs-web {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --text-dark: #000;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--bg);
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.uiux-vs-web__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Centered Italic Serif Heading ---------- */
+.uiux-vs-web__header {
+    max-width: 960px;
+    margin: 0 auto clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+}
+
+.uiux-vs-web__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1.15rem + 2.3vw, 44px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+    color: #000;
+}
+
+/* ---------- Top & Bottom Text Blocks ---------- */
+.uiux-vs-web__block {
+    max-width: 1000px;
+    margin-inline: auto;
+    transition: transform 0.45s var(--ease);
+}
+
+.uiux-vs-web__block--top {
+    margin-bottom: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.uiux-vs-web__block--bottom {
+    margin-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+}
+
+.uiux-vs-web__subtitle {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem);
+    padding-bottom: 0.3rem;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--brand-red);
+    transition: transform 0.4s var(--ease), letter-spacing 0.4s var(--ease);
+}
+
+/* Animated center-expanding underline on block hover */
+.uiux-vs-web__subtitle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--brand-red);
+    transform: translateX(-50%);
+    transition: width 0.45s var(--ease);
+}
+
+.uiux-vs-web__block:hover .uiux-vs-web__subtitle {
+    transform: translateY(-2px);
+    letter-spacing: 0.03em;
+}
+
+.uiux-vs-web__block:hover .uiux-vs-web__subtitle::after {
+    width: 100%;
+}
+
+.uiux-vs-web__desc {
+    margin: 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.28vw, 1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-dark);
+    transition: color 0.35s ease;
+}
+
+.uiux-vs-web__block:hover .uiux-vs-web__desc {
+    color: #000;
+}
+
+/* ---------- Center Split Visual Showcase (Focus-Spotlight Hover) ---------- */
+.uiux-vs-web__showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    max-width: 1460px;
+    margin-inline: auto;
+    overflow: hidden;
+}
+
+.uiux-vs-web__media {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 730 / 450;
+    overflow: hidden;
+    background: #dcd4cc;
+    transition: opacity 0.55s var(--ease);
+}
+
+/* Subtle diagonal glass sheen sweep on hover */
+.uiux-vs-web__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* background: linear-gradient(115deg,
+            rgba(255, 255, 255, 0) 25%,
+            rgba(255, 255, 255, 0.16) 50%,
+            rgba(255, 255, 255, 0) 75%); */
+    transform: translateX(-120%);
+    transition: transform 0.85s var(--ease);
+    pointer-events: none;
+}
+
+.uiux-vs-web__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.85s var(--ease), filter 0.55s var(--ease);
+    -webkit-user-drag: none;
+}
+
+/* Dim non-hovered sibling panel slightly so the hovered panel pops */
+/* .uiux-vs-web__showcase:hover .uiux-vs-web__media:not(:hover) {
+    opacity: 0.78;
+} */
+
+.uiux-vs-web__media:hover img {
+    transform: scale(1.045);
+}
+
+.uiux-vs-web__media:hover::after {
+    transform: translateX(120%);
+}
+
+/* Cross-highlight matching image when hovering top (UI/UX) or bottom (Web Design) text */
+.uiux-vs-web:has(.uiux-vs-web__block--top:hover) .uiux-vs-web__media:first-child img,
+.uiux-vs-web:has(.uiux-vs-web__block--bottom:hover) .uiux-vs-web__media:last-child img {
+    transform: scale(1.035);
+}
+
+.uiux-vs-web:has(.uiux-vs-web__block--top:hover) .uiux-vs-web__media:last-child,
+.uiux-vs-web:has(.uiux-vs-web__block--bottom:hover) .uiux-vs-web__media:first-child {
+    opacity: 0.82;
+}
+
+/* ---------- Centered Filled Pill CTA Button ---------- */
+.uiux-vs-web__cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+}
+
+.uiux-vs-web__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: var(--brand-red);
+    color: #D9D9D9;
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color 0.4s ease, transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.uiux-vs-web__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.uiux-vs-web__cta:hover,
+.uiux-vs-web__cta:focus-visible {
+    color: var(--brand-red);
+    /* box-shadow: 0 8px 20px rgba(109, 39, 50, 0.16); */
+}
+
+.uiux-vs-web__cta:hover::before,
+.uiux-vs-web__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 767.98px) {
+
+    .uiux-vs-web__title br,
+    .uiux-vs-web__desc br {
+        display: none;
+    }
+
+    .uiux-vs-web__showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .uiux-vs-web__media {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+/* ==========================================================================
+   UI UX Design vs Web Design Comparison Section
+   ========================================================================== */
+
+/* ======================================================================
+                                uiux-services
+   ====================================================================== */
+.uiux-services {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --bg: #322D2A;
+    --row-gap: clamp(0.75rem, 0.3rem + 2.6vw, 2.25rem);
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--bg);
+    color: var(--text-dark); 
+}
+
+.uiux-services__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Heading: white Playfair italic */
+.uiux-services__heading {
+    margin: 0 0 clamp(1.75rem, 1rem + 3.5vw, 3.75rem);
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* Rows */
+.uiux-services__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--row-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uiux-services__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+}
+
+/* Image: one big rounded corner, cut with container units so the curve follows the image width */
+.uiux-services__media {
+    container-type: inline-size;
+    margin: 0;
+    aspect-ratio: 49 / 10;
+    overflow: hidden;
+}
+
+.uiux-services__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--bg);
+    /* shows while the image loads */
+    transform: scale(1);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Which corner is curved (set per row in the HTML) */
+.uiux-services__media--bl img {
+    border-bottom-left-radius: 20cqw;
+}
+
+.uiux-services__media--br img {
+    border-bottom-right-radius: 20cqw;
+}
+
+.uiux-services__media--tl img {
+    border-top-left-radius: 20cqw;
+}
+
+.uiux-services__media--tr img {
+    border-top-right-radius: 20cqw;
+}
+
+@media (hover: hover) {
+    .uiux-services__row:hover .uiux-services__media img {
+        transform: scale(1.04);
+    }
+}
+
+/* Text */
+.uiux-services__body {
+    min-width: 0;
+}
+
+.uiux-services__title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.1rem, 0.85rem + 1vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.uiux-services__text {
+    max-width: 30em;
+    margin: 0;
+    font-size: clamp(0.90rem, 0.72rem + 0.4vw, 1.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Desktop: image on the right means text on the left, and the other way round */
+.uiux-services__row--media-right .uiux-services__media {
+    order: 2;
+}
+
+.uiux-services__row--media-right .uiux-services__body {
+    order: 1;
+    padding-right: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Image on the left: text sits on the right edge, right-aligned */
+.uiux-services__row--media-left .uiux-services__body {
+    padding-left: clamp(1rem, 0.5rem + 1.8vw, 2rem);
+    text-align: right;
+}
+
+.uiux-services__row--media-left .uiux-services__text {
+    margin-left: auto;
+}
+
+/* Mobile: stack each row, image first */
+@media (max-width: 767.98px) {
+    .uiux-services__list {
+        gap: clamp(1.75rem, 1rem + 4vw, 2.5rem);
+    }
+
+    .uiux-services__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+    }
+
+    .uiux-services__media {
+        aspect-ratio: 16 / 7;
+    }
+
+    .uiux-services__row--media-right .uiux-services__media,
+    .uiux-services__row--media-right .uiux-services__body {
+        order: 0;
+    }
+
+    .uiux-services__row--media-right .uiux-services__body,
+    .uiux-services__row--media-left .uiux-services__body {
+        padding: 0;
+        text-align: left;
+    }
+
+    .uiux-services__row--media-left .uiux-services__text {
+        margin-left: 0;
+    }
+
+    .uiux-services__media--bl img {
+        border-bottom-left-radius: 32cqw;
+    }
+
+    .uiux-services__media--br img {
+        border-bottom-right-radius: 32cqw;
+    }
+
+    .uiux-services__media--tl img {
+        border-top-left-radius: 32cqw;
+    }
+
+    .uiux-services__media--tr img {
+        border-top-right-radius: 32cqw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uiux-services__row:hover .uiux-services__media img {
+        transform: none;
+    }
+}
+
+/* ======================================================================
+                                uiux-services
+   ====================================================================== */
