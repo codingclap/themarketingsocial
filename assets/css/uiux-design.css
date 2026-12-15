@@ -2849,15 +2849,14 @@
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     padding: clamp(3.5rem, 3rem + 4vw, 6rem) 0;
-    height: 240vh;
+    height: auto;
     background: var(--bg);
     color: #000;
 }
 
 .uiux-responsive__sticky {
-    position: sticky;
-    top: 0;
-    min-height: 100vh;
+   position: relative;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;

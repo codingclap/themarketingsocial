@@ -367,21 +367,17 @@ jQuery(function ($) {
 
 
 /************************************** UI/UX Responsive *******************************/
- jQuery(function ($) {
+  jQuery(function ($) {
     const $section = $('.uiux-responsive');
     if (!$section.length) return;
 
-    const $title = $section.find('.uiux-responsive__title');
     const $tabs = $section.find('.uiux-responsive__tab');
     const $track = $section.find('.uiux-responsive__track');
     const $device = $section.find('.uiux-responsive__device');
     const $screens = $section.find('.uiux-responsive__screen-img');
 
     const modes = ['desktop', 'tablet', 'mobile'];
-
     let activeIndex = 0;
-    let manualOverrideUntil = 0;
-    let isDraggingTrack = false;
 
     // Dynamically calculate the exact horizontal center % of each pill relative to the full-width track
     function getTabCenters() {
@@ -398,13 +394,12 @@ jQuery(function ($) {
         });
     }
 
-    function setDeviceByIndex(index, customProgress) {
+    function setDeviceByIndex(index) {
         const clampedIndex = Math.max(0, Math.min(modes.length - 1, index));
         const modeName = modes[clampedIndex];
         const centers = getTabCenters();
-        const progress = typeof customProgress === 'number' ? customProgress : centers[clampedIndex];
 
-        $section[0].style.setProperty('--progress', progress + '%');
+        $section[0].style.setProperty('--progress', centers[clampedIndex] + '%');
 
         if (activeIndex === clampedIndex) return;
         activeIndex = clampedIndex;
@@ -420,130 +415,17 @@ jQuery(function ($) {
         $screens.filter('[data-screen="' + modeName + '"]').addClass('is-active');
     }
 
-    // 1. Tab Click Handler
+    // Button Click Handler Only
     $tabs.on('click', function () {
         const device = $(this).data('device');
         const targetIndex = modes.indexOf(device);
-
-        manualOverrideUntil = Date.now() + 1600;
         setDeviceByIndex(targetIndex);
     });
-
-    // 2. Draggable Track Dot & Track Click (Mouse + Touch)
-    function getPercentFromClientX(clientX) {
-        const centers = getTabCenters();
-        const rect = $track[0].getBoundingClientRect();
-        const raw = ((clientX - rect.left) / rect.width) * 100;
-        return Math.max(centers[0], Math.min(centers[centers.length - 1], raw));
-    }
-
-    function getNearestModeIndex(percent) {
-        const centers = getTabCenters();
-        let nearestIndex = 0;
-        let minDistance = Math.abs(percent - centers[0]);
-
-        for (let i = 1; i < centers.length; i++) {
-            const dist = Math.abs(percent - centers[i]);
-            if (dist < minDistance) {
-                minDistance = dist;
-                nearestIndex = i;
-            }
-        }
-        return nearestIndex;
-    }
-
-    function handleTrackMove(clientX) {
-        const percent = getPercentFromClientX(clientX);
-        const nearestIndex = getNearestModeIndex(percent);
-        manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(nearestIndex, percent);
-    }
-
-    function handleTrackRelease(clientX) {
-        if (!isDraggingTrack) return;
-        isDraggingTrack = false;
-        $track.removeClass('is-dragging');
-
-        const percent = getPercentFromClientX(clientX);
-        const nearestIndex = getNearestModeIndex(percent);
-        manualOverrideUntil = Date.now() + 1600;
-        setDeviceByIndex(nearestIndex);
-    }
-
-    $track.on('mousedown', function (e) {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        isDraggingTrack = true;
-        $track.addClass('is-dragging');
-        handleTrackMove(e.clientX);
-    });
-
-    $(window).on('mousemove', function (e) {
-        if (!isDraggingTrack) return;
-        handleTrackMove(e.clientX);
-    });
-
-    $(window).on('mouseup', function (e) {
-        if (!isDraggingTrack) return;
-        handleTrackRelease(e.clientX);
-    });
-
-    $track.on('touchstart', function (e) {
-        const touch = e.originalEvent.touches[0];
-        if (!touch) return;
-        isDraggingTrack = true;
-        $track.addClass('is-dragging');
-        handleTrackMove(touch.clientX);
-    });
-
-    $(window).on('touchmove', function (e) {
-        if (!isDraggingTrack) return;
-        const touch = e.originalEvent.touches[0];
-        if (touch) handleTrackMove(touch.clientX);
-    });
-
-    $(window).on('touchend touchcancel', function (e) {
-        if (!isDraggingTrack) return;
-        const touch = e.originalEvent.changedTouches[0];
-        handleTrackRelease(touch ? touch.clientX : 0);
-    });
-
-    // 3. Scroll-Linked Progression
-    let ticking = false;
-    function onScroll() {
-        if (window.innerWidth < 768 || isDraggingTrack || Date.now() < manualOverrideUntil) return;
-
-        const rect = $section[0].getBoundingClientRect();
-        const titleOffset = $title.length ? $title[0].offsetHeight : 0;
-        const scrollableDistance = $section[0].offsetHeight - window.innerHeight - titleOffset;
-        if (scrollableDistance <= 0) return;
-
-        const rawProgress = (-rect.top - titleOffset) / scrollableDistance;
-        const clamped = Math.max(0, Math.min(1, rawProgress));
-
-        if (clamped < 0.34) {
-            setDeviceByIndex(0);
-        } else if (clamped < 0.68) {
-            setDeviceByIndex(1);
-        } else {
-            setDeviceByIndex(2);
-        }
-    }
 
     function syncAlignment() {
         const centers = getTabCenters();
         $section[0].style.setProperty('--progress', centers[activeIndex] + '%');
     }
-
-    $(window).on('scroll', function () {
-        if (!ticking) {
-            window.requestAnimationFrame(function () {
-                onScroll();
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
 
     $(window).on('resize load', syncAlignment);
     syncAlignment();
