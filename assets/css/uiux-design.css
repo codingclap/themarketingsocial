@@ -1070,6 +1070,59 @@
     will-change: transform;
 }
 
+/* ---------- Filter Pills + Slider Arrows Bar ---------- */
+.uiux-portfolio__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+}
+
+.uiux-portfolio__controls .uiux-portfolio__filters {
+    margin-bottom: 0;
+}
+
+.uiux-portfolio__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+}
+
+.uiux-portfolio__nav[hidden] {
+    display: none !important;
+}
+
+.uiux-portfolio__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.uiux-portfolio__arrow svg {
+    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
+}
+
+.uiux-portfolio__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.uiux-portfolio__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+.uiux-portfolio__arrow:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 3px;
+}
+
 .uiux-portfolio__carousel .owl-item {
     flex-shrink: 0;
 }
@@ -1236,6 +1289,16 @@
 
     .uiux-portfolio__card-btn {
         padding: 0.55rem 1rem;
+    }
+
+    .uiux-portfolio__controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .uiux-portfolio__nav {
+        align-self: flex-end;
     }
 
     .uiux-portfolio__filters {
@@ -2093,7 +2156,7 @@
 
 /* ---------- Taupe Interactive Band (Fills Remaining Viewport) ---------- */
 .uiux-process__band {
-   position: relative;
+    position: relative;
     flex: 1;
     display: flex;
     align-items: center;
@@ -2104,8 +2167,10 @@
 }
 
 .uiux-process__band.is-even {
-    background-color: rgba(50, 45, 42, 1); /* Dark charcoal for 02, 04, 06, 08 */
+    background-color: rgba(50, 45, 42, 1);
+    /* Dark charcoal for 02, 04, 06, 08 */
 }
+
 .uiux-process__stage {
     display: grid;
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
@@ -2245,6 +2310,7 @@
         visibility: visible;
         animation: uiuxProcessTextIn 0.45s var(--ease) both;
     }
+
     .uiux-process__head-wrap {
         padding: clamp(2rem, 1.5rem + 2vw, 3rem) 0 clamp(1.25rem, 1rem + 3vw, 3.75rem);
     }
@@ -2855,7 +2921,7 @@
 }
 
 .uiux-responsive__sticky {
-   position: relative;
+    position: relative;
     min-height: auto;
     display: flex;
     flex-direction: column;

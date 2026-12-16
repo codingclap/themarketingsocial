@@ -457,26 +457,46 @@
             </div>
 
             <!-- Category Filter Pills -->
-            <div class="uiux-portfolio__filters" role="tablist" aria-label="Portfolio categories" data-aos="fade-up"
-                data-aos-duration="1800" data-aos-delay="150">
-                <button type="button" class="uiux-portfolio__filter is-active" data-filter="all" role="tab"
-                    aria-selected="true" data-fontfamily='Helventica-Regular'>
-                    All
-                </button>
-                <button type="button" class="uiux-portfolio__filter" data-filter="websites" role="tab"
-                    aria-selected="false" data-fontfamily='Helventica-Regular'>
-                    Websites
-                </button>
-                <button type="button" class="uiux-portfolio__filter" data-filter="ecommerce" role="tab"
-                    aria-selected="false" data-fontfamily='Helventica-Regular'>
-                    E-commerce
-                </button>
-                <button type="button" class="uiux-portfolio__filter" data-filter="landing-pages" role="tab"
-                    aria-selected="false" data-fontfamily='Helventica-Regular'>
-                    Landing Pages
-                </button>
-            </div>
+            <!-- Filter Pills (Left) + Arrows (Right) -->
+            <div class="uiux-portfolio__controls" data-aos="fade-up" data-aos-duration="1800" data-aos-delay="150">
+                <div class="uiux-portfolio__filters" role="tablist" aria-label="Portfolio categories">
+                    <button type="button" class="uiux-portfolio__filter is-active" data-filter="all" role="tab"
+                        aria-selected="true" data-fontfamily="Helventica-Regular">
+                        All
+                    </button>
+                    <button type="button" class="uiux-portfolio__filter" data-filter="websites" role="tab"
+                        aria-selected="false" data-fontfamily="Helventica-Regular">
+                        Websites
+                    </button>
+                    <button type="button" class="uiux-portfolio__filter" data-filter="ecommerce" role="tab"
+                        aria-selected="false" data-fontfamily="Helventica-Regular">
+                        E-commerce
+                    </button>
+                    <button type="button" class="uiux-portfolio__filter" data-filter="landing-pages" role="tab"
+                        aria-selected="false" data-fontfamily="Helventica-Regular">
+                        Landing Pages
+                    </button>
+                </div>
 
+                <div class="uiux-portfolio__nav" aria-label="Portfolio slider controls">
+                    <button type="button" class="uiux-portfolio__arrow uiux-portfolio__arrow--prev"
+                        aria-label="Previous project">
+                        <svg width="42" height="23" viewBox="0 0 47 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M46.5 11.0459L46.5 12.5459L1.5 12.5459L1.5 11.0459L1.5 9.5459L46.5 9.5459L46.5 11.0459ZM0.439339 12.1066C-0.146446 11.5208 -0.146446 10.571 0.439339 9.98524L9.98528 0.4393C10.5711 -0.146487 11.5208 -0.146487 12.1066 0.4393C12.6924 1.02509 12.6924 1.97483 12.1066 2.56062L3.62132 11.0459L12.1066 19.5312C12.6924 20.117 12.6924 21.0667 12.1066 21.6525C11.5208 22.2383 10.5711 22.2383 9.98528 21.6525L0.439339 12.1066Z"
+                                fill="#6D2732" />
+                        </svg>
+                    </button>
+                    <button type="button" class="uiux-portfolio__arrow uiux-portfolio__arrow--next"
+                        aria-label="Next project">
+                        <svg width="42" height="23" viewBox="0 0 47 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M0 11.0459L-1.31134e-07 12.5459L45 12.5459L45 11.0459L45 9.5459L1.31134e-07 9.5459L0 11.0459ZM46.0607 12.1066C46.6464 11.5208 46.6464 10.571 46.0607 9.98524L36.5147 0.4393C35.9289 -0.146487 34.9792 -0.146487 34.3934 0.4393C33.8076 1.02509 33.8076 1.97483 34.3934 2.56062L42.8787 11.0459L34.3934 19.5312C33.8076 20.117 33.8076 21.0667 34.3934 21.6525C34.9792 22.2383 35.9289 22.2383 36.5147 21.6525L46.0607 12.1066Z"
+                                fill="#6D2732" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
             <!-- Portfolio Owl Carousel (Left-Aligned with Header + Right Bleed) -->
             <div class="uiux-portfolio__slider-wrap" data-aos="fade-up" data-aos-duration="1800" data-aos-delay="200">
                 <div class="owl-carousel uiux-portfolio__carousel">
@@ -580,12 +600,11 @@
 
             <!-- Bottom Primary CTA -->
             <div class="uiux-portfolio__footer" data-aos="fade-up" data-aos-duration="1800" data-aos-delay="150">
-                <a href="#allProjectsModal" class="uiux-portfolio__cta uiux-hero__btn--outline"
-                    data-bs-toggle="modal"
+                <a href="#allProjectsModal" class="uiux-portfolio__cta uiux-hero__btn--outline" data-bs-toggle="modal"
                     data-bs-target="#allProjectsModal" data-fontfamily="Helventica-Regular">
                     View Our UI UX Design Work
                 </a>
-                 
+
             </div>
 
         </div>
@@ -1902,8 +1921,7 @@
         <div class="modal-dialog modal-90">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 class="modal-title" id="allProjectsModalLabel" data-fontfamily="Helventica-Regular">Our
-                        Portfolio Projects</h2>
+                    <h2 class="modal-title" id="allProjectsModalLabel" data-fontfamily="Helventica-Regular">Featured Projects</h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -1913,7 +1931,7 @@
                         <div class="col-12 col-md-4">
                             <div class="project-card">
                                 <div class="project-thumb"
-                                    style="background-image:url('https://themarketingsocials.com/wp-content/themes/themarketingsocials/assets/images/project/project-4.webp');">
+                                    style="background-image:url('assets/images/uiuxdesign/project-signature-developers.webp');">
                                 </div>
                                 <div class="project-info">
                                     <span class="project-industry" data-fontfamily="Helventica-Regular"> Luxury Real
@@ -1931,7 +1949,7 @@
                         <div class="col-12 col-md-4">
                             <div class="project-card">
                                 <div class="project-thumb"
-                                    style="background-image:url('https://themarketingsocials.com/wp-content/themes/themarketingsocials/assets/images/project/project-7.webp');">
+                                    style="background-image:url('assets/images/uiuxdesign/project-pinkcake.webp');">
                                 </div>
                                 <div class="project-info">
                                     <span class="project-industry" data-fontfamily="Helventica-Regular">Food &
@@ -1948,7 +1966,7 @@
                         <div class="col-12 col-md-4">
                             <div class="project-card">
                                 <div class="project-thumb"
-                                    style="background-image:url('https://themarketingsocials.com/wp-content/themes/themarketingsocials/assets/images/project/project-8.webp');">
+                                    style="background-image:url('assets/images/uiuxdesign/project-residence22.webp');">
                                 </div>
                                 <div class="project-info">
                                     <span class="project-industry" data-fontfamily="Helventica-Regular">Luxury Real

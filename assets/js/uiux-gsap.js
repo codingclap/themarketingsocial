@@ -215,6 +215,9 @@ jQuery(function ($) {
 
     const $carousel = $section.find('.uiux-portfolio__carousel');
     const $filters = $section.find('.uiux-portfolio__filter');
+    const $nav = $section.find('.uiux-portfolio__nav');
+    const $prevBtn = $section.find('.uiux-portfolio__arrow--prev');
+    const $nextBtn = $section.find('.uiux-portfolio__arrow--next');
 
     // Keep one clean copy of the original 5 cards
     const $masterCards = $carousel.children('.uiux-portfolio__card').clone(false);
@@ -230,7 +233,14 @@ jQuery(function ($) {
             : $masterCards.filter('[data-category="' + filterCategory + '"]').clone(false);
 
         const count = $filtered.length;
-        const canLoop = count > 2; // Only loop/autoplay when there are 3+ unique cards
+        const canLoop = count > 2;
+
+        // Show arrows only when there are multiple cards to slide
+        if (count > 1) {
+            $nav.removeAttr('hidden').show();
+        } else {
+            $nav.attr('hidden', true).hide();
+        }
 
         $carousel.empty().append($filtered);
 
@@ -263,6 +273,15 @@ jQuery(function ($) {
         });
     }
 
+    // Manual Arrow Controls
+    $prevBtn.on('click', function () {
+        $carousel.trigger('prev.owl.carousel', [750]);
+    });
+
+    $nextBtn.on('click', function () {
+        $carousel.trigger('next.owl.carousel', [750]);
+    });
+
     // Initial render ("All" - shows all 5 unique projects)
     initPortfolioCarousel('all');
 
@@ -277,8 +296,7 @@ jQuery(function ($) {
         initPortfolioCarousel($btn.data('filter'));
     });
 });
-
-/************************************** UI/UX Portfolio *******************************/
+/************************************** UI/UX Portfolio - END *******************************/
 
 /************************************** UI/UX Design-Solutions *******************************/
 jQuery(function ($) {
@@ -367,7 +385,7 @@ jQuery(function ($) {
 
 
 /************************************** UI/UX Responsive *******************************/
-  jQuery(function ($) {
+jQuery(function ($) {
     const $section = $('.uiux-responsive');
     if (!$section.length) return;
 
@@ -433,7 +451,7 @@ jQuery(function ($) {
 /************************************** UI/UX Responsive *******************************/
 
 /************************************** UI/UX PROCESS *******************************/
- (() => {
+(() => {
     const showcase = document.getElementById('uiuxProcess');
     const stage = document.getElementById('uiuxProcessStage');
     if (!showcase || !stage) return;
