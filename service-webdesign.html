@@ -150,7 +150,65 @@
     </section>
     <!------------------------------------ web-hero ------------------------------->
 
+<!-- Hidden SVG Clip-Path Definitions (Place once anywhere in your HTML) -->
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+        <!-- Outer White Card Top-Left Notch Path -->
+        <clipPath id="webServiceCardClip" clipPathUnits="objectBoundingBox">
+            <path d="
+                M 0.18, 0.045
+                Q 0.18, 0 0.225, 0
+                L 0.95, 0
+                Q 1, 0 1, 0.045
+                L 1, 0.955
+                Q 1, 1 0.95, 1
+                L 0.05, 1
+                Q 0, 1 0, 0.955
+                L 0, 0.22
+                Q 0, 0.175 0.05, 0.175
+                L 0.13, 0.175
+                Q 0.18, 0.175 0.18, 0.13
+                Z" />
+        </clipPath>
 
+        <!-- Inner Image Matching Top-Left Notch Path -->
+        <clipPath id="webServiceMediaClip" clipPathUnits="objectBoundingBox">
+            <path d="
+                M 0.18, 0.075
+                Q 0.18, 0 0.24, 0
+                L 0.935, 0
+                Q 1, 0 1, 0.075
+                L 1, 0.925
+                Q 1, 1 0.935, 1
+                L 0.065, 1
+                Q 0, 1 0, 0.925
+                L 0, 0.37
+                Q 0, 0.295 0.065, 0.295
+                L 0.115, 0.295
+                Q 0.18, 0.295 0.18, 0.22
+                Z" />
+        </clipPath>
+    </defs>
+</svg>
+
+<!-- Notched Service Card -->
+<article class="web-service-card">
+    <figure class="web-service-card__media">
+        <img src="assets/images/webdesign/business-website-design.webp"
+             alt="Business Website Design on Laptop"
+             loading="lazy"
+             draggable="false" />
+    </figure>
+
+    <div class="web-service-card__body">
+        <h3 class="web-service-card__title" data-fontfamily="Helventica-Bold">
+            BUSINESS WEBSITE<br>DESIGN
+        </h3>
+        <p class="web-service-card__desc" data-fontfamily="Helventica-Regular">
+            Modern websites for Dubai businesses looking to build a professional online presence and generate enquiries from potential customers.
+        </p>
+    </div>
+</article>
     <!-- jQuery + Owl Carousel 2 (skip any that are already loaded on the site) -->
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/owl.carousel.js"></script>
