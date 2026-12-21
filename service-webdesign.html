@@ -129,8 +129,8 @@
                         draggable="false" />
                 </figure>
                 <figure class="web-hero__slide">
-                    <img src="assets/images/webdesign/slide-residence-22.png"
-                        alt="Signature Developers Website Design" draggable="false" />
+                    <img src="assets/images/webdesign/slide-residence-22.png" alt="Signature Developers Website Design"
+                        draggable="false" />
                 </figure>
                 <figure class="web-hero__slide">
                     <img src="assets/images/webdesign/slide-residence-22.png" alt="W Residences Website Design"
@@ -150,12 +150,13 @@
     </section>
     <!------------------------------------ web-hero ------------------------------->
 
-<!-- Hidden SVG Clip-Path Definitions (Place once anywhere in your HTML) -->
-<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
-    <defs>
-        <!-- Outer White Card Top-Left Notch Path -->
-        <clipPath id="webServiceCardClip" clipPathUnits="objectBoundingBox">
-            <path d="
+
+    <!-- Hidden SVG Clip-Path Definitions (Place once in your HTML) -->
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+        <defs>
+            <!-- Outer White Card Top-Left Notch Path -->
+            <clipPath id="webServiceCardClip" clipPathUnits="objectBoundingBox">
+                <path d="
                 M 0.18, 0.045
                 Q 0.18, 0 0.225, 0
                 L 0.95, 0
@@ -169,11 +170,11 @@
                 L 0.13, 0.175
                 Q 0.18, 0.175 0.18, 0.13
                 Z" />
-        </clipPath>
+            </clipPath>
 
-        <!-- Inner Image Matching Top-Left Notch Path -->
-        <clipPath id="webServiceMediaClip" clipPathUnits="objectBoundingBox">
-            <path d="
+            <!-- Inner Image Matching Top-Left Notch Path -->
+            <clipPath id="webServiceMediaClip" clipPathUnits="objectBoundingBox">
+                <path d="
                 M 0.18, 0.075
                 Q 0.18, 0 0.24, 0
                 L 0.935, 0
@@ -187,28 +188,415 @@
                 L 0.115, 0.295
                 Q 0.18, 0.295 0.18, 0.22
                 Z" />
-        </clipPath>
-    </defs>
-</svg>
+            </clipPath>
+        </defs>
+    </svg>
 
-<!-- Notched Service Card -->
-<article class="web-service-card">
-    <figure class="web-service-card__media">
-        <img src="assets/images/webdesign/business-website-design.webp"
-             alt="Business Website Design on Laptop"
-             loading="lazy"
-             draggable="false" />
-    </figure>
+    <!------------------------------------ web-showcase ------------------------------->
+    <section class="web-showcase" id="webShowcase" aria-label="Web design services showcase">
 
-    <div class="web-service-card__body">
-        <h3 class="web-service-card__title" data-fontfamily="Helventica-Bold">
-            BUSINESS WEBSITE<br>DESIGN
-        </h3>
-        <p class="web-service-card__desc" data-fontfamily="Helventica-Regular">
-            Modern websites for Dubai businesses looking to build a professional online presence and generate enquiries from potential customers.
-        </p>
+        <!-- Dynamic Full-Bleed Background Image Layer -->
+        <div class="web-showcase__bg-layer" aria-hidden="true">
+            <img class="web-showcase__bg-img is-active" src="assets/images/webdesign/corporate-website-bg.webp"
+                alt="" />
+            <img class="web-showcase__bg-img" src="assets/images/webdesign/business-website-bg.webp" alt="" />
+            <img class="web-showcase__bg-img" src="assets/images/webdesign/ecommerce-website-bg.webp" alt="" />
+            <img class="web-showcase__bg-img" src="assets/images/webdesign/landing-page-bg.webp" alt="" />
+        </div>
+
+        <div class="web-showcase__inner">
+            <div class="web-showcase__layout">
+
+                <!-- Left Side: Active Slide Info + Circular Outlined Arrows -->
+                <div class="web-showcase__content" data-aos="fade-up" data-aos-duration="1800" data-aos-delay="100">
+                    <div class="web-showcase__info" aria-live="polite">
+                        <h2 class="web-showcase__title" data-fontfamily="Helventica-Bold">
+                            CORPORATE<br>WEBSITE DESIGN
+                        </h2>
+                        <p class="web-showcase__desc" data-fontfamily="Helventica-Light">
+                            Professional corporate websites designed to communicate your company's services, expertise,
+                            credibility, and brand identity.
+                        </p>
+                    </div>
+
+                    <div class="web-showcase__nav" aria-label="Service showcase controls">
+                        <button type="button" class="web-showcase__arrow web-showcase__arrow--prev"
+                            aria-label="Previous service">
+                            <svg width="20" height="16" viewBox="0 0 20 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.5 1.5L2 8L8.5 14.5M2.5 8H18.5" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button type="button" class="web-showcase__arrow web-showcase__arrow--next"
+                            aria-label="Next service">
+                            <svg width="20" height="16" viewBox="0 0 20 16" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.5 1.5L18 8L11.5 14.5M17.5 8H1.5" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side: Owl Carousel with Notched White Cards (Right Bleed) -->
+                <div class="web-showcase__slider-wrap" data-aos="fade-left" data-aos-duration="1800"
+                    data-aos-delay="200">
+                    <div class="owl-carousel web-showcase__carousel">
+
+                        <!-- Card 1 (Active BG: Corporate Website Design) -->
+                        <article class="web-showcase__card" data-title="CORPORATE<br>WEBSITE DESIGN"
+                            data-desc="Professional corporate websites designed to communicate your company's services, expertise, credibility, and brand identity."
+                            data-bg="0">
+                            <figure class="web-showcase__card-media">
+                                <img src="assets/images/webdesign/business-website-thumb.webp"
+                                    alt="Business Website Design" loading="lazy" draggable="false" />
+                            </figure>
+                            <div class="web-showcase__card-body">
+                                <h3 class="web-showcase__card-title" data-fontfamily="Helventica-Bold">
+                                    BUSINESS WEBSITE<br>DESIGN
+                                </h3>
+                                <p class="web-showcase__card-desc" data-fontfamily="Helventica-Regular">
+                                    Modern websites for Dubai businesses looking to build a professional online presence
+                                    and
+                                    generate enquiries from potential customers.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="web-showcase__card" data-title="BUSINESS<br>WEBSITE DESIGN"
+                            data-desc="Modern websites for Dubai businesses looking to build a professional online presence and generate enquiries from potential customers."
+                            data-bg="1">
+                            <figure class="web-showcase__card-media">
+                                <img src="assets/images/webdesign/ecommerce-website-thumb.webp"
+                                    alt="E-Commerce Website Design" loading="lazy" draggable="false" />
+                            </figure>
+                            <div class="web-showcase__card-body">
+                                <h3 class="web-showcase__card-title" data-fontfamily="Helventica-Bold">
+                                    E-COMMERCE WEBSITE<br>DESIGN
+                                </h3>
+                                <p class="web-showcase__card-desc" data-fontfamily="Helventica-Regular">
+                                    User-friendly online stores designed around product discovery, smooth navigation,
+                                    mobile
+                                    shopping, and a simple buying experience.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="web-showcase__card" data-title="E-COMMERCE<br>WEBSITE DESIGN"
+                            data-desc="User-friendly online stores designed around product discovery, smooth navigation, mobile shopping, and a simple buying experience."
+                            data-bg="2">
+                            <figure class="web-showcase__card-media">
+                                <img src="assets/images/webdesign/landing-page-thumb.webp" alt="Landing Page Design"
+                                    loading="lazy" draggable="false" />
+                            </figure>
+                            <div class="web-showcase__card-body">
+                                <h3 class="web-showcase__card-title" data-fontfamily="Helventica-Bold">
+                                    LANDING PAGE<br>DESIGN
+                                </h3>
+                                <p class="web-showcase__card-desc" data-fontfamily="Helventica-Regular">
+                                    Focused landing pages built for social media campaigns, product launches, and lead
+                                    generation.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Card 4 -->
+                        <article class="web-showcase__card" data-title="LANDING PAGE<br>DESIGN"
+                            data-desc="Focused landing pages built for social media campaigns, product launches, and lead generation."
+                            data-bg="3">
+                            <figure class="web-showcase__card-media">
+                                <img src="assets/images/webdesign/corporate-website-thumb.webp"
+                                    alt="Corporate Website Design" loading="lazy" draggable="false" />
+                            </figure>
+                            <div class="web-showcase__card-body">
+                                <h3 class="web-showcase__card-title" data-fontfamily="Helventica-Bold">
+                                    CORPORATE WEBSITE<br>DESIGN
+                                </h3>
+                                <p class="web-showcase__card-desc" data-fontfamily="Helventica-Regular">
+                                    Professional corporate websites designed to communicate your company's services,
+                                    expertise, credibility, and brand identity.
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!------------------------------------ web-showcase ------------------------------->
+
+
+
+    <!------------------------------------ Web-portfolio-deck ------------------------------->
+<section class="web-portfolio-deck web-dotted-bg" id="webPortfolioDeck" aria-labelledby="webPortfolioDeckTitle">
+    <div class="web-dotted-bg__inner">
+
+        <!-- Header Row -->
+        <div class="web-portfolio-deck__header">
+            <div class="web-portfolio-deck__head">
+                <h2 class="web-portfolio-deck__title" id="webPortfolioDeckTitle" data-fontfamily="Playfair-MediumItalic">
+                    Explore Our Website Design Portfolio
+                </h2>
+                <p class="web-portfolio-deck__lead" data-fontfamily="Helventica-Regular">
+                    From corporate websites to creative brands and service businesses, explore websites designed around
+                    different industries, audiences, and business objectives.
+                </p>
+            </div>
+
+            <a href="https://themarketingsocials.com/projects/" class="web-portfolio-deck__cta"
+                data-fontfamily="Helventica-Regular">
+                View Our Web Design Projects
+            </a>
+        </div>
+
+        <!-- Stacked Draggable Card Deck -->
+        <div class="web-portfolio-deck__stage" id="portfolioDeckStage" aria-label="Featured portfolio cards">
+
+            <!-- Card 01: Signature Mansions -->
+            <article class="web-portfolio-deck__card" data-index="0">
+                <div class="web-portfolio-deck__card-top">
+                    <div class="web-portfolio-deck__brand">
+                        <img class="web-portfolio-deck__logo"
+                            src="assets/images/webdesign/logo-signature-mansions-dark.svg"
+                            alt="Signature Mansions" draggable="false" />
+                        <h3 class="web-portfolio-deck__name" data-fontfamily="Helventica-Bold">
+                            SIGNATURE<br>MANSIONS
+                        </h3>
+                    </div>
+                    <span class="web-portfolio-deck__num" data-fontfamily="Helventica-Regular">(01)</span>
+                </div>
+
+                <div class="web-portfolio-deck__card-body">
+                    <div class="web-portfolio-deck__meta">
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">INDUSTRY</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">Luxury Real Estate</p>
+                        </div>
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">CHALLENGE</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">
+                                Structuring high-resolution property tours and floor plans into a smooth browsing
+                                experience that converts discerning visitors into qualified leads.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="web-portfolio-deck__gallery">
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/sm-shot-1.webp" alt="Signature Mansions Desktop View" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/sm-shot-2.webp" alt="Signature Mansions Navigation Menu" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/sm-shot-3.webp" alt="Signature Mansions Interior Preview" draggable="false" />
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 02: Residence 22 -->
+            <article class="web-portfolio-deck__card" data-index="1">
+                <div class="web-portfolio-deck__card-top">
+                    <div class="web-portfolio-deck__brand">
+                        <img class="web-portfolio-deck__logo"
+                            src="assets/images/webdesign/logo-residence22-dark.svg"
+                            alt="Residence 22" draggable="false" />
+                        <h3 class="web-portfolio-deck__name" data-fontfamily="Helventica-Bold">
+                            RESIDENCE<br>22
+                        </h3>
+                    </div>
+                    <span class="web-portfolio-deck__num" data-fontfamily="Helventica-Regular">(02)</span>
+                </div>
+
+                <div class="web-portfolio-deck__card-body">
+                    <div class="web-portfolio-deck__meta">
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">INDUSTRY</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">Luxury Real Estate</p>
+                        </div>
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">CHALLENGE</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">
+                                Simplifying high-value penthouse discovery and floor plan exploration into an effortless
+                                private viewing flow.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="web-portfolio-deck__gallery">
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/r22-shot-1.webp" alt="Residence 22 Desktop View" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/r22-shot-2.webp" alt="Residence 22 Floor Plans" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/r22-shot-3.webp" alt="Residence 22 Gallery" draggable="false" />
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 03: Pink Cakes -->
+            <article class="web-portfolio-deck__card" data-index="2">
+                <div class="web-portfolio-deck__card-top">
+                    <div class="web-portfolio-deck__brand">
+                        <img class="web-portfolio-deck__logo"
+                            src="assets/images/webdesign/logo-pinkcakes-dark.svg"
+                            alt="Pink Cakes" draggable="false" />
+                        <h3 class="web-portfolio-deck__name" data-fontfamily="Helventica-Bold">
+                            PINK<br>CAKES
+                        </h3>
+                    </div>
+                    <span class="web-portfolio-deck__num" data-fontfamily="Helventica-Regular">(03)</span>
+                </div>
+
+                <div class="web-portfolio-deck__card-body">
+                    <div class="web-portfolio-deck__meta">
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">INDUSTRY</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">Food &amp; Beverage</p>
+                        </div>
+                        <div class="web-portfolio-deck__meta-group">
+                            <span class="web-portfolio-deck__label" data-fontfamily="Helventica-Bold">CHALLENGE</span>
+                            <p class="web-portfolio-deck__value" data-fontfamily="Helventica-Regular">
+                                Streamlining the online cake catalog and custom order journey so customers can easily
+                                browse designs and place enquiries.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="web-portfolio-deck__gallery">
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/pc-shot-1.webp" alt="Pink Cakes Home" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/pc-shot-2.webp" alt="Pink Cakes Catalog" draggable="false" />
+                        </figure>
+                        <figure class="web-portfolio-deck__shot">
+                            <img src="assets/images/webdesign/pc-shot-3.webp" alt="Pink Cakes Product" draggable="false" />
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+        </div>
     </div>
-</article>
+</section>
+<!------------------------------------ Web-portfolio-deck - END ------------------------------->
+
+
+<!------------------------------------ Web-industry-slider ------------------------------->
+<section class="web-industry-slider web-dotted-bg" id="webIndustrySlider" aria-labelledby="webIndustrySliderTitle">
+    <div class="web-dotted-bg__inner">
+
+        <!-- Header -->
+        <div class="web-industry-slider__head">
+            <h2 class="web-industry-slider__title" id="webIndustrySliderTitle" data-fontfamily="Helventica-Regular">
+                <span class="web-industry-slider__accent" data-fontfamily="Playfair-MediumItalic">Web Design Solutions</span>
+                FOR BUSINESSES ACROSS DUBAI
+            </h2>
+            <p class="web-industry-slider__lead" data-fontfamily="Helventica-Regular">
+                We understand that a real estate company needs a different digital experience from a restaurant,
+                e-commerce brand, or corporate business. Our website designs are planned around the way customers
+                interact with businesses in each industry.
+            </p>
+        </div>
+
+        <!-- Staggered Owl Carousel -->
+        <div class="web-industry-slider__wrap">
+            <div class="owl-carousel web-industry-slider__carousel">
+
+                <!-- Card 1 -->
+                <article class="web-industry-slider__card web-industry-slider__card--up">
+                    <img class="web-industry-slider__bg" src="assets/images/webdesign/industry-realestate.webp"
+                        alt="Real Estate & Property" loading="lazy" draggable="false" />
+                    <div class="web-industry-slider__body">
+                        <h3 class="web-industry-slider__card-title" data-fontfamily="Helventica-Bold">
+                            REAL ESTATE &amp;<br>PROPERTY
+                        </h3>
+                        <p class="web-industry-slider__card-desc" data-fontfamily="Helventica-Light">
+                            Property websites for developers, brokers, communities, projects, and real estate businesses.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="web-industry-slider__card web-industry-slider__card--down">
+                    <img class="web-industry-slider__bg" src="assets/images/webdesign/industry-interior.webp"
+                        alt="Interior Design & Architecture" loading="lazy" draggable="false" />
+                    <div class="web-industry-slider__body">
+                        <h3 class="web-industry-slider__card-title" data-fontfamily="Helventica-Bold">
+                            INTERIOR DESIGN<br>&amp; ARCHITECTURE
+                        </h3>
+                        <p class="web-industry-slider__card-desc" data-fontfamily="Helventica-Light">
+                            Portfolio-driven websites that showcase projects, capabilities, design expertise, and visual work.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="web-industry-slider__card web-industry-slider__card--up">
+                    <img class="web-industry-slider__bg" src="assets/images/webdesign/industry-hospitality.webp"
+                        alt="Hospitality & F&B" loading="lazy" draggable="false" />
+                    <div class="web-industry-slider__body">
+                        <h3 class="web-industry-slider__card-title" data-fontfamily="Helventica-Bold">
+                            HOSPITALITY &amp;<br>F&amp;B
+                        </h3>
+                        <p class="web-industry-slider__card-desc" data-fontfamily="Helventica-Light">
+                            Websites for hotels, restaurants, cafés, hospitality groups, and food brands.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="web-industry-slider__card web-industry-slider__card--down">
+                    <img class="web-industry-slider__bg" src="assets/images/webdesign/industry-corporate.webp"
+                        alt="Corporate & B2B" loading="lazy" draggable="false" />
+                    <div class="web-industry-slider__body">
+                        <h3 class="web-industry-slider__card-title" data-fontfamily="Helventica-Bold">
+                            CORPORATE &amp;<br>B2B
+                        </h3>
+                        <p class="web-industry-slider__card-desc" data-fontfamily="Helventica-Light">
+                            Professional company websites built to communicate expertise, services, and brand credibility.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- Bottom Centered Controls + Drag Hint -->
+        <div class="web-industry-slider__footer">
+            <div class="web-industry-slider__nav" aria-label="Industry slider controls">
+                <button type="button" class="web-industry-slider__arrow web-industry-slider__arrow--prev"
+                    aria-label="Previous industry">
+                    <svg width="18" height="14" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.5 1.5L2 8L8.5 14.5M2.5 8H18.5" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button type="button" class="web-industry-slider__arrow web-industry-slider__arrow--next"
+                    aria-label="Next industry">
+                    <svg width="18" height="14" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.5 1.5L18 8L11.5 14.5M17.5 8H1.5" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <span class="web-industry-slider__hint" data-fontfamily="Helventica-Regular">// drag the top note away</span>
+        </div>
+
+    </div>
+</section>
+<!------------------------------------ Web-industry-slider  - END ------------------------------->
+
     <!-- jQuery + Owl Carousel 2 (skip any that are already loaded on the site) -->
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/owl.carousel.js"></script>
