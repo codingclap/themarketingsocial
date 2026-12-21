@@ -96,8 +96,13 @@ jQuery(function ($) {
         fluidSpeed: 750,
         slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)',
         responsive: {
-            0: { margin: 16 },
-            768: { margin: 22 }
+            0: { items: 2.7, margin: 16 },
+            768: { items: 2.7, margin: 22 },
+            1024: { items: 2.7, margin: 22 },
+            1200: { items: 2.7, margin: 22 },
+            1300: { items: 2.8, margin: 22 },
+            1440: { items: 2.8, margin: 22 },
+            1920: { items: 2.8, margin: 22 }
         },
         onInitialized: function (e) {
             syncActiveShowcase(e.relatedTarget);
@@ -210,6 +215,25 @@ jQuery(function ($) {
     const $prevBtn = $section.find('.web-industry-slider__arrow--prev');
     const $nextBtn = $section.find('.web-industry-slider__arrow--next');
 
+    // Smooth Cloning Buffer: duplicate original cards once if fewer than 6
+    // Prevents gaps on wide monitors when autoWidth: true + loop: true
+    const $originals = $carousel.children('.web-industry-slider__card');
+    if ($originals.length && $originals.length < 6) {
+        $carousel.append($originals.clone(false).attr('aria-hidden', 'true'));
+    }
+
+    // Re-sync CSS staircase classes cleanly on every move/init
+    function syncStaircaseClasses(owl) {
+        if (!owl || !owl.$stage) return;
+        const $items = owl.$stage.children('.owl-item');
+        $items.removeClass('is-step-1 is-step-2 is-step-3');
+
+        const start = owl.current();
+        $items.eq(start).addClass('is-step-1');
+        $items.eq(start + 1).addClass('is-step-2');
+        $items.eq(start + 2).addClass('is-step-3');
+    }
+
     $carousel.owlCarousel({
         loop: true,
         autoWidth: true,
@@ -219,21 +243,52 @@ jQuery(function ($) {
         dots: false,
         mouseDrag: true,
         touchDrag: true,
+        pullDrag: true,
         smartSpeed: 700,
+        fluidSpeed: 700,
         dragEndSpeed: 600,
         slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)',
         responsive: {
-            0: { margin: 16 },
-            768: { margin: 26 }
+            0: {
+                margin: 16
+            },
+            768: {
+                margin: 22
+            },
+            1200: {
+                margin: 26
+            }
+        },
+        onInitialized: function (e) {
+            syncStaircaseClasses(e.relatedTarget);
+        },
+        onTranslate: function (e) {
+            syncStaircaseClasses(e.relatedTarget);
+        },
+        onTranslated: function (e) {
+            syncStaircaseClasses(e.relatedTarget);
+        },
+        onResized: function (e) {
+            syncStaircaseClasses(e.relatedTarget);
         }
     });
 
+    // Manual Arrow Controls
     $prevBtn.on('click', function () {
         $carousel.trigger('prev.owl.carousel', [700]);
     });
 
     $nextBtn.on('click', function () {
         $carousel.trigger('next.owl.carousel', [700]);
+    });
+
+    // Debounced resize refresh so autoWidth recalculates cleanly across breakpoints
+    let resizeTimer;
+    $(window).on('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            $carousel.trigger('refresh.owl.carousel');
+        }, 180);
     });
 });
 /************************************** Section 2: Web Industry - END *******************************/
