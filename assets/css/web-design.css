@@ -113,6 +113,7 @@
     overflow: hidden;
     z-index: 1;
     display: inline-flex;
+    justify-content: center;
     align-items: center;
     gap: 0.8rem;
     width: fit-content;
@@ -263,11 +264,7 @@
         flex-direction: column;
         width: 100%;
     }
-
-    .web-hero__btn {
-        width: 100%;
-        max-width: 280px;
-    }
+ 
 }
 
 /* ==========================================================================
@@ -840,8 +837,9 @@
 }
 
 .web-portfolio-deck__logo {
-    width: auto;
-    height: clamp(38px, 3.8vw, 54px);
+   width: auto;
+    height: var(--logo-h, clamp(38px, 3.8vw, 54px));
+    max-width: var(--logo-max-w, none);
     object-fit: contain;
     pointer-events: none;
 }
@@ -967,15 +965,13 @@
 }
 
 @media (max-width: 575.98px) {
-    .web-portfolio-deck__cta {
-        width: 100%;
-        max-width: 280px;
-    }
-
+    
     .web-portfolio-deck__stage {
         min-height: 500px;
     }
-
+    .web-portfolio-deck__logo {
+        height: calc(var(--logo-h, 46px) * 0.80);
+    }
     .web-portfolio-deck__card {
         padding: 1.25rem;
     }
@@ -1186,8 +1182,7 @@
     background: var(--brand-red);
     transform: translateY(-2px);
 }
-
-.web-industry-slider__nav .web-industry-slider__arrow--next {}
+ 
 
 .web-industry-slider__hint {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.88rem);
@@ -1446,185 +1441,7 @@
    Web Design Growth Features -- END
    ========================================================================== */
 
-
-/* ==========================================================================
-   OUR Web Design PROCESS (Full-Bleed Owl Slider)
-   ========================================================================== */
-.web-process {
-    --gutter: clamp(1.25rem, 5vw, 5rem);
-    --brand-red: #6D2732;
-    --bg: #F1E8E0;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-    position: relative;
-    padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5.5rem);
-    background: var(--bg);
-    color: var(--brand-red);
-    overflow: hidden;
-}
-
-.web-process__inner {
-    width: 100%;
-    max-width: 1920px;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-}
-
-/* ---------- Header Row: Heading Left + Arrows Right ---------- */
-.web-process__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-bottom: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
-}
-
-.web-process__heading {
-    margin: 0;
-    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--brand-red);
-    text-transform: uppercase;
-}
-
-.web-process__accent {
-    font-size: 1.18em;
-    line-height: 1;
-    font-style: italic;
-    font-weight: 400;
-    text-transform: none;
-    color: var(--brand-red);
-}
-
-/* Arrows (Matching Portfolio Section) */
-.web-process__nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.15rem;
-    flex-shrink: 0;
-}
-
-.web-process__arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.45rem;
-    border: 0;
-    background: transparent;
-    color: var(--brand-red);
-    cursor: pointer;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.web-process__arrow svg {
-    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
-    display: block;
-}
-
-.web-process__arrow--prev:hover {
-    transform: translateX(-4px);
-}
-
-.web-process__arrow--next:hover {
-    transform: translateX(4px);
-}
-
-.web-process__arrow:focus-visible {
-    outline: 2px solid var(--brand-red);
-    outline-offset: 3px;
-}
-
-/* ---------- Full-Bleed Slider Band ---------- */
-.web-process__slider-wrap {
-    width: 100%;
-    position: relative;
-}
-
-.web-process__slide {
-    position: relative;
-    width: 100%;
-    min-height: clamp(280px, 28vw, 420px);
-    display: flex;
-    align-items: center;
-    padding: clamp(2.5rem, 2rem + 2vw, 4rem) 0;
-    background: #c7bdb5;
-    overflow: hidden;
-}
-
-.web-process__bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: 0;
-    pointer-events: none;
-    -webkit-user-drag: none;
-}
-
-/* Soft light veil so maroon text stays crisp over the image */
-.web-process__overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg,
-            rgba(241, 232, 224, 0.72) 0%,
-            rgba(241, 232, 224, 0.45) 48%,
-            rgba(241, 232, 224, 0.18) 100%);
-    pointer-events: none;
-}
-
-.web-process__slide .web-process__inner {
-    position: relative;
-    z-index: 2;
-}
-
-.web-process__content {
-    max-width: 780px;
-}
-
-.web-process__title {
-    margin: 0;
-    font-size: clamp(1.35rem, 1rem + 1.1vw, 1.95rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    color: var(--brand-red);
-    text-transform: uppercase;
-}
-
-.web-process__desc {
-    margin: clamp(0.65rem, 0.5rem + 0.4vw, 0.95rem) 0 0;
-    max-width: 58em;
-    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
-    line-height: 1.38;
-    color: var(--brand-red);
-}
-
-/* ---------- Mobile Responsiveness ---------- */
-@media (max-width: 767.98px) {
-    .web-process__header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-
-    .web-process__nav {
-        align-self: flex-end;
-    }
-
-    .web-process__slide {
-        min-height: 260px;
-    }
-}
-
-/* ==========================================================================
-   OUR Web Design PROCESS -- END
-   ========================================================================== */
-
-
+ 
 
 
 /* ==========================================================================
@@ -1749,10 +1566,10 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg,
+    /* background: linear-gradient(90deg,
             rgba(241, 232, 224, 0.72) 0%,
             rgba(241, 232, 224, 0.45) 48%,
-            rgba(241, 232, 224, 0.18) 100%);
+            rgba(241, 232, 224, 0.18) 100%); */
     pointer-events: none;
 }
 
@@ -1767,11 +1584,11 @@
 
 .web-process__title {
     margin: 0;
-    font-size: clamp(1.35rem, 1rem + 1.1vw, 1.95rem);
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 1.90rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.01em;
-    color: var(--brand-red);
+    color: var(--process-title-color, var(--brand-red));
     text-transform: uppercase;
 }
 
@@ -1780,7 +1597,7 @@
     max-width: 58em;
     font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
     line-height: 1.38;
-    color: var(--brand-red);
+   color: var(--process-desc-color, var(--process-title-color, var(--brand-red)));
 }
 
 /* ---------- Mobile Responsiveness ---------- */
