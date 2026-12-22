@@ -3,7 +3,7 @@
   font-family: 'Helventica-light';
   font-weight: 100;
   font-style: normal;
-  src:url(../fonts/helventica/Helvetica-Light.ttf) format('truetype');
+  src:url(../fonts/helventica/Helvetica-Light.ttf) format('opentype')
   font-display: swap;
 }
 

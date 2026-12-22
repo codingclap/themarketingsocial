@@ -57,12 +57,13 @@ jQuery(function ($) {
     const $desc = $section.find('.web-showcase__desc');
     const $bgImgs = $section.find('.web-showcase__bg-img');
 
+    let swapTimer;
+
     function syncActiveShowcase(owlInstance) {
         const owl = owlInstance || $carousel.data('owl.carousel');
         if (!owl) return;
 
-        const pos = owl.current();
-        const $activeCard = owl.$stage.children().eq(pos).find('.web-showcase__card');
+        const $activeCard = owl.$stage.children().eq(owl.current()).find('.web-showcase__card');
         if (!$activeCard.length) return;
 
         const newTitle = $activeCard.data('title');
@@ -72,9 +73,10 @@ jQuery(function ($) {
         // Cross-fade background image
         $bgImgs.removeClass('is-active').eq(bgIndex).addClass('is-active');
 
-        // Smooth fade-up swap for left title & description
+        // Fade-up swap for left title and description
         $info.addClass('is-switching');
-        setTimeout(function () {
+        clearTimeout(swapTimer);
+        swapTimer = setTimeout(function () {
             $title.html(newTitle);
             $desc.text(newDesc);
             $info.removeClass('is-switching');
@@ -84,7 +86,7 @@ jQuery(function ($) {
     $carousel.owlCarousel({
         loop: true,
         items: 3,
-        margin: 22,
+        margin: 24,
         autoWidth: true,
         slideBy: 1,
         nav: false,
@@ -94,16 +96,6 @@ jQuery(function ($) {
         smartSpeed: 750,
         dragEndSpeed: 650,
         fluidSpeed: 750,
-        slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)',
-        responsive: {
-            0: { items: 2.7, margin: 16 },
-            768: { items: 2.7, margin: 22 },
-            1024: { items: 2.7, margin: 22 },
-            1200: { items: 2.7, margin: 22 },
-            1300: { items: 2.8, margin: 22 },
-            1440: { items: 2.8, margin: 22 },
-            1920: { items: 2.8, margin: 22 }
-        },
         onInitialized: function (e) {
             syncActiveShowcase(e.relatedTarget);
         },
@@ -114,7 +106,7 @@ jQuery(function ($) {
         }
     });
 
-    // Circular Arrow Controls
+    // Arrow controls
     $prevBtn.on('click', function () {
         $carousel.trigger('prev.owl.carousel', [750]);
     });
@@ -292,3 +284,36 @@ jQuery(function ($) {
     });
 });
 /************************************** Section 2: Web Industry - END *******************************/
+
+
+/************************************** Web Process Slider *******************************/
+jQuery(function ($) {
+    const $section = $('.web-process');
+    if (!$section.length) return;
+
+    const $carousel = $section.find('.web-process__carousel');
+    const $prevBtn = $section.find('.web-process__arrow--prev');
+    const $nextBtn = $section.find('.web-process__arrow--next');
+
+    $carousel.owlCarousel({
+        items: 1,
+        loop: true,
+        margin: 0,
+        nav: false,
+        dots: false,
+        mouseDrag: true,
+        touchDrag: true,
+        smartSpeed: 750,
+        fluidSpeed: 750,
+        slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)'
+    });
+
+    $prevBtn.on('click', function () {
+        $carousel.trigger('prev.owl.carousel', [750]);
+    });
+
+    $nextBtn.on('click', function () {
+        $carousel.trigger('next.owl.carousel', [750]);
+    });
+});
+/************************************** Web Process Slider - END *******************************/

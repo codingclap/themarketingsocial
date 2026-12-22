@@ -282,7 +282,6 @@
     --brand-red: #6D2732;
     --card-bg: #FFFFFF;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
     position: relative;
     width: 100%;
     max-width: 390px;
@@ -353,16 +352,18 @@
    Web Service Card (Web Design Services)
    ========================================================================== */
 
-
 /* ==========================================================================
    Web - showcase (Top Header Band + Full-Bleed Slider)
+   Slider sizes matched to a 1440px artboard
    ========================================================================== */
 .web-showcase-wrap {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
     --card-bg: #FFFFFF;
-    --card-w: clamp(290px, 24vw, 370px);
+    --card-w: clamp(290px, 25.7vw, 370px);
+    --card-gap: 24px;
+    /* keep in sync with Owl "margin" */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     background: var(--bg);
@@ -376,7 +377,7 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Top Light Header Band (Matches .uiux-services Styling) ---------- */
+/* ---------- Top Light Header Band ---------- */
 .web-showcase__header-band {
     padding: clamp(3rem, 2.2rem + 2.5vw, 4.75rem) 0 clamp(2.5rem, 2rem + 2vw, 3.75rem);
     background: var(--bg);
@@ -421,16 +422,15 @@
 .web-showcase {
     position: relative;
     isolation: isolate;
-    min-height: clamp(580px, 52vw, 800px);
+    min-height: clamp(580px, 55.5vw, 800px);
     display: flex;
     align-items: flex-end;
-    padding: clamp(3.5rem, 3rem + 4vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5rem);
+    padding: clamp(3.5rem, 3rem + 4vw, 5.5rem) 0 clamp(3.5rem, 7.2vw, 6.5rem);
     background: #1c1a19;
     color: #fff;
     overflow: hidden;
 }
 
-/* Dynamic Cross-Fading Background Layer */
 .web-showcase__bg-layer {
     position: absolute;
     inset: 0;
@@ -456,7 +456,6 @@
     transform: scale(1);
 }
 
-/* Subtle bottom-left vignette for text legibility */
 .web-showcase::before {
     content: "";
     position: absolute;
@@ -466,20 +465,18 @@
     pointer-events: none;
 }
 
-/* ---------- 2-Column Layout: Left Text | Right Bleeding Cards ---------- */
+/* ---------- Layout: Left Text | Right Bleeding Cards ---------- */
 .web-showcase__layout {
     display: grid;
-    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
-    align-items: flex-end;
-    gap: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+    /* first card starts at 560px on a 1440px screen */
+    grid-template-columns: min(33.9vw, 560px) minmax(0, 1fr);
+    align-items: end;
 }
 
-/* Left Column: Active Title, Description & Circular Arrows */
 .web-showcase__content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding-bottom: 0.75rem;
 }
 
 .web-showcase__info {
@@ -493,55 +490,59 @@
 
 .web-showcase__title {
     margin: 0;
-    font-size: clamp(1.85rem, 1.15rem + 2vw, 2.85rem);
+    font-size: clamp(1.75rem, 2.64vw, 2.4rem);
     font-weight: 400;
     line-height: 1.2;
-    letter-spacing: 0.01em;
     color: #fff;
     text-transform: uppercase;
 }
 
 .web-showcase__desc {
-    max-width: 30em;
-    margin: clamp(0.85rem, 0.6rem + 0.6vw, 1.25rem) 0 0;
-    font-size: clamp(0.98rem, 0.85rem + 0.28vw, 1.2rem);
+    max-width: 23em;
+    margin: clamp(0.85rem, 1.4vw, 1.25rem) 0 0;
+    font-size: clamp(0.95rem, 1.33vw, 1.2rem);
     line-height: 1.2;
     color: #fff;
 }
 
-/* Circular Outlined Prev / Next Buttons */
+/* ---------- Arrows ---------- */
 .web-showcase__nav {
     display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
-    margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    gap: clamp(0.85rem, 1.7vw, 1.55rem);
+    margin-top: clamp(1.5rem, 2.3vw, 2.1rem);
 }
 
 .web-showcase__arrow {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: clamp(46px, 3.8vw, 54px);
-    height: clamp(46px, 3.8vw, 54px);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    width: clamp(46px, 4vw, 58px);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.06);
+    background: transparent;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    color: #fff;
     cursor: pointer;
-    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.3s var(--ease);
+    transition: background-color 0.35s ease, transform 0.3s var(--ease);
+}
+
+.web-showcase__arrow svg {
+    width: 100%;
+    height: 100%;
 }
 
 .web-showcase__arrow:hover,
 .web-showcase__arrow:focus-visible {
     background-color: var(--brand-red);
-    border-color: var(--brand-red);
     transform: translateY(-2px);
 }
 
 /* ---------- Right Column: Bleed to Right Viewport Edge ---------- */
 .web-showcase__slider-wrap {
+    min-width: 0;
+    /* cards sit slightly higher than the arrows */
+    margin-bottom: clamp(0px, 2vw, 29px);
     margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - 1920px) / 2)));
     filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.24));
 }
@@ -554,32 +555,29 @@
 }
 
 .web-showcase__carousel .owl-item {
+    display: flex;
     flex-shrink: 0;
 }
 
-/* ---------- Notched White Service Card ---------- */
+/* ---------- Notched White Service Card (370 x 388) ---------- */
 .web-showcase__card {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: var(--card-w);
-    height: 380px;
-    padding: clamp(1.15rem, 0.9rem + 0.7vw, 1.5rem);
+    min-height: calc(var(--card-w) * 388 / 370);
+    padding: calc(var(--card-w) * 0.081) calc(var(--card-w) * 0.081) 1.25rem;
     background: var(--card-bg);
     clip-path: url(#webServiceCardClip);
     -webkit-clip-path: url(#webServiceCardClip);
-    display: flex;
-    flex-direction: column;
     cursor: pointer;
-    transition: transform 0.45s var(--ease);
-}
-
-.web-showcase__card:hover {
-    /* transform: translateY(-6px); */
 }
 
 .web-showcase__card-media {
+    flex-shrink: 0;
     margin: 0;
     width: 100%;
-    aspect-ratio: 335 / 220;
+    aspect-ratio: 310 / 190;
     overflow: hidden;
     background: #e5ddd5;
     clip-path: url(#webServiceMediaClip);
@@ -600,31 +598,30 @@
 }
 
 .web-showcase__card-body {
-    padding-top: clamp(1.15rem, 0.95rem + 0.5vw, 1.45rem);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: clamp(0.8rem, 1.25vw, 1.15rem);
+    padding-top: clamp(1rem, 1.5vw, 1.35rem);
 }
 
 .web-showcase__card-title {
     margin: 0;
-    font-size: clamp(1.1rem, 0.95rem + 0.4vw, 1.32rem);
+    font-size: clamp(1.05rem, 1.5vw, 1.375rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
+    line-height: 1.15;
     color: var(--brand-red);
     text-transform: uppercase;
 }
 
 .web-showcase__card-desc {
     margin: 0;
-    font-size: clamp(0.84rem, 0.8rem + 0.2vw, 0.92rem);
+    font-size: 13px;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.2;
     color: rgba(109, 39, 50, 0.82);
 }
 
-/* ---------- Tablet & Mobile Responsiveness ---------- */
+/* ---------- Tablet & Mobile ---------- */
 @media (max-width: 991.98px) {
     .web-showcase__header {
         grid-template-columns: 1fr;
@@ -637,11 +634,12 @@
     }
 
     .web-showcase__layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2.5rem;
     }
 
     .web-showcase__slider-wrap {
+        margin-bottom: 0;
         margin-right: calc(-1 * var(--gutter));
     }
 }
@@ -656,14 +654,14 @@
    Web - showcase
    ========================================================================== */
 
-
 /* ==========================================================================
     Web - Portfolio 
    ========================================================================== */
+
 .web-portfolio-deck.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
-    --bg-color: #2f2c29;
+    --bg-color: #322D2A;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     position: relative;
@@ -672,9 +670,10 @@
     overflow: hidden;
 
     /* BG Option A: Dark Dotted CSS Pattern (Default) */
-    background-color: var(--bg-color);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 7px 7px;
+    background-color: transparent;
+    background-image: none;
+    /* background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 7px 7px; */
 
     /* BG Option B: Custom Image Background (Uncomment to use) */
     /* background-image: url("../images/webdesign/portfolio-deck-bg.webp"); */
@@ -708,7 +707,7 @@
     font-weight: 400;
     font-style: italic;
     line-height: 1.2;
-    color: #fff;
+    color: #F1E8E0;
 }
 
 .web-portfolio-deck__lead {
@@ -716,9 +715,10 @@
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
     line-height: 1.3;
-    color: rgba(255, 255, 255, 0.86);
+    color: #F1E8E0;
 }
 
+/* Pill CTA Button (Left-to-Right Slide Fill) */
 .web-portfolio-deck__cta {
     position: relative;
     overflow: hidden;
@@ -767,7 +767,7 @@
 .web-portfolio-deck__stage {
     position: relative;
     width: 100%;
-    min-height: clamp(420px, 37vw, 600px);
+    min-height: clamp(420px, 45vw, 640px);
     padding-bottom: 24px;
     user-select: none;
     touch-action: pan-y;
@@ -780,10 +780,11 @@
     flex-direction: column;
     justify-content: space-between;
     padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
-    border-radius: 15px;
-    background: #DFDDDC;
-    color: #262321;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    border-radius: 20px;
+    background: #D9D9D9;
+    color: #322D2A;
+    box-shadow: 0px 4px 13px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
     cursor: grab;
     transform-origin: center bottom;
     transition: transform 0.55s var(--ease), opacity 0.45s var(--ease);
@@ -795,6 +796,7 @@
     transition: none;
 }
 
+/* Stack positions managed by JS via data-pos */
 .web-portfolio-deck__card[data-pos="0"] {
     z-index: 3;
     transform: translate3d(0, 0, 0) scale(1);
@@ -822,6 +824,7 @@
     pointer-events: none;
 }
 
+/* ---------- Card Header ---------- */
 .web-portfolio-deck__card-top {
     display: flex;
     align-items: flex-start;
@@ -848,19 +851,20 @@
     font-size: clamp(1.35rem, 1rem + 1.3vw, 2.25rem);
     font-weight: 700;
     line-height: 1.1;
-    color: #2b2725;
+    color: #322D2A;
     text-transform: uppercase;
 }
 
 .web-portfolio-deck__num {
     font-size: clamp(1rem, 0.9rem + 0.4vw, 1.35rem);
-    color: #5c5754;
+    color: #8D8D8D;
 }
 
+/* ---------- Card Body Grid: Meta Left | 3 Right-Leaning Tiles Right ---------- */
 .web-portfolio-deck__card-body {
     display: grid;
-    grid-template-columns: minmax(210px, 0.32fr) minmax(0, 0.68fr);
-    align-items: flex-end;
+    grid-template-columns: minmax(210px, 0.3fr) minmax(0, 0.7fr);
+    align-items: flex-start;
     gap: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
 }
 
@@ -875,7 +879,7 @@
     font-size: clamp(0.74rem, 0.7rem + 0.15vw, 0.84rem);
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: var(--brand-red);
+    color: #322D2A;
     text-transform: uppercase;
     margin-bottom: 0.3rem;
 }
@@ -884,22 +888,30 @@
     margin: 0;
     font-size: clamp(0.85rem, 0.8rem + 0.2vw, 0.96rem);
     line-height: 1.38;
-    color: #3d3936;
+    color: #322D2A;
 }
 
+/* Horizontal strip leaning flush to the right edge with 3rd tile clipped */
 .web-portfolio-deck__gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-end;
     gap: clamp(0.7rem, 0.5rem + 0.6vw, 1.15rem);
+    width: calc(100% + clamp(1.5rem, 1.2rem + 4.5vw, 8.5rem));
+    margin-right: calc(-1 * clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem));
+    overflow: hidden;
+    padding: 20px;
 }
 
 .web-portfolio-deck__shot {
+    flex: 0 0 clamp(220px, 42%, 380px);
     margin: 0;
     aspect-ratio: 1 / 1;
-    border-radius: 12px;
+    border-radius: 15px;
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 4px 10.8px rgba(0, 0, 0, 0.5);
 }
 
 .web-portfolio-deck__shot img {
@@ -931,6 +943,11 @@
     .web-portfolio-deck__stage {
         min-height: 540px;
     }
+
+    .web-portfolio-deck__gallery {
+        width: calc(100% + clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem));
+        margin-right: calc(-1 * clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem));
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -943,6 +960,7 @@
     }
 
     .web-portfolio-deck__shot {
+        flex: 0 0 42%;
         aspect-ratio: 4 / 3.4;
         border-radius: 8px;
     }
@@ -963,11 +981,12 @@
     }
 
     .web-portfolio-deck__gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: calc(100% + 1.25rem);
+        margin-right: -1.25rem;
     }
 
-    .web-portfolio-deck__shot:last-child {
-        display: none;
+    .web-portfolio-deck__shot {
+        flex: 0 0 46%;
     }
 }
 
@@ -979,11 +998,11 @@
 /* ==========================================================================
    Web - Industry  
    ========================================================================== */
-  
+
 .web-industry-slider.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
-    --bg-color: #2f2c29;
+    --bg-color: #322D2A;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     position: relative;
@@ -992,9 +1011,10 @@
     overflow: hidden;
 
     /* BG Option A: Dark Dotted CSS Pattern (Default) */
-    background-color: var(--bg-color);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 7px 7px;
+    background-color: transparent;
+    background-image: none;
+    /* background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 7px 7px; */
 
     /* BG Option B: Custom Image Background (Uncomment to use) */
     /* background-image: url("../images/webdesign/industry-slider-bg.webp"); */
@@ -1050,7 +1070,8 @@
     display: flex;
     align-items: flex-start;
     padding-top: 8px;
-    padding-bottom: 110px; /* Room for progressive downward staircase */
+    padding-bottom: 110px;
+    /* Room for progressive downward staircase */
 }
 
 .web-industry-slider__carousel .owl-item {
@@ -1062,11 +1083,11 @@
     transform: translateY(0);
 }
 
-.web-industry-slider__carousel .owl-item.active + .owl-item .web-industry-slider__card {
+.web-industry-slider__carousel .owl-item.active+.owl-item .web-industry-slider__card {
     transform: translateY(48px);
 }
 
-.web-industry-slider__carousel .owl-item.active + .owl-item + .owl-item .web-industry-slider__card {
+.web-industry-slider__carousel .owl-item.active+.owl-item+.owl-item .web-industry-slider__card {
     transform: translateY(96px);
 }
 
@@ -1163,9 +1184,10 @@
 .web-industry-slider__arrow:hover,
 .web-industry-slider__arrow:focus-visible {
     background: var(--brand-red);
-    border-color: var(--brand-red);
     transform: translateY(-2px);
 }
+
+.web-industry-slider__nav .web-industry-slider__arrow--next {}
 
 .web-industry-slider__hint {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.88rem);
@@ -1182,11 +1204,11 @@
         padding-bottom: 56px;
     }
 
-    .web-industry-slider__carousel .owl-item.active + .owl-item .web-industry-slider__card {
+    .web-industry-slider__carousel .owl-item.active+.owl-item .web-industry-slider__card {
         transform: translateY(24px);
     }
 
-    .web-industry-slider__carousel .owl-item.active + .owl-item + .owl-item .web-industry-slider__card {
+    .web-industry-slider__carousel .owl-item.active+.owl-item+.owl-item .web-industry-slider__card {
         transform: translateY(48px);
     }
 }
@@ -1205,8 +1227,8 @@
     }
 
     .web-industry-slider__carousel .owl-item.active .web-industry-slider__card,
-    .web-industry-slider__carousel .owl-item.active + .owl-item .web-industry-slider__card,
-    .web-industry-slider__carousel .owl-item.active + .owl-item + .owl-item .web-industry-slider__card {
+    .web-industry-slider__carousel .owl-item.active+.owl-item .web-industry-slider__card,
+    .web-industry-slider__carousel .owl-item.active+.owl-item+.owl-item .web-industry-slider__card {
         transform: translateY(0);
     }
 
@@ -1218,4 +1240,736 @@
 
 /* ==========================================================================
    Web - Industry  
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Web Design Growth Features (Converging Lines + Pixel Cursor + Watermark)
+   ========================================================================== */
+.web-growth {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    padding: clamp(3.5rem, 3rem + 4vw, 6.5rem) 0 clamp(4rem, 3.2rem + 4.5vw, 7rem);
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.web-growth__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Subtle Embossed Bottom-Right Watermark ---------- */
+.web-growth__watermark {
+    position: absolute;
+    right: -0.5vw;
+    bottom: 2vw;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: clamp(4.5rem, 11vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: #F1E8E0;
+    opacity: 0.75;
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+    /* Subtle inner/drop emboss matching the screenshot */
+    text-shadow: -1.17153px -1.17153px 2.34306px #FFFFFF, 0px 2.34306px 4.68611px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Header (Matches .uiux-services Scale & Fonts) ---------- */
+.web-growth__head {
+    max-width: 980px;
+    margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4.25rem);
+}
+
+.web-growth__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.web-growth__accent {
+    font-size: 1.2em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+.web-growth__lead {
+    max-width: 56em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    line-height: 1.2;
+    color: #000;
+}
+
+/* ---------- 2-Column Layout ---------- */
+.web-growth__layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.35fr) minmax(0, 0.58fr);
+    align-items: center;
+    gap: clamp(1rem, 1.5rem + 2vw, 2rem);
+}
+
+/* ---------- Left Column: 6 Stacked Feature Items ---------- */
+.web-growth__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.65rem, 1.3rem + 1.4vw, 2.5rem);
+}
+
+.web-growth__item {
+    position: relative;
+    transition: transform 0.35s var(--ease);
+    cursor: default;
+}
+
+.web-growth__item:hover {
+    transform: translateX(6px);
+}
+
+.web-growth__item-title {
+    margin: 0 0 0.90rem;
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.82rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand-red);
+}
+
+.web-growth__item-desc {
+    margin: 0;
+    max-width: 30em;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.2;
+    color: var(--brand-red);
+}
+
+/* ---------- Right Column: Converging SVG Lines + Pixel Cursor ---------- */
+.web-growth__visual {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.web-growth__svg {
+    display: block;
+    width: 100%;
+    max-width: 880px;
+    height: auto;
+    overflow: visible;
+}
+
+.web-growth__line {
+    transition: opacity 0.35s ease, stroke-width 0.35s ease;
+}
+
+/* Interactive Dim/Highlight when hovering a feature item */
+.web-growth__svg.has-hover .web-growth__line {
+    opacity: 0.22;
+}
+
+.web-growth__svg.has-hover .web-growth__line.is-active {
+    opacity: 1;
+    stroke-width: 4.5;
+}
+
+.web-growth__cursor {
+    transition: transform 0.35s var(--ease);
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+
+@media (max-width: 1200px) {
+    .web-growth__layout {
+        grid-template-columns: minmax(280px, 0.40fr) minmax(0, 0.58fr);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .web-growth__layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .web-growth__visual {
+        display: none;
+        /* Hide wide horizontal convergence graphic on mobile/tablet */
+    }
+
+    .web-growth__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.75rem;
+    }
+
+    .web-growth__watermark {
+        font-size: clamp(3.5rem, 13vw, 6.5rem);
+        opacity: 0.7;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .web-growth__list {
+        grid-template-columns: 1fr;
+        gap: 1.65rem;
+    }
+
+    .web-growth__watermark {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Web Design Growth Features -- END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   OUR Web Design PROCESS (Full-Bleed Owl Slider)
+   ========================================================================== */
+.web-process {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5.5rem);
+    background: var(--bg);
+    color: var(--brand-red);
+    overflow: hidden;
+}
+
+.web-process__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header Row: Heading Left + Arrows Right ---------- */
+.web-process__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+}
+
+.web-process__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.web-process__accent {
+    font-size: 1.18em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+/* Arrows (Matching Portfolio Section) */
+.web-process__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+}
+
+.web-process__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.web-process__arrow svg {
+    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
+    display: block;
+}
+
+.web-process__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.web-process__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+.web-process__arrow:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 3px;
+}
+
+/* ---------- Full-Bleed Slider Band ---------- */
+.web-process__slider-wrap {
+    width: 100%;
+    position: relative;
+}
+
+.web-process__slide {
+    position: relative;
+    width: 100%;
+    min-height: clamp(280px, 28vw, 420px);
+    display: flex;
+    align-items: center;
+    padding: clamp(2.5rem, 2rem + 2vw, 4rem) 0;
+    background: #c7bdb5;
+    overflow: hidden;
+}
+
+.web-process__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* Soft light veil so maroon text stays crisp over the image */
+.web-process__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg,
+            rgba(241, 232, 224, 0.72) 0%,
+            rgba(241, 232, 224, 0.45) 48%,
+            rgba(241, 232, 224, 0.18) 100%);
+    pointer-events: none;
+}
+
+.web-process__slide .web-process__inner {
+    position: relative;
+    z-index: 2;
+}
+
+.web-process__content {
+    max-width: 780px;
+}
+
+.web-process__title {
+    margin: 0;
+    font-size: clamp(1.35rem, 1rem + 1.1vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.web-process__desc {
+    margin: clamp(0.65rem, 0.5rem + 0.4vw, 0.95rem) 0 0;
+    max-width: 58em;
+    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
+    line-height: 1.38;
+    color: var(--brand-red);
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+@media (max-width: 767.98px) {
+    .web-process__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .web-process__nav {
+        align-self: flex-end;
+    }
+
+    .web-process__slide {
+        min-height: 260px;
+    }
+}
+
+/* ==========================================================================
+   OUR Web Design PROCESS -- END
+   ========================================================================== */
+
+
+
+
+/* ==========================================================================
+   OUR Web Design PROCESS (Full-Bleed Owl Slider)
+   ========================================================================== */
+.web-process {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5.5rem);
+    background: var(--bg);
+    color: var(--brand-red);
+    overflow: hidden;
+}
+
+.web-process__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header Row: Heading Left + Arrows Right ---------- */
+.web-process__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+}
+
+.web-process__heading {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.web-process__accent {
+    font-size: 1.18em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+/* Arrows (Matching Portfolio Section) */
+.web-process__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-shrink: 0;
+}
+
+.web-process__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border: 0;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.web-process__arrow svg {
+    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
+    display: block;
+}
+
+.web-process__arrow--prev:hover {
+    transform: translateX(-4px);
+}
+
+.web-process__arrow--next:hover {
+    transform: translateX(4px);
+}
+
+.web-process__arrow:focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 3px;
+}
+
+/* ---------- Full-Bleed Slider Band ---------- */
+.web-process__slider-wrap {
+    width: 100%;
+    position: relative;
+}
+
+.web-process__slide {
+    position: relative;
+    width: 100%;
+    min-height: clamp(280px, 28vw, 420px);
+    display: flex;
+    align-items: center;
+    padding: clamp(2.5rem, 2rem + 2vw, 4rem) 0;
+    background: #c7bdb5;
+    overflow: hidden;
+}
+
+.web-process__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* Soft light veil so maroon text stays crisp over the image */
+.web-process__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg,
+            rgba(241, 232, 224, 0.72) 0%,
+            rgba(241, 232, 224, 0.45) 48%,
+            rgba(241, 232, 224, 0.18) 100%);
+    pointer-events: none;
+}
+
+.web-process__slide .web-process__inner {
+    position: relative;
+    z-index: 2;
+}
+
+.web-process__content {
+    max-width: 780px;
+}
+
+.web-process__title {
+    margin: 0;
+    font-size: clamp(1.35rem, 1rem + 1.1vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--brand-red);
+    text-transform: uppercase;
+}
+
+.web-process__desc {
+    margin: clamp(0.65rem, 0.5rem + 0.4vw, 0.95rem) 0 0;
+    max-width: 58em;
+    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
+    line-height: 1.38;
+    color: var(--brand-red);
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+@media (max-width: 767.98px) {
+    .web-process__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .web-process__nav {
+        align-self: flex-end;
+    }
+
+    .web-process__slide {
+        min-height: 260px;
+    }
+}
+
+/* ==========================================================================
+   OUR Web Design PROCESS -- END
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   Why Choose Us (Left Heading + Pill Tags | Right Rounded Image)
+   ========================================================================== */
+.web-why {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.web-why__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- 2-Column Layout ---------- */
+.web-why__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    align-items: stretch;
+    gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
+}
+
+/* ---------- Left Column: Top Copy + Bottom Pills ---------- */
+.web-why__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2.5rem, 2rem + 2.5vw, 4.5rem);
+}
+
+.web-why__head {
+    max-width: 600px;
+}
+
+.web-why__title {
+    margin: 0;
+    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 46px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.18;
+    color: var(--brand-red);
+}
+
+.web-why__lead {
+    margin: clamp(1rem, 0.75rem + 0.7vw, 1.4rem) 0 0;
+    max-width: 44em;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
+    color: #000;
+}
+
+/* ---------- Outlined Pill Badges ---------- */
+.web-why__pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.65rem, 0.5rem + 0.4vw, 0.9rem) clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem);
+    max-width: 580px;
+}
+
+.web-why__pill {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.6rem, 0.5rem + 0.25vw, 0.75rem) clamp(1.15rem, 0.9rem + 0.6vw, 1.55rem);
+    border: 1px solid rgba(109, 39, 50, 0.55);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand-red);
+    font-size: clamp(0.8rem, 0.74rem + 0.2vw, 0.95rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: default;
+    transition: color 0.35s ease, border-color 0.35s ease, transform 0.3s var(--ease);
+}
+
+.web-why__pill::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.35s ease;
+}
+
+.web-why__pill:hover {
+    color: #fff;
+    border-color: var(--brand-red);
+    transform: translateY(-2px);
+}
+
+.web-why__pill:hover::before {
+    left: 0;
+}
+
+/* ---------- Right Column: Rounded Feature Image ---------- */
+.web-why__media {
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 1 / 0.89;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #141210;
+}
+
+.web-why__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.7s var(--ease);
+    -webkit-user-drag: none;
+}
+
+.web-why__media:hover img {
+    transform: scale(1.035);
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .web-why__layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .web-why__head,
+    .web-why__pills {
+        max-width: 100%;
+    }
+
+    .web-why__media {
+        aspect-ratio: 16 / 11;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .web-why__pills {
+        gap: 0.55rem;
+    }
+
+    .web-why__pill {
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   Why Choose Us -- END
    ========================================================================== */
