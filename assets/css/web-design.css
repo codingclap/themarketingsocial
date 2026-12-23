@@ -1819,7 +1819,7 @@
 
 /* ---------- Centered Header ---------- */
 .website-work-design__head {
-    max-width: 960px;
+    max-width: 1024px;
     margin-inline: auto;
     margin-bottom: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
     text-align: center;
@@ -1836,7 +1836,7 @@
 
 .website-work-design__subtitle {
     margin: clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem) 0 0;
-    font-size: clamp(0.85rem, 0.78rem + 0.25vw, 1rem);
+    font-size: clamp(0.85rem, 0.78rem + 0.30vw, 1.1rem);
     font-weight: 700;
     letter-spacing: 0.04em;
     color: #000;
@@ -1855,8 +1855,8 @@
 .website-work-design__stage {
     position: relative;
     width: 100%;
-    max-width: 1190px;
-    aspect-ratio: 18 / 9.2;
+    max-width: 1250px;
+    aspect-ratio: 18 / 8.5;
     min-height: 500px;
     margin-inline: auto;
     perspective: 1400px;
