@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Web Design Agency Hero (Fixed Center Laptop + Owl Carousel Screens)
+   Web Design Agency Hero (Section - 1)
    ========================================================================== */
 .web-hero {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -260,7 +260,12 @@
 }
 
 /* ==========================================================================
-   Web - showcase (Top Header Band + Full-Bleed Slider)
+   Web Design Agency Hero (Section - 1)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Web - showcase (Section - 2)
    ========================================================================== */
 .web-showcase-wrap {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -553,7 +558,12 @@
 }
 
 /* ==========================================================================
-   Web - Portfolio
+   Web - showcase (Section - 2)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Web - Portfolio (Section - 3)
    ========================================================================== */
 .web-portfolio-deck.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -822,8 +832,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: clamp(46px, 3.8vw, 54px);
-    height: clamp(46px, 3.8vw, 54px);
+    width: clamp(46px, 4vw, 54px);
+    height: clamp(46px, 4vw, 54px);
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -923,13 +933,14 @@
         flex: 0 0 46%;
     }
 }
+
 /* ==========================================================================
-   Web - Portfolio
+   Web - Portfolio (Section - 3)
    ========================================================================== */
 
 
 /* ==========================================================================
-   Web - Industry
+   Web - Industry (Section - 3)
    ========================================================================== */
 .web-industry-slider.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -1087,8 +1098,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width:100%;
-    height:100%;
+    width: clamp(46px, 4vw, 54px);
+    height: clamp(46px, 4vw, 54px);
     border: none;
     border-radius: 50%;
     background: transparent;
@@ -1152,7 +1163,12 @@
 }
 
 /* ==========================================================================
-   Web Design Growth Features (Converging Lines + Pixel Cursor + Watermark)
+   Web - Industry (Section - 3)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Web Growth (Section - 4) 
    ========================================================================== */
 .web-growth {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -1341,19 +1357,28 @@
 }
 
 /* ==========================================================================
-   OUR Web Design PROCESS (Full-Bleed Owl Slider)
+   Web Growth (Section - 4) 
+   ========================================================================== */
+
+
+/* ==========================================================================
+   OUR Web PROCESS (Section - 5)
    ========================================================================== */
 .web-process {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --stack-base-top: 90px;
+    /* distance below sticky navbar */
+    --stack-step: 16px;
+    /* visible peeking strip per stacked card */
 
     position: relative;
-    padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5.5rem);
+    padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3rem, 2.5rem + 2.5vw, 5rem);
     background: var(--bg);
     color: var(--brand-red);
-    overflow: hidden;
+    overflow: visible;
+    /* IMPORTANT: sticky breaks if overflow is hidden */
 }
 
 .web-process__inner {
@@ -1389,56 +1414,25 @@
     color: var(--brand-red);
 }
 
-.web-process__nav {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.15rem;
-    flex-shrink: 0;
-}
-
-.web-process__arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.45rem;
-    border: 0;
-    background: transparent;
-    color: var(--brand-red);
-    cursor: pointer;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.web-process__arrow svg {
-    width: clamp(2.4rem, 1.5rem + 1.5vw, 2.9rem);
-    display: block;
-}
-
-.web-process__arrow--prev:hover {
-    transform: translateX(-4px);
-}
-
-.web-process__arrow--next:hover {
-    transform: translateX(4px);
-}
-
-.web-process__arrow:focus-visible {
-    outline: 2px solid var(--brand-red);
-    outline-offset: 3px;
-}
-
-.web-process__slider-wrap {
-    width: 100%;
+/* ---------- Scroll-Driven Stack ---------- */
+.web-process__stack {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .web-process__slide {
-    position: relative;
+    position: sticky;
+    top: calc(var(--stack-base-top) + (var(--i, 0) * var(--stack-step)));
+    z-index: calc(1 + var(--i, 0));
     width: 100%;
     min-height: clamp(280px, 28vw, 420px);
     display: flex;
     align-items: center;
     padding: clamp(2.5rem, 2rem + 2vw, 4rem) 0;
     background: #c7bdb5;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14);
     overflow: hidden;
 }
 
@@ -1488,15 +1482,11 @@
     color: var(--process-desc-color, var(--process-title-color, var(--brand-red)));
 }
 
+/* ---------- Mobile Responsiveness ---------- */
 @media (max-width: 767.98px) {
-    .web-process__header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-
-    .web-process__nav {
-        align-self: flex-end;
+    .web-process {
+        --stack-base-top: 72px;
+        --stack-step: 10px;
     }
 
     .web-process__slide {
@@ -1505,7 +1495,11 @@
 }
 
 /* ==========================================================================
-   Why Choose Us (Left Heading + Pill Tags | Right Rounded Image)
+   OUR Web PROCESS (Section - 5)
+   ========================================================================== */
+
+/* ==========================================================================
+   Web Why Section (Section - 6)
    ========================================================================== */
 .web-why {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -1662,9 +1656,13 @@
         text-align: center;
     }
 }
+/* ==========================================================================
+   Web Why Section (Section - 6)
+   ========================================================================== */
+
 
 /* ==========================================================================
-   Our Website Design Work in Action (Stacked Draggable Deck + Marquee)
+    Website Work (Section - 7)
    ========================================================================== */
 .website-work-design {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -1939,8 +1937,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
+    width: clamp(46px, 4vw, 54px);
+    height: clamp(46px, 4vw, 54px);
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -1961,7 +1959,7 @@
     transition: stroke 0.35s ease, fill 0.35s ease;
 }
 
- 
+
 
 .website-work-design__arrow:hover svg path,
 .website-work-design__arrow:focus-visible svg path {
@@ -2046,9 +2044,13 @@
         min-height: 400px;
     }
 }
+/* ==========================================================================
+    Website Work (Section - 7)
+   ========================================================================== */
+
 
 /* ==========================================================================
-   What's Included in Our Website Design Services (Dark Banner + Maroon Marquee)
+   Web Included  (Section - 8)
    ========================================================================== */
 .web-included {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -2178,9 +2180,13 @@
         transform: translate3d(-50%, 0, 0);
     }
 }
+/* ==========================================================================
+   Web Included  (Section - 8)
+   ========================================================================== */
+
 
 /* ==========================================================================
-   Websites Design Built With SEO in Mind (Full-Bleed Band)
+   Web Design SEO (Section - 9)
    ========================================================================== */
 .web-design-seo {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -2273,9 +2279,13 @@
         line-height: 1.45;
     }
 }
+/* ==========================================================================
+   Web Design SEO (Section - 9)
+   ========================================================================== */
+
 
 /* ======================================================================
-   web-design-footerservices
+   Web Design Footerservices (Section - 10)
    ====================================================================== */
 .web-design-footerservices {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -2437,5 +2447,5 @@
 }
 
 /* ======================================================================
-                                web-design-footerservices -- END
+   Web Design Footerservices (Section - 10)
    ====================================================================== */

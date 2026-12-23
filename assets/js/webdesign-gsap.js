@@ -324,37 +324,83 @@ jQuery(function ($) {
 /************************************** Section 2: Web Industry - END *******************************/
 
 
-/************************************** Web Process Slider *******************************/
-jQuery(function ($) {
-    const $section = $('.web-process');
-    if (!$section.length) return;
 
-    const $carousel = $section.find('.web-process__carousel');
-    const $prevBtn = $section.find('.web-process__arrow--prev');
-    const $nextBtn = $section.find('.web-process__arrow--next');
 
-    $carousel.owlCarousel({
-        items: 1,
-        loop: true,
-        margin: 0,
-        nav: false,
-        dots: false,
-        mouseDrag: true,
-        touchDrag: true,
-        smartSpeed: 750,
-        fluidSpeed: 750,
-        slideTransition: 'cubic-bezier(0.25, 1, 0.5, 1)'
+
+/************************************** Web Process Stack Slider *******************************/
+document.addEventListener('DOMContentLoaded', () => {
+    const section = document.querySelector('.web-process');
+    if (!section) return;
+
+    const track = section.querySelector('.web-process__carousel');
+    const slides = Array.from(section.querySelectorAll('.web-process__slide'));
+    const prevBtn = section.querySelector('.web-process__arrow--prev');
+    const nextBtn = section.querySelector('.web-process__arrow--next');
+    const total = slides.length;
+    if (total < 2) return;
+
+    let current = 0;
+    let dragging = false;
+    let startX = 0;
+    let deltaX = 0;
+
+    function renderStack() {
+        slides.forEach((slide, i) => {
+            const pos = (i - current + total) % total;
+            slide.dataset.pos = pos < 3 ? String(pos) : 'hidden';
+            slide.style.transform = '';
+            slide.style.opacity = '';
+        });
+    }
+
+    function go(dir) {
+        current = (current + dir + total) % total;
+        renderStack();
+    }
+
+    track.addEventListener('pointerdown', (e) => {
+        const active = slides[current];
+        if (!active.contains(e.target)) return;
+        dragging = true;
+        startX = e.clientX;
+        deltaX = 0;
+        active.classList.add('is-dragging');
+        active.setPointerCapture(e.pointerId);
     });
 
-    $prevBtn.on('click', function () {
-        $carousel.trigger('prev.owl.carousel', [750]);
+    track.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        deltaX = e.clientX - startX;
+        slides[current].style.transform = `translate3d(${deltaX}px, 0, 0)`;
     });
 
-    $nextBtn.on('click', function () {
-        $carousel.trigger('next.owl.carousel', [750]);
+    track.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const active = slides[current];
+        active.classList.remove('is-dragging');
+        if (active.hasPointerCapture(e.pointerId)) active.releasePointerCapture(e.pointerId);
+
+        if (Math.abs(deltaX) > 90) go(deltaX < 0 ? 1 : -1);
+        else active.style.transform = '';
     });
+
+    track.addEventListener('pointercancel', () => {
+        if (!dragging) return;
+        dragging = false;
+        const active = slides[current];
+        active.classList.remove('is-dragging');
+        active.style.transform = '';
+    });
+
+    prevBtn?.addEventListener('click', () => go(-1));
+    nextBtn?.addEventListener('click', () => go(1));
+
+    renderStack();
 });
-/************************************** Web Process Slider - END *******************************/
+/************************************** Web Process Stack Slider - END *******************************/
+
+
 
 
 /************************************** Web Growth Hover Sync *******************************/
