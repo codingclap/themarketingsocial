@@ -120,15 +120,19 @@ jQuery(function ($) {
 
 /************************************** Section 1: Web Portfolio *******************************/
 (() => {
+    const section = document.getElementById('webPortfolioDeck');
     const stage = document.getElementById('portfolioDeckStage');
-    if (!stage) return;
+    if (!section || !stage) return;
 
     const cards = Array.from(stage.querySelectorAll('.web-portfolio-deck__card'));
+    const prevBtn = section.querySelector('.web-portfolio-deck__arrow--prev');
+    const nextBtn = section.querySelector('.web-portfolio-deck__arrow--next');
     const total = cards.length;
     if (!total) return;
 
     let order = cards.map((_, i) => i);
     let dragging = false;
+    let isAnimating = false;
     let startX = 0;
     let currentX = 0;
 
@@ -142,6 +146,9 @@ jQuery(function ($) {
     }
 
     function sendTopToBack(direction) {
+        if (isAnimating) return;
+        isAnimating = true;
+
         const topCard = cards[order[0]];
         topCard.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
         topCard.style.transform = `translate3d(${direction * 115}%, 20px, 0) rotate(${direction * 8}deg)`;
@@ -151,10 +158,38 @@ jQuery(function ($) {
             topCard.style.transition = '';
             order.push(order.shift());
             renderStack();
+            isAnimating = false;
         }, 280);
     }
 
+    function bringBackToTop() {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        order.unshift(order.pop());
+        renderStack();
+
+        const newTop = cards[order[0]];
+        newTop.style.transition = 'none';
+        newTop.style.transform = 'translate3d(-115%, 20px, 0) rotate(-8deg)';
+        newTop.style.opacity = '0';
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                newTop.style.transition = 'transform 0.4s ease, opacity 0.35s ease';
+                newTop.style.transform = '';
+                newTop.style.opacity = '';
+
+                setTimeout(() => {
+                    newTop.style.transition = '';
+                    isAnimating = false;
+                }, 400);
+            });
+        });
+    }
+
     function onPointerDown(e) {
+        if (isAnimating) return;
         const topCard = cards[order[0]];
         if (!topCard.contains(e.target)) return;
         dragging = true;
@@ -192,6 +227,9 @@ jQuery(function ($) {
     stage.addEventListener('pointermove', onPointerMove);
     stage.addEventListener('pointerup', onPointerUp);
     stage.addEventListener('pointercancel', onPointerUp);
+
+    prevBtn?.addEventListener('click', bringBackToTop);
+    nextBtn?.addEventListener('click', () => sendTopToBack(-1));
 
     renderStack();
 })();
@@ -318,6 +356,34 @@ jQuery(function ($) {
 });
 /************************************** Web Process Slider - END *******************************/
 
+
+/************************************** Web Growth Hover Sync *******************************/
+(() => {
+    const section = document.getElementById('webGrowth');
+    if (!section) return;
+
+    const items = section.querySelectorAll('.web-growth__item');
+    const svg = section.querySelector('.web-growth__svg');
+    const lines = section.querySelectorAll('.web-growth__line');
+    if (!svg || !items.length) return;
+
+    items.forEach((item) => {
+        const lineKey = item.dataset.line;
+
+        item.addEventListener('mouseenter', () => {
+            svg.classList.add('has-hover');
+            lines.forEach((line) => {
+                line.classList.toggle('is-active', line.dataset.line === lineKey);
+            });
+        });
+
+        item.addEventListener('mouseleave', () => {
+            svg.classList.remove('has-hover');
+            lines.forEach((line) => line.classList.remove('is-active'));
+        });
+    });
+})();
+/************************************** Web Growth Hover Sync - END *******************************/
 
 /************************************** Website Work Design Stacked Deck (Pro Smooth) *******************************/
 (() => {

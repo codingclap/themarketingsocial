@@ -5,12 +5,12 @@
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1); 
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     /* Laptop Mockup & Screen Alignment Ratios (Tune to match your laptop PNG) */
     --laptop-w: clamp(320px, 56vw, 760px);
     --screen-w: calc(var(--laptop-w) * 0.865);
     --screen-h: calc(var(--laptop-w) * 0.545);
-    --screen-top: calc(var(--laptop-w) * 0.032); 
+    --screen-top: calc(var(--laptop-w) * 0.032);
     padding: clamp(8rem, 7rem + 5vw, 13rem) 0 clamp(3rem, 2.5rem + 3vw, 5rem);
     background: var(--bg);
     color: #000;
@@ -52,10 +52,10 @@
 }
 
 .web-hero__accent {
-    font-size: 1.1em;
+    font-size: 1.15em;
     line-height: 1;
     font-style: italic;
-    font-weight: 200;
+    font-weight: 400;
     text-transform: none;
     color: var(--brand-red);
 }
@@ -92,7 +92,7 @@
     max-width: 60em;
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) auto 0;
     font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem);
-    line-height: 1.2;
+    line-height: 1.35;
     color: #000;
 }
 
@@ -116,12 +116,12 @@
     gap: 0.8rem;
     width: fit-content;
     line-height: normal;
-    padding: clamp(0.85rem, 0.6rem + 0.6vw, 0.85rem) clamp(1.6rem, 0.9rem + 2.5vw, 2rem);
+    padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
     border: 1px solid var(--brand-red);
     border-radius: 999px;
     background: var(--brand-red);
-    color: #D9D9D9;
-    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 1rem);
+    color: #fff;
+    font-size: clamp(0.78rem, 0.72rem + 0.25vw, 1rem);
     font-weight: 300;
     text-decoration: none;
     text-transform: capitalize;
@@ -162,7 +162,7 @@
 
 .web-hero__btn--outline:hover,
 .web-hero__btn--outline:focus-visible {
-    color: #D9D9D9;
+    color: #fff;
 }
 
 /* ---------- Full-Bleed Laptop + Sliding Screens Stage ---------- */
@@ -175,7 +175,6 @@
     user-select: none;
 }
 
-/* Fixed Center Laptop Frame (Sits on top of active screen, lets drag pass through) */
 .web-hero__laptop-frame {
     position: absolute;
     top: 0;
@@ -193,7 +192,6 @@
     -webkit-user-drag: none;
 }
 
-/* Owl Carousel Track */
 .web-hero__carousel {
     position: relative;
     z-index: 2;
@@ -215,7 +213,6 @@
     justify-content: center;
 }
 
-/* Individual Screen Slide */
 .web-hero__slide {
     margin: 0;
     width: var(--screen-w);
@@ -226,7 +223,6 @@
     transition: transform 0.65s var(--ease), opacity 0.65s var(--ease);
 }
 
-/* Subtle scale/opacity differentiation for side-peeking slides */
 .web-hero__carousel .owl-item:not(.center) .web-hero__slide {
     transform: scale(0.92);
     opacity: 0.88;
@@ -246,7 +242,6 @@
     -webkit-user-drag: none;
 }
 
-/* ---------- Tablet & Mobile Adjustments ---------- */
 @media (max-width: 991.98px) {
     .web-hero {
         --laptop-w: clamp(320px, 74vw, 620px);
@@ -262,94 +257,10 @@
         flex-direction: column;
         width: 100%;
     }
-
 }
-
-/* ==========================================================================
-   Web Design Agency Hero (Fixed Center Laptop + Owl Carousel Screens)
-   ========================================================================== */
-
-
-/* ==========================================================================
-   Notched Service Card (Web Design Services)
-   ========================================================================== */
-.web-service-card {
-    --brand-red: #6D2732;
-    --card-bg: #FFFFFF;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    position: relative;
-    width: 100%;
-    max-width: 390px;
-    padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
-    background: var(--card-bg);
-    clip-path: url(#webServiceCardClip);
-    -webkit-clip-path: url(#webServiceCardClip);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.45s var(--ease);
-}
-
-.web-service-card:hover {
-    transform: translateY(-6px);
-}
-
-/* Inner Image with Parallel Top-Left Notch */
-.web-service-card__media {
-    margin: 0;
-    width: 100%;
-    aspect-ratio: 335 / 225;
-    overflow: hidden;
-    background: #e5ddd5;
-    clip-path: url(#webServiceMediaClip);
-    -webkit-clip-path: url(#webServiceMediaClip);
-}
-
-.web-service-card__media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.65s var(--ease);
-    -webkit-user-drag: none;
-}
-
-.web-service-card:hover .web-service-card__media img {
-    transform: scale(1.04);
-}
-
-/* Card Typography */
-.web-service-card__body {
-    padding-top: clamp(1.25rem, 1rem + 0.6vw, 1.6rem);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.web-service-card__title {
-    margin: 0;
-    font-size: clamp(1.2rem, 1rem + 0.45vw, 1.45rem);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    color: var(--brand-red);
-    text-transform: uppercase;
-}
-
-.web-service-card__desc {
-    margin: 0;
-    font-size: clamp(0.88rem, 0.82rem + 0.25vw, 0.98rem);
-    font-weight: 400;
-    line-height: 1.45;
-    color: rgba(109, 39, 50, 0.85);
-}
-
-/* ==========================================================================
-   Web Service Card (Web Design Services)
-   ========================================================================== */
 
 /* ==========================================================================
    Web - showcase (Top Header Band + Full-Bleed Slider)
-   Slider sizes matched to a 1440px artboard
    ========================================================================== */
 .web-showcase-wrap {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -358,7 +269,6 @@
     --card-bg: #FFFFFF;
     --card-w: clamp(290px, 25.7vw, 370px);
     --card-gap: 24px;
-    /* keep in sync with Owl "margin" */
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     background: var(--bg);
@@ -397,7 +307,7 @@
 
 .web-showcase__accent {
     display: block;
-    font-size: 1.2em;
+    font-size: 1.15em;
     line-height: 1.05;
     font-style: italic;
     font-weight: 400;
@@ -408,7 +318,7 @@
 .web-showcase__lead {
     margin: 0;
     max-width: 56em;
-    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
     line-height: 1.35;
     color: #000;
 }
@@ -463,7 +373,6 @@
 /* ---------- Layout: Left Text | Right Bleeding Cards ---------- */
 .web-showcase__layout {
     display: grid;
-    /* first card starts at 560px on a 1440px screen */
     grid-template-columns: min(33.9vw, 560px) minmax(0, 1fr);
     align-items: end;
 }
@@ -495,8 +404,8 @@
 .web-showcase__desc {
     max-width: 23em;
     margin: clamp(0.85rem, 1.4vw, 1.25rem) 0 0;
-    font-size: clamp(0.95rem, 1.33vw, 1.2rem);
-    line-height: 1.2;
+    font-size: clamp(0.95rem, 1.33vw, 1.15rem);
+    line-height: 1.35;
     color: #fff;
 }
 
@@ -536,7 +445,6 @@
 /* ---------- Right Column: Bleed to Right Viewport Edge ---------- */
 .web-showcase__slider-wrap {
     min-width: 0;
-    /* cards sit slightly higher than the arrows */
     margin-bottom: clamp(0px, 2vw, 29px);
     margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - 1920px) / 2)));
     filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.24));
@@ -554,7 +462,7 @@
     flex-shrink: 0;
 }
 
-/* ---------- Notched White Service Card (370 x 388) ---------- */
+/* ---------- Notched White Service Card ---------- */
 .web-showcase__card {
     position: relative;
     display: flex;
@@ -610,13 +518,12 @@
 
 .web-showcase__card-desc {
     margin: 0;
-    font-size: 13px;
+    font-size: 0.85rem;
     font-weight: 400;
-    line-height: 1.2;
-    color: rgba(109, 39, 50, 0.82);
+    line-height: 1.35;
+    color: rgba(109, 39, 50, 0.85);
 }
 
-/* ---------- Tablet & Mobile ---------- */
 @media (max-width: 991.98px) {
     .web-showcase__header {
         grid-template-columns: 1fr;
@@ -646,13 +553,8 @@
 }
 
 /* ==========================================================================
-   Web - showcase
+   Web - Portfolio
    ========================================================================== */
-
-/* ==========================================================================
-    Web - Portfolio 
-   ========================================================================== */
-
 .web-portfolio-deck.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
@@ -663,18 +565,8 @@
     padding: clamp(3.5rem, 3rem + 3.5vw, 5.75rem) 0 clamp(3rem, 2.5rem + 2.5vw, 4.75rem);
     color: #fff;
     overflow: hidden;
-
-    /* BG Option A: Dark Dotted CSS Pattern (Default) */
     background-color: transparent;
     background-image: none;
-    /* background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 7px 7px; */
-
-    /* BG Option B: Custom Image Background (Uncomment to use) */
-    /* background-image: url("../images/webdesign/portfolio-deck-bg.webp"); */
-    /* background-size: cover; */
-    /* background-position: center; */
-    /* background-repeat: no-repeat; */
 }
 
 .web-portfolio-deck .web-dotted-bg__inner {
@@ -683,7 +575,6 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Header Row ---------- */
 .web-portfolio-deck__header {
     display: flex;
     align-items: flex-end;
@@ -708,12 +599,11 @@
 .web-portfolio-deck__lead {
     max-width: 56em;
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
-    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
-    line-height: 1.3;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
     color: #F1E8E0;
 }
 
-/* Pill CTA Button (Left-to-Right Slide Fill) */
 .web-portfolio-deck__cta {
     position: relative;
     overflow: hidden;
@@ -722,7 +612,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(0.8rem, 0.6rem + 0.5vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
+    padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
     border: 1px solid rgba(255, 255, 255, 0.78);
     border-radius: 999px;
     background: transparent;
@@ -758,7 +648,6 @@
     left: 0;
 }
 
-/* ---------- Stacked Card Stage ---------- */
 .web-portfolio-deck__stage {
     position: relative;
     width: 100%;
@@ -791,7 +680,6 @@
     transition: none;
 }
 
-/* Stack positions managed by JS via data-pos */
 .web-portfolio-deck__card[data-pos="0"] {
     z-index: 3;
     transform: translate3d(0, 0, 0) scale(1);
@@ -819,7 +707,6 @@
     pointer-events: none;
 }
 
-/* ---------- Card Header ---------- */
 .web-portfolio-deck__card-top {
     display: flex;
     align-items: flex-start;
@@ -831,7 +718,7 @@
 .web-portfolio-deck__brand {
     display: flex;
     align-items: center;
-    gap:clamp(0.85rem, 0.7rem + 2vw, 2.5rem);
+    gap: clamp(0.85rem, 0.7rem + 2vw, 2.5rem);
 }
 
 .web-portfolio-deck__logo {
@@ -856,7 +743,6 @@
     color: #8D8D8D;
 }
 
-/* ---------- Card Body Grid: Meta Left | 3 Right-Leaning Tiles Right ---------- */
 .web-portfolio-deck__card-body {
     display: grid;
     grid-template-columns: minmax(210px, 0.3fr) minmax(0, 0.7fr);
@@ -887,7 +773,6 @@
     color: #322D2A;
 }
 
-/* Horizontal strip leaning flush to the right edge with 3rd tile clipped */
 .web-portfolio-deck__gallery {
     display: flex;
     flex-wrap: nowrap;
@@ -918,7 +803,61 @@
     pointer-events: none;
 }
 
-/* ---------- Section 1 Responsiveness ---------- */
+/* ---------- Bottom Centered Controls ---------- */
+.web-portfolio-deck__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+}
+
+.web-portfolio-deck__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.web-portfolio-deck__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(46px, 3.8vw, 54px);
+    height: clamp(46px, 3.8vw, 54px);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.35s ease, transform 0.3s var(--ease);
+}
+
+.web-portfolio-deck__arrow svg {
+    width: 100%;
+    height: 100%;
+}
+
+.web-portfolio-deck__arrow svg circle,
+.web-portfolio-deck__arrow svg path {
+    transition: stroke 0.35s ease, fill 0.35s ease;
+}
+
+.web-portfolio-deck__arrow:hover,
+.web-portfolio-deck__arrow:focus-visible {
+    background-color: var(--brand-red);
+    transform: translateY(-2px);
+}
+
+.web-portfolio-deck__arrow:hover svg circle,
+.web-portfolio-deck__arrow:focus-visible svg circle {
+    stroke: #fff;
+}
+
+.web-portfolio-deck__arrow:hover svg path,
+.web-portfolio-deck__arrow:focus-visible svg path {
+    fill: #fff;
+}
+
 @media (max-width: 1199.98px) {
     .web-portfolio-deck__stage {
         min-height: 460px;
@@ -963,7 +902,6 @@
 }
 
 @media (max-width: 575.98px) {
-
     .web-portfolio-deck__stage {
         min-height: 500px;
     }
@@ -985,16 +923,14 @@
         flex: 0 0 46%;
     }
 }
-
 /* ==========================================================================
-    Web - Portfolio 
+   Web - Portfolio
    ========================================================================== */
 
 
 /* ==========================================================================
-   Web - Industry  
+   Web - Industry
    ========================================================================== */
-
 .web-industry-slider.web-dotted-bg {
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
@@ -1005,18 +941,8 @@
     padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 clamp(3.5rem, 3rem + 3vw, 5.25rem);
     color: #fff;
     overflow: hidden;
-
-    /* BG Option A: Dark Dotted CSS Pattern (Default) */
     background-color: transparent;
     background-image: none;
-    /* background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 7px 7px; */
-
-    /* BG Option B: Custom Image Background (Uncomment to use) */
-    /* background-image: url("../images/webdesign/industry-slider-bg.webp"); */
-    /* background-size: cover; */
-    /* background-position: center; */
-    /* background-repeat: no-repeat; */
 }
 
 .web-industry-slider .web-dotted-bg__inner {
@@ -1025,7 +951,6 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Header ---------- */
 .web-industry-slider__head {
     max-width: 960px;
     margin-bottom: clamp(2rem, 1.5rem + 1.8vw, 3.25rem);
@@ -1041,7 +966,7 @@
 }
 
 .web-industry-slider__accent {
-    font-size: 1.2em;
+    font-size: 1.15em;
     line-height: 1;
     font-style: italic;
     font-weight: 400;
@@ -1052,12 +977,11 @@
 .web-industry-slider__lead {
     max-width: 56em;
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
-    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.86);
 }
 
-/* ---------- Owl Slider Track (Bleeds Right) ---------- */
 .web-industry-slider__wrap {
     margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - 1920px) / 2)));
 }
@@ -1067,14 +991,12 @@
     align-items: flex-start;
     padding-top: 8px;
     padding-bottom: 110px;
-    /* Room for progressive downward staircase */
 }
 
 .web-industry-slider__carousel .owl-item {
     flex-shrink: 0;
 }
 
-/* Progressive Staircase Step Down across visible slides */
 .web-industry-slider__carousel .owl-item.active .web-industry-slider__card {
     transform: translateY(0);
 }
@@ -1087,7 +1009,6 @@
     transform: translateY(96px);
 }
 
-/* ---------- Individual Card ---------- */
 .web-industry-slider__card {
     position: relative;
     width: clamp(290px, 31vw, 480px);
@@ -1148,7 +1069,6 @@
     color: rgba(255, 255, 255, 0.84);
 }
 
-/* ---------- Bottom Centered Controls + Hint ---------- */
 .web-industry-slider__footer {
     display: flex;
     align-items: center;
@@ -1167,8 +1087,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: clamp(46px, 3.8vw, 54px);
-    height: clamp(46px, 3.8vw, 54px);
+    width:100%;
+    height:100%;
     border: none;
     border-radius: 50%;
     background: transparent;
@@ -1183,13 +1103,11 @@
     transform: translateY(-2px);
 }
 
-
 .web-industry-slider__hint {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.88rem);
     color: rgba(255, 255, 255, 0.62);
 }
 
-/* ---------- Responsiveness ---------- */
 @media (max-width: 991.98px) {
     .web-industry-slider__card {
         width: clamp(270px, 42vw, 360px);
@@ -1234,11 +1152,6 @@
 }
 
 /* ==========================================================================
-   Web - Industry  
-   ========================================================================== */
-
-
-/* ==========================================================================
    Web Design Growth Features (Converging Lines + Pixel Cursor + Watermark)
    ========================================================================== */
 .web-growth {
@@ -1263,7 +1176,6 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Subtle Embossed Bottom-Right Watermark ---------- */
 .web-growth__watermark {
     position: absolute;
     right: -0.5vw;
@@ -1281,11 +1193,9 @@
     text-transform: uppercase;
     user-select: none;
     pointer-events: none;
-    /* Subtle inner/drop emboss matching the screenshot */
     text-shadow: -1.17153px -1.17153px 2.34306px #FFFFFF, 0px 2.34306px 4.68611px rgba(0, 0, 0, 0.25);
 }
 
-/* ---------- Header (Matches .uiux-services Scale & Fonts) ---------- */
 .web-growth__head {
     max-width: 980px;
     margin-bottom: clamp(2.5rem, 2rem + 2.5vw, 4.25rem);
@@ -1301,7 +1211,7 @@
 }
 
 .web-growth__accent {
-    font-size: 1.2em;
+    font-size: 1.15em;
     line-height: 1;
     font-style: italic;
     font-weight: 400;
@@ -1312,12 +1222,11 @@
 .web-growth__lead {
     max-width: 56em;
     margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
-    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.05rem);
-    line-height: 1.2;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
     color: #000;
 }
 
-/* ---------- 2-Column Layout ---------- */
 .web-growth__layout {
     display: grid;
     grid-template-columns: minmax(280px, 0.35fr) minmax(0, 0.58fr);
@@ -1325,7 +1234,6 @@
     gap: clamp(1rem, 1.5rem + 2vw, 2rem);
 }
 
-/* ---------- Left Column: 6 Stacked Feature Items ---------- */
 .web-growth__list {
     list-style: none;
     margin: 0;
@@ -1346,7 +1254,7 @@
 }
 
 .web-growth__item-title {
-    margin: 0 0 0.90rem;
+    margin: 0 0 0.9rem;
     font-size: clamp(1.25rem, 1rem + 0.8vw, 1.82rem);
     font-weight: 700;
     line-height: 1.2;
@@ -1357,11 +1265,10 @@
     margin: 0;
     max-width: 30em;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
-    line-height: 1.2;
+    line-height: 1.35;
     color: var(--brand-red);
 }
 
-/* ---------- Right Column: Converging SVG Lines + Pixel Cursor ---------- */
 .web-growth__visual {
     display: flex;
     align-items: center;
@@ -1381,21 +1288,18 @@
     transition: opacity 0.35s ease, stroke-width 0.35s ease;
 }
 
-/* Interactive Dim/Highlight when hovering a feature item */
 .web-growth__svg.has-hover .web-growth__line {
-    opacity: 0.22;
+    opacity: 0.30;
 }
 
 .web-growth__svg.has-hover .web-growth__line.is-active {
     opacity: 1;
-    stroke-width: 4.5;
+    stroke-width: 3.5;
 }
 
 .web-growth__cursor {
     transition: transform 0.35s var(--ease);
 }
-
-/* ---------- Tablet & Mobile Responsiveness ---------- */
 
 @media (max-width: 1200px) {
     .web-growth__layout {
@@ -1411,7 +1315,6 @@
 
     .web-growth__visual {
         display: none;
-        /* Hide wide horizontal convergence graphic on mobile/tablet */
     }
 
     .web-growth__list {
@@ -1438,13 +1341,6 @@
 }
 
 /* ==========================================================================
-   Web Design Growth Features -- END
-   ========================================================================== */
-
-
-
-
-/* ==========================================================================
    OUR Web Design PROCESS (Full-Bleed Owl Slider)
    ========================================================================== */
 .web-process {
@@ -1467,7 +1363,6 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Header Row: Heading Left + Arrows Right ---------- */
 .web-process__header {
     display: flex;
     align-items: center;
@@ -1486,7 +1381,7 @@
 }
 
 .web-process__accent {
-    font-size: 1.18em;
+    font-size: 1.15em;
     line-height: 1;
     font-style: italic;
     font-weight: 400;
@@ -1494,7 +1389,6 @@
     color: var(--brand-red);
 }
 
-/* Arrows (Matching Portfolio Section) */
 .web-process__nav {
     display: inline-flex;
     align-items: center;
@@ -1532,7 +1426,6 @@
     outline-offset: 3px;
 }
 
-/* ---------- Full-Bleed Slider Band ---------- */
 .web-process__slider-wrap {
     width: 100%;
     position: relative;
@@ -1561,15 +1454,10 @@
     -webkit-user-drag: none;
 }
 
-/* Soft light veil so maroon text stays crisp over the image */
 .web-process__overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
-    /* background: linear-gradient(90deg,
-            rgba(241, 232, 224, 0.72) 0%,
-            rgba(241, 232, 224, 0.45) 48%,
-            rgba(241, 232, 224, 0.18) 100%); */
     pointer-events: none;
 }
 
@@ -1584,7 +1472,7 @@
 
 .web-process__title {
     margin: 0;
-    font-size: clamp(1.35rem, 1rem + 1.2vw, 1.90rem);
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.01em;
@@ -1595,12 +1483,11 @@
 .web-process__desc {
     margin: clamp(0.65rem, 0.5rem + 0.4vw, 0.95rem) 0 0;
     max-width: 58em;
-    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
+    font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.0625rem);
     line-height: 1.38;
     color: var(--process-desc-color, var(--process-title-color, var(--brand-red)));
 }
 
-/* ---------- Mobile Responsiveness ---------- */
 @media (max-width: 767.98px) {
     .web-process__header {
         flex-direction: column;
@@ -1616,12 +1503,6 @@
         min-height: 260px;
     }
 }
-
-/* ==========================================================================
-   OUR Web Design PROCESS -- END
-   ========================================================================== */
-
-
 
 /* ==========================================================================
    Why Choose Us (Left Heading + Pill Tags | Right Rounded Image)
@@ -1646,7 +1527,6 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- 2-Column Layout ---------- */
 .web-why__layout {
     display: grid;
     grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
@@ -1654,7 +1534,6 @@
     gap: clamp(2rem, 1.5rem + 3vw, 4.5rem);
 }
 
-/* ---------- Left Column: Top Copy + Bottom Pills ---------- */
 .web-why__content {
     display: flex;
     flex-direction: column;
@@ -1668,10 +1547,10 @@
 
 .web-why__title {
     margin: 0;
-    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 46px);
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
     font-weight: 400;
     font-style: italic;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--brand-red);
 }
 
@@ -1683,7 +1562,6 @@
     color: #000;
 }
 
-/* ---------- Outlined Pill Badges ---------- */
 .web-why__pills {
     list-style: none;
     margin: 0;
@@ -1735,7 +1613,6 @@
     left: 0;
 }
 
-/* ---------- Right Column: Rounded Feature Image ---------- */
 .web-why__media {
     margin: 0;
     width: 100%;
@@ -1759,7 +1636,6 @@
     transform: scale(1.035);
 }
 
-/* ---------- Tablet & Mobile Responsiveness ---------- */
 @media (max-width: 991.98px) {
     .web-why__layout {
         grid-template-columns: 1fr;
@@ -1788,11 +1664,6 @@
 }
 
 /* ==========================================================================
-   Why Choose Us -- END
-   ========================================================================== */
-
-
-/* ==========================================================================
    Our Website Design Work in Action (Stacked Draggable Deck + Marquee)
    ========================================================================== */
 .website-work-design {
@@ -1815,25 +1686,24 @@
     padding-inline: var(--gutter);
 }
 
-/* ---------- Centered Header ---------- */
 .website-work-design__head {
-    max-width: 1024px;
+    max-width: 1224px;
     margin-inline: auto;
-    margin-bottom: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    margin-bottom: clamp(3.25rem, 1.8rem + 5vw, 7.5rem);
     text-align: center;
 }
 
 .website-work-design__title {
     margin: 0;
-    font-size: clamp(1.85rem, 1.1rem + 2.4vw, 46px);
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
     font-weight: 400;
     font-style: italic;
-    line-height: 1.18;
+    line-height: 1.2;
     color: var(--brand-red);
 }
 
 .website-work-design__subtitle {
-    margin: clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem) 0 0;
+    margin: clamp(0.7rem, 0.55rem + 0.4vw, 1rem) 0 0;
     font-size: clamp(0.85rem, 0.78rem + 0.30vw, 1.1rem);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -1843,13 +1713,12 @@
 
 .website-work-design__lead {
     margin: clamp(0.7rem, 0.55rem + 0.4vw, 1rem) auto 0;
-    max-width: 56em;
-    font-size: clamp(0.9rem, 0.84rem + 0.26vw, 1.0625rem);
+    max-width: 86em;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
     line-height: 1.35;
     color: #000;
 }
 
-/* ---------- Stacked Draggable Card Stage ---------- */
 .website-work-design__stage {
     position: relative;
     width: 100%;
@@ -1866,7 +1735,7 @@
     position: absolute;
     inset: 0;
     border-radius: 20px;
-    overflow: hidden; 
+    overflow: hidden;
     box-shadow: 0px 0px 33.9px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
@@ -1890,7 +1759,6 @@
     box-shadow: 0 34px 72px rgba(0, 0, 0, 0.6);
 }
 
-/* Smooth slide-off animation when dismissed */
 .website-work-design__card.is-leaving-left {
     z-index: 4;
     transform: translate3d(-118%, -18px, 0) rotate(-11deg) scale(0.95) !important;
@@ -1904,14 +1772,13 @@
 .website-work-design__card.is-leaving-right {
     z-index: 4;
     transform: translate3d(118%, -18px, 0) rotate(11deg) scale(0.95) !important;
-    opacity: 1 !important;
+    opacity: 0 !important;
     pointer-events: none;
     transition:
         transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.45s ease !important;
 }
 
-/* Stack positions matched to your Figma design */
 .website-work-design__card[data-pos="0"] {
     z-index: 3;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
@@ -1926,9 +1793,6 @@
     background: #C4C4C4;
     box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
 }
-
-/* Rectangle 417 */
-
 
 .website-work-design__card[data-pos="2"] {
     z-index: 1;
@@ -1948,8 +1812,9 @@
 
 .website-work-design__bg {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
     max-width: none;
     object-fit: cover;
     object-position: center;
@@ -1963,14 +1828,9 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    /* background: linear-gradient(180deg,
-            rgba(22, 22, 24, 0.42) 0%,
-            rgba(22, 22, 24, 0.56) 55%,
-            rgba(22, 22, 24, 0.72) 100%); */
     pointer-events: none;
 }
 
-/* Top-Right Outlined Pill CTA */
 .website-work-design__cta {
     position: absolute;
     top: clamp(1rem, 0.8rem + 1.8vw, 3.75rem);
@@ -2017,7 +1877,6 @@
     left: 0;
 }
 
-/* Centered Logo + Metadata */
 .website-work-design__card-content {
     position: relative;
     z-index: 2;
@@ -2048,13 +1907,13 @@
     display: block;
     font-size: clamp(0.84rem, 0.78rem + 0.19vw, 0.95rem);
     color: #F1E8E0;
-    margin-bottom: 0.2rem;
-    font-weight: 200;
+    margin-bottom: 0rem;
+    font-weight: 300;
 }
 
 .website-work-design__value {
     margin: 0;
-    font-size: clamp(0.70rem, 0.75rem + 0.18vw, 1rem);
+    font-size: clamp(0.84rem, 0.78rem + 0.2vw, 1rem);
     font-weight: 600;
     line-height: 1.32;
     letter-spacing: 0.02em;
@@ -2062,7 +1921,6 @@
     text-transform: uppercase;
 }
 
-/* ---------- Centered Controls + Hint ---------- */
 .website-work-design__footer {
     display: flex;
     align-items: center;
@@ -2081,8 +1939,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: clamp(44px, 3.6vw, 52px);
-    height: clamp(44px, 3.6vw, 52px);
+    width: 100%;
+    height: 100%;
     padding: 0;
     border: none;
     border-radius: 50%;
@@ -2103,6 +1961,8 @@
     transition: stroke 0.35s ease, fill 0.35s ease;
 }
 
+ 
+
 .website-work-design__arrow:hover svg path,
 .website-work-design__arrow:focus-visible svg path {
     fill: #fff;
@@ -2113,7 +1973,6 @@
     color: rgba(109, 39, 50, 0.65);
 }
 
-/* ---------- Full-Bleed Continuous Embossed Marquee ---------- */
 .website-work-design__marquee {
     width: 100%;
     margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
@@ -2128,10 +1987,6 @@
     width: max-content;
     will-change: transform;
     animation: websiteWorkDesignMarquee 28s linear infinite;
-}
-
-.website-work-design__marquee:hover .website-work-design__marquee-track {
-    /* animation-play-state: paused; */
 }
 
 .website-work-design__marquee-text {
@@ -2155,11 +2010,10 @@
     }
 
     100% {
-        transform: translate3d(-40%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
     }
 }
 
-/* ---------- Tablet & Mobile Responsiveness ---------- */
 @media (max-width: 991.98px) {
     .website-work-design__stage {
         aspect-ratio: 6 / 3.4;
@@ -2194,11 +2048,6 @@
 }
 
 /* ==========================================================================
-   Our Website Design Work in Action -- END
-   ========================================================================== */
-
-
-/* ==========================================================================
    What's Included in Our Website Design Services (Dark Banner + Maroon Marquee)
    ========================================================================== */
 .web-included {
@@ -2219,7 +2068,6 @@
     margin: 0 auto;
 }
 
-/* Background image */
 .web-included__bg {
     position: absolute;
     inset: 0;
@@ -2232,7 +2080,6 @@
     -webkit-user-drag: none;
 }
 
-/* Subtle dark overlay so white typography stays legible */
 .web-included::before {
     content: "";
     position: absolute;
@@ -2253,7 +2100,6 @@
     text-align: center;
 }
 
-/* ---------- Heading + Subtitle ---------- */
 .web-included__heading {
     margin: 0 auto;
     font-size: clamp(1.65rem, 1rem + 2.5vw, 45px);
@@ -2280,7 +2126,6 @@
     color: #fff;
 }
 
-/* ---------- Full-Bleed Solid Maroon Marquee ---------- */
 .web-included__ticker {
     width: 100vw;
     margin: clamp(2.5rem, 1.8rem + 3vw, 4.5rem) calc(50% - 50vw) 0;
@@ -2294,10 +2139,6 @@
     will-change: transform;
     backface-visibility: hidden;
     animation: web-included-scroll var(--wi-duration, 34s) linear infinite;
-}
-
-.web-included__ticker:hover .web-included__track {
-    /* animation-play-state: paused; */
 }
 
 .web-included__group {
@@ -2338,13 +2179,6 @@
     }
 }
 
-
-/* ==========================================================================
-   What's Included in Our Website Design Services -- END
-   ========================================================================== */
-
-
-
 /* ==========================================================================
    Websites Design Built With SEO in Mind (Full-Bleed Band)
    ========================================================================== */
@@ -2356,7 +2190,7 @@
     position: relative;
     padding: clamp(3rem, 2.5rem + 3vw, 5.5rem) 0;
     background: var(--bg);
-    color: #000000;
+    color: #000;
     overflow: hidden;
 }
 
@@ -2396,13 +2230,12 @@
     text-align: center;
 }
 
-/* ---------- Heading ---------- */
 .web-design-seo__heading {
     margin: 0 auto;
     font-size: clamp(1.65rem, 1rem + 2.5vw, 45px);
     font-weight: 400;
     line-height: 1.2;
-    color: #000000;
+    color: #000;
     text-transform: uppercase;
 }
 
@@ -2416,41 +2249,33 @@
     margin-right: 0.15em;
 }
 
-/* ---------- Subcopy ---------- */
 .web-design-seo__lead {
     max-width: 55em;
     margin: clamp(1rem, 0.8rem + 0.7vw, 1.4rem) auto 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
-    line-height: 1.2;
-    color: #000000;
+    line-height: 1.35;
+    color: #000;
 }
 
-/* ---------- Uppercase SEO Keywords Block ---------- */
 .web-design-seo__keywords {
     max-width: 68em;
     margin: clamp(1.65rem, 1.3rem + 1.4vw, 2.5rem) auto 0;
     font-size: clamp(0.88rem, 0.6rem + 0.58vw, 1.36rem);
     font-weight: 700;
-    line-height: 1.8;
+    line-height: 1.65;
     letter-spacing: 0.02em;
     color: #322D2A;
     text-transform: uppercase;
 }
 
-/* ---------- Mobile Responsiveness ---------- */
 @media (max-width: 575.98px) {
     .web-design-seo__keywords {
         line-height: 1.45;
     }
 }
 
-/* ==========================================================================
-   Websites Design Built With SEO in Mind -- END
-   ========================================================================== */
-
-
 /* ======================================================================
-                                web-design-footerservices
+   web-design-footerservices
    ====================================================================== */
 .web-design-footerservices {
     --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -2458,7 +2283,7 @@
     --row-gap: clamp(0.75rem, 0.3rem + 2.6vw, 2.25rem);
     padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
     background: var(--bg);
-    color: var(--text-dark);
+    color: #fff;
     overflow: hidden;
 }
 
@@ -2468,7 +2293,6 @@
     padding-inline: var(--gutter);
 }
 
-/* Heading: white Playfair italic */
 .web-design-footerservices__heading {
     margin: 0 0 clamp(1.75rem, 1rem + 3.5vw, 3.75rem);
     font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
@@ -2478,7 +2302,6 @@
     color: #fff;
 }
 
-/* Rows */
 .web-design-footerservices__list {
     display: flex;
     flex-direction: column;
@@ -2494,7 +2317,6 @@
     align-items: center;
 }
 
-/* Image: one big rounded corner, cut with container units so the curve follows the image width */
 .web-design-footerservices__media {
     container-type: inline-size;
     margin: 0;
@@ -2512,7 +2334,6 @@
     transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Which corner is curved (set per row in the HTML) */
 .web-design-footerservices__media--bl img {
     border-bottom-left-radius: 20cqw;
 }
@@ -2528,9 +2349,7 @@
 .web-design-footerservices__media--tr img {
     border-top-right-radius: 20cqw;
 }
- 
 
-/* Text */
 .web-design-footerservices__body {
     min-width: 0;
 }
@@ -2547,13 +2366,12 @@
 .web-design-footerservices__text {
     max-width: 30em;
     margin: 0;
-    font-size: clamp(0.90rem, 0.72rem + 0.4vw, 1.5rem);
-    font-weight: 100;
-    line-height: 1.2;
-    color: #fff;
+    font-size: clamp(0.92rem, 0.8rem + 0.35vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.9);
 }
 
-/* Desktop: image on the right means text on the left, and the other way round */
 .web-design-footerservices__row--media-right .web-design-footerservices__media {
     order: 2;
 }
@@ -2563,7 +2381,6 @@
     padding-right: clamp(1.5rem, 4vw, 4rem);
 }
 
-/* Image on the left: text sits on the right edge, right-aligned */
 .web-design-footerservices__row--media-left .web-design-footerservices__body {
     padding-left: clamp(1rem, 0.5rem + 1.8vw, 2rem);
     text-align: right;
@@ -2573,7 +2390,6 @@
     margin-left: auto;
 }
 
-/* Mobile: stack each row, image first */
 @media (max-width: 767.98px) {
     .web-design-footerservices__list {
         gap: clamp(1.75rem, 1rem + 4vw, 2.5rem);
@@ -2620,7 +2436,6 @@
     }
 }
 
- 
 /* ======================================================================
                                 web-design-footerservices -- END
    ====================================================================== */
