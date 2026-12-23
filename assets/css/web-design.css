@@ -5,15 +5,13 @@
     --gutter: clamp(1.25rem, 5vw, 5rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
+    --ease: cubic-bezier(0.22, 1, 0.36, 1); 
     /* Laptop Mockup & Screen Alignment Ratios (Tune to match your laptop PNG) */
     --laptop-w: clamp(320px, 56vw, 760px);
     --screen-w: calc(var(--laptop-w) * 0.865);
     --screen-h: calc(var(--laptop-w) * 0.545);
-    --screen-top: calc(var(--laptop-w) * 0.032);
-
-    padding: clamp(6rem, 5rem + 4vw, 8.5rem) 0 clamp(3rem, 2.5rem + 3vw, 5rem);
+    --screen-top: calc(var(--laptop-w) * 0.032); 
+    padding: clamp(8rem, 7rem + 5vw, 10rem) 0 clamp(3rem, 2.5rem + 3vw, 5rem);
     background: var(--bg);
     color: #000;
     overflow: hidden;
