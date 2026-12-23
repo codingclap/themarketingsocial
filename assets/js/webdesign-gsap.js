@@ -317,3 +317,79 @@ jQuery(function ($) {
     });
 });
 /************************************** Web Process Slider - END *******************************/
+
+
+/************************************** Website Work Design Stacked Deck (Pro Smooth) *******************************/
+(() => {
+    const deck = document.getElementById('websiteWorkDesign');
+    if (!deck) return;
+
+    const stage = deck.querySelector('.website-work-design__stage');
+    const cards = [...deck.querySelectorAll('.website-work-design__card')];
+    const total = cards.length;
+    if (total < 2) return;
+
+    let current = 0, startX = 0, deltaX = 0, dragging = false, busy = false, timer;
+
+    const setStack = (idx, skip = -1) => {
+        cards.forEach((card, i) => {
+            if (i === skip) return;
+            const pos = (i - idx + total) % total;
+            card.classList.remove('is-leaving-left', 'is-leaving-right');
+            card.dataset.pos = pos < 3 ? pos : 'hidden';
+            card.style.cssText = '';
+        });
+    };
+
+    const slide = (dir) => {
+        if (busy) return;
+        busy = true;
+        const next = (current + dir + total) % total;
+
+        cards[current].style.cssText = '';
+        cards[current].classList.add(dir > 0 ? 'is-leaving-left' : 'is-leaving-right');
+        setStack(next, current);
+
+        setTimeout(() => {
+            current = next;
+            setStack(current);
+            busy = false;
+        }, 560);
+    };
+
+    const play = () => (clearInterval(timer), (timer = setInterval(() => slide(1), 5200)));
+    const stop = () => clearInterval(timer);
+
+    stage.addEventListener('pointerdown', (e) => {
+        if (busy || e.target.closest('a, button') || !e.target.closest('[data-pos="0"]')) return;
+        dragging = true;
+        startX = e.clientX;
+        deltaX = 0;
+        cards[current].classList.add('is-dragging');
+        stop();
+    });
+
+    window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        deltaX = e.clientX - startX;
+        cards[current].style.transform = `translate3d(${deltaX}px, 0, 0) rotate(${deltaX * 0.03}deg)`;
+    });
+
+    window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        cards[current].classList.remove('is-dragging');
+        if (Math.abs(deltaX) > 85) slide(deltaX < 0 ? 1 : -1);
+        else cards[current].style.transform = '';
+        play();
+    });
+
+    deck.querySelector('.website-work-design__arrow--prev')?.addEventListener('click', () => (slide(-1), play()));
+    deck.querySelector('.website-work-design__arrow--next')?.addEventListener('click', () => (slide(1), play()));
+    stage.addEventListener('mouseenter', stop);
+    stage.addEventListener('mouseleave', () => !dragging && play());
+
+    setStack(0);
+    play();
+})();
+/************************************** Website Work Design Stacked Deck - END *******************************/

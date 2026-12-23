@@ -264,7 +264,7 @@
         flex-direction: column;
         width: 100%;
     }
- 
+
 }
 
 /* ==========================================================================
@@ -837,7 +837,7 @@
 }
 
 .web-portfolio-deck__logo {
-   width: auto;
+    width: auto;
     height: var(--logo-h, clamp(38px, 3.8vw, 54px));
     max-width: var(--logo-max-w, none);
     object-fit: contain;
@@ -965,13 +965,15 @@
 }
 
 @media (max-width: 575.98px) {
-    
+
     .web-portfolio-deck__stage {
         min-height: 500px;
     }
+
     .web-portfolio-deck__logo {
         height: calc(var(--logo-h, 46px) * 0.80);
     }
+
     .web-portfolio-deck__card {
         padding: 1.25rem;
     }
@@ -1169,7 +1171,7 @@
     justify-content: center;
     width: clamp(46px, 3.8vw, 54px);
     height: clamp(46px, 3.8vw, 54px);
-    border: 1px solid rgba(255, 255, 255, 0.72);
+    border: none;
     border-radius: 50%;
     background: transparent;
     color: #fff;
@@ -1182,7 +1184,7 @@
     background: var(--brand-red);
     transform: translateY(-2px);
 }
- 
+
 
 .web-industry-slider__hint {
     font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.88rem);
@@ -1441,7 +1443,7 @@
    Web Design Growth Features -- END
    ========================================================================== */
 
- 
+
 
 
 /* ==========================================================================
@@ -1597,7 +1599,7 @@
     max-width: 58em;
     font-size: clamp(0.92rem, 0.85rem + 0.25vw, 1.05rem);
     line-height: 1.38;
-   color: var(--process-desc-color, var(--process-title-color, var(--brand-red)));
+    color: var(--process-desc-color, var(--process-title-color, var(--brand-red)));
 }
 
 /* ---------- Mobile Responsiveness ---------- */
@@ -1663,7 +1665,7 @@
 }
 
 .web-why__head {
-    max-width: 600px;
+    max-width: 700px;
 }
 
 .web-why__title {
@@ -1790,3 +1792,838 @@
 /* ==========================================================================
    Why Choose Us -- END
    ========================================================================== */
+
+
+/* ==========================================================================
+   Our Website Design Work in Action (Stacked Draggable Deck + Marquee)
+   ========================================================================== */
+.website-work-design {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.website-work-design__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Centered Header ---------- */
+.website-work-design__head {
+    max-width: 960px;
+    margin-inline: auto;
+    margin-bottom: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    text-align: center;
+}
+
+.website-work-design__title {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.1rem + 2.4vw, 46px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.18;
+    color: var(--brand-red);
+}
+
+.website-work-design__subtitle {
+    margin: clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem) 0 0;
+    font-size: clamp(0.85rem, 0.78rem + 0.25vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.website-work-design__lead {
+    margin: clamp(0.7rem, 0.55rem + 0.4vw, 1rem) auto 0;
+    max-width: 56em;
+    font-size: clamp(0.9rem, 0.84rem + 0.26vw, 1.0625rem);
+    line-height: 1.35;
+    color: #000;
+}
+
+/* ---------- Stacked Draggable Card Stage ---------- */
+.website-work-design__stage {
+    position: relative;
+    width: 100%;
+    max-width: 1190px;
+    aspect-ratio: 18 / 9.2;
+    min-height: 500px;
+    margin-inline: auto;
+    perspective: 1400px;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.website-work-design__card {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    /* background: linear-gradient(0deg, rgba(50, 45, 42, 0.6), rgba(50, 45, 42, 0.6)); */
+    box-shadow: 0px 0px 33.9px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+    cursor: grab;
+    transform-origin: center 65%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition:
+        transform 0.85s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.65s cubic-bezier(0.19, 1, 0.22, 1),
+        box-shadow 0.65s cubic-bezier(0.19, 1, 0.22, 1),
+        filter 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+    will-change: transform, opacity;
+}
+
+.website-work-design__card.is-dragging {
+    cursor: grabbing;
+    transition: none;
+    box-shadow: 0 34px 72px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth slide-off animation when dismissed */
+.website-work-design__card.is-leaving-left {
+    z-index: 4;
+    transform: translate3d(-118%, -18px, 0) rotate(-11deg) scale(0.95) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+    transition:
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease !important;
+}
+
+.website-work-design__card.is-leaving-right {
+    z-index: 4;
+    transform: translate3d(118%, -18px, 0) rotate(11deg) scale(0.95) !important;
+    opacity: 1 !important;
+    pointer-events: none;
+    transition:
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease !important;
+}
+
+/* Stack positions matched to your Figma design */
+.website-work-design__card[data-pos="0"] {
+    z-index: 3;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+}
+
+.website-work-design__card[data-pos="1"] {
+    z-index: 2;
+    transform: translate3d(0, 0, 0) rotate(4deg) scale(1);
+    opacity: 1;
+    pointer-events: none;
+    background: #C4C4C4;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Rectangle 417 */
+
+
+.website-work-design__card[data-pos="2"] {
+    z-index: 1;
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(1);
+    opacity: 1;
+    pointer-events: none;
+    background: #C4C4C4;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+}
+
+.website-work-design__card[data-pos="hidden"] {
+    z-index: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.website-work-design__bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    transition: transform 1.25s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.website-work-design__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* background: linear-gradient(180deg,
+            rgba(22, 22, 24, 0.42) 0%,
+            rgba(22, 22, 24, 0.56) 55%,
+            rgba(22, 22, 24, 0.72) 100%); */
+    pointer-events: none;
+}
+
+/* Top-Right Outlined Pill CTA */
+.website-work-design__cta {
+    position: absolute;
+    top: clamp(1rem, 0.8rem + 1.8vw, 3.75rem);
+    right: clamp(1rem, 0.8rem + 1.8vw, 3.75rem);
+    z-index: 3;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.45rem, 0.35rem + 0.25vw, 0.6rem) clamp(1rem, 0.8rem + 0.5vw, 1.35rem);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: clamp(0.75rem, 0.7rem + 0.18vw, 0.88rem);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.website-work-design__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-red);
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.website-work-design__cta:hover,
+.website-work-design__cta:focus-visible {
+    border-color: #fff;
+    color: #fff;
+}
+
+.website-work-design__cta:hover::before,
+.website-work-design__cta:focus-visible::before {
+    left: 0;
+}
+
+/* Centered Logo + Metadata */
+.website-work-design__card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    max-width: 800px;
+}
+
+.website-work-design__logo {
+    width: auto;
+    height: var(--logo-h, clamp(64px, 7vw, 96px));
+    max-width: var(--logo-max-w, 260px);
+    object-fit: contain;
+    margin-bottom: clamp(1.25rem, 1rem + 0.9vw, 1.9rem);
+    pointer-events: none;
+}
+
+.website-work-design__meta {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 0.55rem + 0.45vw, 1.05rem);
+}
+
+.website-work-design__label {
+    display: block;
+    font-size: clamp(0.84rem, 0.78rem + 0.19vw, 0.95rem);
+    color: #F1E8E0;
+    margin-bottom: 0.2rem;
+    font-weight: 200;
+}
+
+.website-work-design__value {
+    margin: 0;
+    font-size: clamp(0.70rem, 0.75rem + 0.18vw, 1rem);
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: 0.02em;
+    color: #F1E8E0;
+    text-transform: uppercase;
+}
+
+/* ---------- Centered Controls + Hint ---------- */
+.website-work-design__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+}
+
+.website-work-design__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.website-work-design__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(44px, 3.6vw, 52px);
+    height: clamp(44px, 3.6vw, 52px);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--brand-red);
+    cursor: pointer;
+    transition: background-color 0.35s ease, color 0.35s ease, transform 0.3s var(--ease);
+}
+
+.website-work-design__arrow:hover,
+.website-work-design__arrow:focus-visible {
+    background-color: var(--brand-red);
+    transform: translateY(-2px);
+}
+
+.website-work-design__arrow svg circle,
+.website-work-design__arrow svg path {
+    transition: stroke 0.35s ease, fill 0.35s ease;
+}
+
+.website-work-design__arrow:hover svg path,
+.website-work-design__arrow:focus-visible svg path {
+    fill: #fff;
+}
+
+.website-work-design__hint {
+    font-size: clamp(0.8rem, 0.75rem + 0.18vw, 0.92rem);
+    color: rgba(109, 39, 50, 0.65);
+}
+
+/* ---------- Full-Bleed Continuous Embossed Marquee ---------- */
+.website-work-design__marquee {
+    width: 100%;
+    margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    padding-bottom: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    overflow: hidden;
+    user-select: none;
+    pointer-events: auto;
+}
+
+.website-work-design__marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: websiteWorkDesignMarquee 28s linear infinite;
+}
+
+.website-work-design__marquee:hover .website-work-design__marquee-track {
+    /* animation-play-state: paused; */
+}
+
+.website-work-design__marquee-text {
+    flex-shrink: 0;
+    font-size: clamp(3.5rem, 8.5vw, 8.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--bg);
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 0.35em;
+    text-shadow:
+        -1.5px -1.5px 3px #FFFFFF,
+        1px 3px 6px rgba(0, 0, 0, 0.14);
+}
+
+@keyframes websiteWorkDesignMarquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-40%, 0, 0);
+    }
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .website-work-design__stage {
+        aspect-ratio: 6 / 3.4;
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .website-work-design__stage {
+        aspect-ratio: auto;
+        min-height: 410px;
+    }
+
+    .website-work-design__logo {
+        height: calc(var(--logo-h, 76px) * 0.78);
+    }
+
+    .website-work-design__footer {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .website-work-design__card {
+        padding: 2rem 1.25rem 1.75rem;
+    }
+
+    .website-work-design__stage {
+        min-height: 400px;
+    }
+}
+
+/* ==========================================================================
+   Our Website Design Work in Action -- END
+   ========================================================================== */
+
+
+/* ==========================================================================
+   What's Included in Our Website Design Services (Dark Banner + Maroon Marquee)
+   ========================================================================== */
+.web-included {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(380px, 38vw, 540px);
+    display: flex;
+    align-items: center;
+    padding: clamp(4rem, 3rem + 5vw, 7.5rem) 0;
+    color: #fff;
+    background: #1f1c1a;
+    overflow: hidden;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+/* Background image */
+.web-included__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: translateZ(0);
+    -webkit-user-drag: none;
+}
+
+/* Subtle dark overlay so white typography stays legible */
+.web-included::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(24, 21, 19, 0.42);
+    pointer-events: none;
+}
+
+.web-included__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1500px;
+    margin-inline: auto;
+    padding: 0 var(--gutter);
+    text-align: center;
+}
+
+/* ---------- Heading + Subtitle ---------- */
+.web-included__heading {
+    margin: 0 auto;
+    font-size: clamp(1.65rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.web-included__accent {
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: none;
+    color: #fff;
+}
+
+.web-included__lead {
+    max-width: 60em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.35rem) auto 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
+    color: #fff;
+}
+
+/* ---------- Full-Bleed Solid Maroon Marquee ---------- */
+.web-included__ticker {
+    width: 100vw;
+    margin: clamp(2.5rem, 1.8rem + 3vw, 4.5rem) calc(50% - 50vw) 0;
+    overflow: hidden;
+    background: var(--brand-red);
+}
+
+.web-included__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    backface-visibility: hidden;
+    animation: web-included-scroll var(--wi-duration, 34s) linear infinite;
+}
+
+.web-included__ticker:hover .web-included__track {
+    /* animation-play-state: paused; */
+}
+
+.web-included__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.web-included__item {
+    font-family: 'Helventica-Regular', sans-serif;
+    padding-block: clamp(0.75rem, 0.6rem + 0.45vw, 1rem);
+    font-size: clamp(0.9rem, 0.82rem + 0.28vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #fff;
+}
+
+.web-included__star {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem);
+    background: #fff;
+    clip-path: polygon(100% 50%, 99.8% 50.6%, 99.1% 51%, 64.1% 54.3%, 62.9% 54.7%, 62.5% 55.1%, 62.7% 56.4%, 85.4% 83.8%, 85.6% 84.6%, 85.4% 85.3%, 84.7% 85.5%, 83.9% 85.3%, 56.5% 62.6%, 55.2% 62.4%, 54.8% 62.8%, 54.4% 64%, 51.1% 98.9%, 50.7% 99.7%, 50.1% 99.9%, 49.4% 99.7%, 49% 98.9%, 45.7% 64%, 45.3% 62.8%, 45% 62.4%, 43.6% 62.6%, 16.2% 85.3%, 15.4% 85.5%, 14.7% 85.3%, 14.5% 84.6%, 14.7% 83.8%, 37.4% 56.4%, 37.6% 55.1%, 37.2% 54.7%, 36% 54.3%, 1.1% 51%, 0.4% 50.6%, 0.1% 50%, 0.4% 49.3%, 1.1% 48.9%, 36% 45.6%, 37.2% 45.2%, 37.6% 44.9%, 37.4% 43.5%, 14.7% 16.1%, 14.5% 15.3%, 14.7% 14.6%, 15.4% 14.4%, 16.2% 14.6%, 43.6% 37.3%, 45% 37.5%, 45.3% 37.1%, 45.7% 35.9%, 49% 1%, 49.4% 0.3%, 50.1% 0%, 50.7% 0.3%, 51.1% 1%, 54.4% 35.9%, 54.8% 37.1%, 55.2% 37.5%, 56.5% 37.3%, 83.9% 14.6%, 84.7% 14.4%, 85.4% 14.6%, 85.6% 15.3%, 85.4% 16.1%, 62.7% 43.5%, 62.5% 44.9%, 62.9% 45.2%, 64.1% 45.6%, 99.1% 48.9%, 99.8% 49.3%);
+}
+
+@keyframes web-included-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+
+/* ==========================================================================
+   What's Included in Our Website Design Services -- END
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   Websites Design Built With SEO in Mind (Full-Bleed Band)
+   ========================================================================== */
+.web-design-seo {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #F1E8E0;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    padding: clamp(3rem, 2.5rem + 3vw, 5.5rem) 0;
+    background: var(--bg);
+    color: #000000;
+    overflow: hidden;
+}
+
+.web-design-seo__band {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: clamp(3.5rem, 2.2rem + 4.6vw, 7.55rem) 0;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.web-design-seo__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.web-design-seo__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.web-design-seo__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    text-align: center;
+}
+
+/* ---------- Heading ---------- */
+.web-design-seo__heading {
+    margin: 0 auto;
+    font-size: clamp(1.65rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000000;
+    text-transform: uppercase;
+}
+
+.web-design-seo__accent {
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: none;
+    color: var(--brand-red);
+    margin-right: 0.15em;
+}
+
+/* ---------- Subcopy ---------- */
+.web-design-seo__lead {
+    max-width: 55em;
+    margin: clamp(1rem, 0.8rem + 0.7vw, 1.4rem) auto 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.2;
+    color: #000000;
+}
+
+/* ---------- Uppercase SEO Keywords Block ---------- */
+.web-design-seo__keywords {
+    max-width: 68em;
+    margin: clamp(1.65rem, 1.3rem + 1.4vw, 2.5rem) auto 0;
+    font-size: clamp(0.88rem, 0.6rem + 0.58vw, 1.36rem);
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: #322D2A;
+    text-transform: uppercase;
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+@media (max-width: 575.98px) {
+    .web-design-seo__keywords {
+        line-height: 1.45;
+    }
+}
+
+/* ==========================================================================
+   Websites Design Built With SEO in Mind -- END
+   ========================================================================== */
+
+
+/* ======================================================================
+                                web-design-footerservices
+   ====================================================================== */
+.web-design-footerservices {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --bg: #322D2A;
+    --row-gap: clamp(0.75rem, 0.3rem + 2.6vw, 2.25rem);
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--bg);
+    color: var(--text-dark);
+    overflow: hidden;
+}
+
+.web-design-footerservices__inner {
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Heading: white Playfair italic */
+.web-design-footerservices__heading {
+    margin: 0 0 clamp(1.75rem, 1rem + 3.5vw, 3.75rem);
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* Rows */
+.web-design-footerservices__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--row-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.web-design-footerservices__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+}
+
+/* Image: one big rounded corner, cut with container units so the curve follows the image width */
+.web-design-footerservices__media {
+    container-type: inline-size;
+    margin: 0;
+    aspect-ratio: 49 / 10;
+    overflow: hidden;
+}
+
+.web-design-footerservices__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--bg);
+    transform: scale(1);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Which corner is curved (set per row in the HTML) */
+.web-design-footerservices__media--bl img {
+    border-bottom-left-radius: 20cqw;
+}
+
+.web-design-footerservices__media--br img {
+    border-bottom-right-radius: 20cqw;
+}
+
+.web-design-footerservices__media--tl img {
+    border-top-left-radius: 20cqw;
+}
+
+.web-design-footerservices__media--tr img {
+    border-top-right-radius: 20cqw;
+}
+ 
+
+/* Text */
+.web-design-footerservices__body {
+    min-width: 0;
+}
+
+.web-design-footerservices__title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.1rem, 0.85rem + 1vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.web-design-footerservices__text {
+    max-width: 30em;
+    margin: 0;
+    font-size: clamp(0.90rem, 0.72rem + 0.4vw, 1.5rem);
+    font-weight: 100;
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* Desktop: image on the right means text on the left, and the other way round */
+.web-design-footerservices__row--media-right .web-design-footerservices__media {
+    order: 2;
+}
+
+.web-design-footerservices__row--media-right .web-design-footerservices__body {
+    order: 1;
+    padding-right: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Image on the left: text sits on the right edge, right-aligned */
+.web-design-footerservices__row--media-left .web-design-footerservices__body {
+    padding-left: clamp(1rem, 0.5rem + 1.8vw, 2rem);
+    text-align: right;
+}
+
+.web-design-footerservices__row--media-left .web-design-footerservices__text {
+    margin-left: auto;
+}
+
+/* Mobile: stack each row, image first */
+@media (max-width: 767.98px) {
+    .web-design-footerservices__list {
+        gap: clamp(1.75rem, 1rem + 4vw, 2.5rem);
+    }
+
+    .web-design-footerservices__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1rem;
+    }
+
+    .web-design-footerservices__media {
+        aspect-ratio: 16 / 7;
+    }
+
+    .web-design-footerservices__row--media-right .web-design-footerservices__media,
+    .web-design-footerservices__row--media-right .web-design-footerservices__body {
+        order: 0;
+    }
+
+    .web-design-footerservices__row--media-right .web-design-footerservices__body,
+    .web-design-footerservices__row--media-left .web-design-footerservices__body {
+        padding: 0;
+        text-align: left;
+    }
+
+    .web-design-footerservices__row--media-left .web-design-footerservices__text {
+        margin-left: 0;
+    }
+
+    .web-design-footerservices__media--bl img {
+        border-bottom-left-radius: 32cqw;
+    }
+
+    .web-design-footerservices__media--br img {
+        border-bottom-right-radius: 32cqw;
+    }
+
+    .web-design-footerservices__media--tl img {
+        border-top-left-radius: 32cqw;
+    }
+
+    .web-design-footerservices__media--tr img {
+        border-top-right-radius: 32cqw;
+    }
+}
+
+ 
+/* ======================================================================
+                                web-design-footerservices -- END
+   ====================================================================== */
