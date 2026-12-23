@@ -863,7 +863,7 @@
     display: grid;
     grid-template-columns: minmax(210px, 0.3fr) minmax(0, 0.7fr);
     align-items: flex-start;
-    gap: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    gap: clamp(1.5rem, 1.2rem + 4.5vw, 5rem);
 }
 
 .web-portfolio-deck__meta {
