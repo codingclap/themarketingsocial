@@ -833,7 +833,7 @@
 .web-portfolio-deck__brand {
     display: flex;
     align-items: center;
-    gap: clamp(0.85rem, 0.7rem + 0.8vw, 1.5rem);
+    gap:clamp(0.85rem, 0.7rem + 2vw, 2.5rem);
 }
 
 .web-portfolio-deck__logo {
