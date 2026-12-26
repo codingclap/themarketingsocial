@@ -1,4 +1,4 @@
-/************************************** Logo Hero Owl Slider (Seamless Loop + Synced BG & Logo) *******************************/
+/************************************** Logo Hero Owl Slider (Smooth Stylesheet-Matched Logo Glide) *******************************/
 jQuery(function ($) {
     const $section = $('#logoHero');
     if (!$section.length) return;
@@ -6,41 +6,126 @@ jQuery(function ($) {
     const $carousel = $section.find('.logo-hero__carousel');
     const $bgImages = $section.find('.logo-hero__bg-img');
     const $activeLogo = $('#logoHeroActiveLogo');
-    let logoTimer = null;
+    const $mist = $section.find('.logo-hero__mist');
+
+    const SLIDE_DURATION = 7000;
+    const totalSlides = $bgImages.length;
     let currentIndex = -1;
+    let logoTimer = null;
+    let autoTimer = null;
 
-    function updateHero(bgIndex, logoSrc, logoAlt) {
-        if (bgIndex === currentIndex) return;
-        currentIndex = bgIndex;
+    function triggerMist() {
+        if (!$mist.length) return;
+        $mist.removeClass('is-pulsing');
+        void $mist[0].offsetWidth;
+        $mist.addClass('is-pulsing');
+    }
 
-        // 1. Highlight ALL matching thumbs (including Owl's clones)
-        $section.find('.logo-hero__thumb').removeClass('is-active');
-        $section.find(`.logo-hero__thumb[data-bg="${bgIndex}"]`).addClass('is-active');
+    function restartProgressBar($activeThumbs) {
+        const $bars = $section.find('.logo-hero__thumb-progress');
+        $bars.css('animation', 'none');
+        $activeThumbs.find('.logo-hero__thumb-progress').each(function () {
+            void this.offsetWidth;
+            this.style.animation = '';
+        });
+    }
 
-        // 2. Smoothly crossfade full-bleed background image
-        $bgImages.removeClass('is-active');
-        $bgImages.eq(bgIndex).addClass('is-active');
+    function animateBgIn(bgEl) {
+        bgEl.classList.remove('is-active');
+        bgEl.classList.add('is-entering');
+        void bgEl.offsetWidth;
+        requestAnimationFrame(() => {
+            bgEl.classList.remove('is-entering');
+            bgEl.classList.add('is-active');
+        });
+    }
 
-        // 3. Smoothly fade & swap the right-side logo
-        if (logoSrc) {
-            clearTimeout(logoTimer);
-            $activeLogo.addClass('is-switching');
+    function showLogoFromRight(logoEl, logoSrc, logoAlt) {
+        logoEl.classList.remove('is-visible', 'is-exit');
+        logoEl.classList.add('is-prep');
+        logoEl.setAttribute('src', logoSrc);
+        logoEl.setAttribute('alt', logoAlt || '');
 
-            logoTimer = setTimeout(() => {
-                $activeLogo.attr('src', logoSrc).attr('alt', logoAlt || '');
+        const start = () => {
+            void logoEl.offsetWidth;
+            requestAnimationFrame(() => {
+                logoEl.classList.remove('is-prep');
+                logoEl.classList.add('is-visible');
+            });
+        };
 
-                if ($activeLogo[0].complete) {
-                    $activeLogo.removeClass('is-switching');
-                } else {
-                    $activeLogo.one('load error', () => {
-                        $activeLogo.removeClass('is-switching');
-                    });
-                }
-            }, 240);
+        if (logoEl.complete && logoEl.naturalWidth > 0) {
+            start();
+        } else {
+            logoEl.onload = logoEl.onerror = () => {
+                logoEl.onload = logoEl.onerror = null;
+                start();
+            };
         }
     }
 
-    // Whole numbers + stagePadding = zero gaps, proper instant cloning
+    function updateHero(bgIndex, logoSrc, logoAlt, isInitialLoad) {
+        if (bgIndex === currentIndex) return;
+        currentIndex = bgIndex;
+
+        // 1. Highlight active thumbnail + restart 7s progress bar
+        $section.find('.logo-hero__thumb').removeClass('is-active');
+        const $activeThumbs = $section.find(`.logo-hero__thumb[data-bg="${bgIndex}"]`).addClass('is-active');
+        restartProgressBar($activeThumbs);
+
+        // 2. Mist + background zoom/blur-in
+        triggerMist();
+        const $nextBg = $bgImages.eq(bgIndex);
+        $bgImages.not($nextBg).removeClass('is-active is-entering');
+        if ($nextBg.length) {
+            if (isInitialLoad) {
+                animateBgIn($nextBg[0]);
+            } else {
+                $nextBg.addClass('is-active');
+            }
+        }
+
+        // 3. Logo: 1s delay on initial load, then smooth fade+glide from right; exit left with fade on switch
+        if (logoSrc && $activeLogo.length) {
+            clearTimeout(logoTimer);
+            const logoEl = $activeLogo[0];
+
+            if (isInitialLoad) {
+                logoEl.classList.remove('is-visible', 'is-exit');
+                logoEl.classList.add('is-prep');
+                logoTimer = setTimeout(() => {
+                    showLogoFromRight(logoEl, logoSrc, logoAlt);
+                }, 1000);
+            } else {
+                logoEl.classList.remove('is-visible', 'is-prep');
+                logoEl.classList.add('is-exit');
+
+                logoTimer = setTimeout(() => {
+                    showLogoFromRight(logoEl, logoSrc, logoAlt);
+                }, 1050);
+            }
+        }
+    }
+
+    function scheduleAutoNext() {
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(() => {
+            const nextIndex = (currentIndex + 1) % totalSlides;
+            const $nextThumb = $section.find(`.logo-hero__thumb[data-bg="${nextIndex}"]`).first();
+            if ($nextThumb.length) {
+                updateHero(
+                    nextIndex,
+                    $nextThumb.data('logo'),
+                    $nextThumb.data('alt') || ''
+                );
+                if (window.innerWidth < 1200) {
+                    $carousel.trigger('to.owl.carousel', [nextIndex, 550, true]);
+                }
+            }
+            scheduleAutoNext();
+        }, SLIDE_DURATION);
+    }
+
     $carousel.owlCarousel({
         loop: true,
         items: 5,
@@ -49,35 +134,16 @@ jQuery(function ($) {
         dots: false,
         mouseDrag: true,
         touchDrag: true,
-        smartSpeed: 550,
+        smartSpeed: 650,
         autoplay: false,
         responsive: {
-            0: {
-                items: 2,
-                stagePadding: 28,
-                margin: 10
-            },
-            576: {
-                items: 3,
-                stagePadding: 36,
-                margin: 12
-            },
-            992: {
-                items: 4,
-                stagePadding: 40,
-                margin: 14
-            },
-            1200: {
-                items: 5,
-                stagePadding: 0,
-                margin: 18,
-                loop: false,      // all 5 visible on desktop — no cloning needed
-                mouseDrag: false
-            }
+            0: { items: 5, stagePadding: 0, margin: 6, loop: false, mouseDrag: true },
+            576: { items: 5, stagePadding: 0, margin: 8, loop: false, mouseDrag: true },
+            992: { items: 4, stagePadding: 40, margin: 14 },
+            1200: { items: 5, stagePadding: 0, margin: 18, loop: false, mouseDrag: false }
         }
     });
 
-    // Click any thumbnail (works on original AND cloned items)
     $section.on('click', '.logo-hero__thumb', function (e) {
         e.preventDefault();
         this.blur();
@@ -85,12 +151,9 @@ jQuery(function ($) {
 
         const $thumb = $(this);
         const bgIndex = Number($thumb.data('bg'));
-        const logoSrc = $thumb.data('logo');
-        const logoAlt = $thumb.data('alt') || '';
+        updateHero(bgIndex, $thumb.data('logo'), $thumb.data('alt') || '');
+        scheduleAutoNext();
 
-        updateHero(bgIndex, logoSrc, logoAlt);
-
-        // On mobile/tablet, smoothly slide clicked item into view
         if (window.innerWidth < 1200) {
             const $item = $thumb.closest('.owl-item');
             const $stageOuter = $carousel.find('.owl-stage-outer');
@@ -98,12 +161,11 @@ jQuery(function ($) {
             const itemRect = $item[0].getBoundingClientRect();
 
             if (itemRect.left < outerRect.left + 8 || itemRect.right > outerRect.right - 8) {
-                $carousel.trigger('to.owl.carousel', [bgIndex, 450, true]);
+                $carousel.trigger('to.owl.carousel', [bgIndex, 550, true]);
             }
         }
     });
 
-    // Sync when dragging/swiping on mobile/tablet
     $carousel.on('translated.owl.carousel', function () {
         const $firstActive = $carousel.find('.owl-item.active').first().find('.logo-hero__thumb');
         if ($firstActive.length && window.innerWidth < 1200) {
@@ -112,17 +174,19 @@ jQuery(function ($) {
                 $firstActive.data('logo'),
                 $firstActive.data('alt') || ''
             );
+            scheduleAutoNext();
         }
     });
 
-    // Set initial active state
     const $initial = $section.find('.logo-hero__thumb.is-active').first();
     if ($initial.length) {
         updateHero(
             Number($initial.data('bg')),
             $initial.data('logo'),
-            $initial.data('alt') || ''
+            $initial.data('alt') || '',
+            true
         );
     }
+    scheduleAutoNext();
 });
 /************************************** Logo Hero Owl Slider - END *******************************/

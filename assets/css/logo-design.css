@@ -1,11 +1,13 @@
 /* ==========================================================================
-   Logo Design Agency Hero (Synced Full-Bleed BG + Logo + Owl Thumbnails)
+   Logo Design Agency Hero (Slow 7s Loop + Soft Logo Fade + Overlays)
    ========================================================================== */
 .logo-hero {
     --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --slide-dur: 7s;
+
     position: relative;
     background: var(--bg);
     padding: 0 clamp(0.65rem, 1.4vw, 1.25rem) clamp(0.65rem, 1.4vw, 1.25rem) clamp(0.65rem, 1.4vw, 1.25rem);
@@ -18,16 +20,17 @@
     width: 100%;
     max-width: 1920px;
     min-height: clamp(640px, 100vh, 980px);
+    min-height: clamp(640px, 100svh, 980px);
     margin-inline: auto;
     border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    background: #2b3340;
+    justify-content: center;
+    background: #171211;
 }
 
-/* ---------- Full-Bleed Crossfade Background Layer ---------- */
+/* ---------- Full-Bleed Crossfade + Blur Zoom Background ---------- */
 .logo-hero__bg-layer {
     position: absolute;
     inset: 0;
@@ -43,25 +46,74 @@
     object-fit: cover;
     object-position: center;
     opacity: 0;
-    transform: scale(1.06);
-    transition: opacity 0.85s var(--ease), transform 6s ease-out;
+    transform: scale(1.22) translateX(2%);
+    filter: blur(14px);
+    transition:
+        opacity 1.15s var(--ease),
+        transform 7.2s ease-out,
+        filter 1.2s ease-out;
     pointer-events: none;
     -webkit-user-drag: none;
 }
 
-.logo-hero__bg-img.is-active {
-    opacity: 1;
-    transform: scale(1);
+.logo-hero__bg-img.is-entering {
+    opacity: 0;
+    transform: scale(1.22) translateX(2%);
+    filter: blur(14px);
+    transition: none;
 }
 
-/* Soft contrast veil for white text & logo readability */
+.logo-hero__bg-img.is-active {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    filter: blur(0);
+}
+
+/* Soft contrast veil */
+.logo-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(20, 16, 18, 0.62), rgba(20, 16, 18, 0.18) 62%, rgba(20, 16, 18, 0.1)),
+        linear-gradient(180deg, rgba(20, 16, 18, 0.45), rgba(20, 16, 18, 0) 30%, rgba(20, 16, 18, 0) 55%, rgba(20, 16, 18, 0.7));
+    pointer-events: none;
+}
+
+/* ---------- Soft Mist Pulse During Slide Change ---------- */
+.logo-hero__mist {
+    position: absolute;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 60% 60%, rgba(241, 232, 224, 0.55), rgba(241, 232, 224, 0) 65%);
+    opacity: 0;
+}
+
+.logo-hero__mist.is-pulsing {
+    animation: logoHeroMist 1.5s ease-out forwards;
+}
+
+@keyframes logoHeroMist {
+    0% {
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
 
 /* ---------- Content Container ---------- */
 .logo-hero__inner {
     position: relative;
     z-index: 2;
     width: 100%;
-    padding: clamp(1rem, 1rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    padding: clamp(3rem, 3rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
     display: flex;
     flex-direction: column;
     min-height: clamp(540px, 88vh, 920px);
@@ -78,7 +130,6 @@
 }
 
 /* ---------- Left Typography ---------- */
-
 .logo-hero__title {
     margin: 0;
     font-size: clamp(2rem, 1.25rem + 2.45vw, 54px);
@@ -97,7 +148,7 @@
 
 .logo-hero__lead {
     margin: clamp(1rem, 0.8rem + 0.5vw, 1.35rem) 0 0;
-    max-width: 55em;
+    max-width: 45em;
     font-size: clamp(0.88rem, 0.82rem + 0.25vw, 1.02rem);
     line-height: 1.2;
     color: #F1E8E0;
@@ -173,12 +224,15 @@
     border-color: var(--brand-red);
 }
 
-/* ---------- Right Active Brand Logo ---------- */
+/* ---------- Right Active Brand Logo (Soft Fade In + Soft Fade Out) ---------- */
 .logo-hero__brand-display {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: clamp(120px, 14vw, 220px);
+    overflow: visible;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
 }
 
 .logo-hero__brand-logo {
@@ -186,16 +240,94 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition: opacity 0.38s var(--ease), transform 0.48s var(--ease);
+    opacity: 0;
+    transform: translate3d(140px, 0, 0);
+    filter: blur(5px);
     pointer-events: none;
     -webkit-user-drag: none;
+    backface-visibility: hidden;
+    will-change: transform, opacity, filter;
+    transition:
+        opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.logo-hero__brand-logo.is-switching {
+.logo-hero__brand-logo.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+}
+
+.logo-hero__brand-logo.is-exit {
     opacity: 0;
-    transform: translateY(14px) scale(0.95);
+    transform: translate3d(-140px, 0, 0);
+    filter: blur(5px);
+    transition:
+        opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+        filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-hero__brand-logo.is-prep {
+    opacity: 0;
+    transform: translate3d(140px, 0, 0);
+    filter: blur(5px);
+    transition: none;
+}
+
+.logo-hero__brand-logo.is-anim-in {
+    animation: logoHeroIn 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.logo-hero__brand-logo.is-anim-out {
+    animation: logoHeroOut 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes logoHeroIn {
+    0% {
+        opacity: 0;
+        transform: translateX(120px);
+        filter: blur(8px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    25% {
+        opacity: 0.28;
+        transform: translateX(72px);
+        filter: blur(5px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    72% {
+        opacity: 0.92;
+        transform: translateX(10px);
+        filter: blur(1px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+}
+
+@keyframes logoHeroOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    45% {
+        opacity: 0.55;
+        transform: translateX(-45px);
+        filter: blur(3px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-95px);
+        filter: blur(8px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    }
 }
 
 /* ---------- Bottom Owl Carousel Thumbnail Strip ---------- */
@@ -206,7 +338,7 @@
 
 .logo-hero__carousel .owl-stage-outer {
     overflow: hidden;
-    padding-top: 18px;
+    padding-top: 24px;
     padding-bottom: 10px;
 }
 
@@ -224,19 +356,31 @@
     position: relative;
     display: block;
     width: 100%;
-    aspect-ratio: 15 / 9.6;
+    aspect-ratio: 4 / 6;
+    max-height: 130px;
     padding: 0;
-    border: none;
-    border-radius: 15px;
+    border: 1px solid rgba(241, 232, 224, 0.4);
+    border-radius: 18px;
     overflow: hidden;
     cursor: pointer;
-    opacity: 1;
-    transform: translateY(0) scale(1.01);
-    /* box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); */
+    opacity: 0.6;
+    color: #F1E8E0;
+    text-align: left;
+    transform: translateY(0); 
     transition:
-        transform 0.35s var(--ease),
-        opacity 0.35s ease,
-        border-color 0.35s ease
+        transform 0.55s var(--ease),
+        opacity 0.5s ease,
+        border-color 0.45s ease;
+}
+
+.logo-hero__thumb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(20, 16, 18, 0.08), rgba(20, 16, 18, 0.72));
+    transition: background 0.4s ease;
+    pointer-events: none;
 }
 
 .logo-hero__thumb img {
@@ -249,28 +393,85 @@
     -webkit-user-drag: none;
 }
 
+.logo-hero__thumb-num {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    top: 12px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: #F1E8E0;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.logo-hero__thumb-name {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #F1E8E0;
+    pointer-events: none;
+}
+
 .logo-hero__thumb:hover,
 .logo-hero__thumb:focus-visible {
-    opacity: 1;
-    /* transform: translateY(-4px); */
+    opacity: 0.92;
     outline: none;
 }
 
+.logo-hero__thumb:hover::before,
+.logo-hero__thumb.is-active::before {
+    background: linear-gradient(180deg, rgba(20, 16, 18, 0.05), rgba(20, 16, 18, 0.58));
+}
+
 .logo-hero__thumb:hover img {
-    transform: scale(1.02);
+    transform: scale(1.03);
 }
 
 .logo-hero__thumb.is-active {
     opacity: 1;
-    /* border-color: rgba(255, 255, 255, 0.95); */
-    transform: translateY(-15px);
-    /* box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42); */
+    border-color: rgba(241, 232, 224, 0.92);
+    transform: translateY(-16px);
+}
+
+.logo-hero__thumb-progress {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #F1E8E0;
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.logo-hero__thumb.is-active .logo-hero__thumb-progress {
+    animation: logoHeroFill var(--slide-dur) linear forwards;
+}
+
+@keyframes logoHeroFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
 }
 
 /* ---------- Tablet & Mobile ---------- */
 @media (max-width: 991.98px) {
     .logo-hero__inner {
-        gap: 3rem;
+        padding: clamp(3rem, 3rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+        gap: 5rem;
         justify-content: flex-start;
         min-height: 650px;
     }
@@ -282,22 +483,54 @@
 
     .logo-hero__brand-display {
         justify-content: center;
-        min-height: 90px;
+        min-height: 85px;
     }
 
     .logo-hero__brand-logo {
         max-width: 150px;
     }
 }
+@media (max-width: 767.98px) {
+    .logo-hero__thumbs-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
 
+    .logo-hero__thumbs-wrap::-webkit-scrollbar {
+        display: none;
+    }
+
+    .logo-hero__carousel .owl-stage-outer {
+        padding-top: 12px;
+        padding-bottom: 8px;
+        overflow: visible;
+    }
+
+    .logo-hero__thumb {
+        aspect-ratio: 4 / 7;
+        max-height: 135px;
+        border-radius: 14px;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .logo-hero__thumb.is-active {
+        transform: translate3d(0, -8px, 0);
+    }
+
+    .logo-hero__thumb-num,
+    .logo-hero__thumb-name {
+        display: none;
+    }
+}
 @media (max-width: 575.98px) {
     .logo-hero {
         padding: 0.5rem;
     }
 
     .logo-hero__frame {
-        min-height: clamp(700px, 85vh, 920px);
-        min-height: clamp(700px, 85svh, 920px);
+        min-height: clamp(700px, 99vh, 920px);
+        min-height: clamp(700px, 99svh, 920px);
     }
 
     .logo-hero__actions {
@@ -311,7 +544,22 @@
     }
 
     .logo-hero__brand-logo {
-        max-width: 90px;
+        max-width: 120px;
+    }
+
+    .logo-hero__thumb {
+        aspect-ratio: 4 / 7;
+        max-height: 130px;
+        border-radius: 12px;
+    }
+
+    .logo-hero__thumb.is-active {
+        transform: translateY(-10px);
+    }
+
+    .logo-hero__thumb-num,
+    .logo-hero__thumb-name {
+        display: none;
     }
 }
 
