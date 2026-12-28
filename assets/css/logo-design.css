@@ -1,17 +1,23 @@
 /* ==========================================================================
-   Logo Design Agency Hero (Slow 7s Loop + Soft Logo Fade + Overlays)
+   Logo Design Agency Hero (4.5s Slide Loop + Custom Logo Sizing + Overlays)
    ========================================================================== */
 .logo-hero {
     --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --edge: clamp(0.65rem, 1.4vw, 1.25rem);
     --brand-red: #6D2732;
     --bg: #F1E8E0;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --slide-dur: 7s;
-
+    --slide-dur: 4.5s; 
     position: relative;
     background: var(--bg);
-    padding: 0 clamp(0.65rem, 1.4vw, 1.25rem) clamp(0.65rem, 1.4vw, 1.25rem) clamp(0.65rem, 1.4vw, 1.25rem);
+    padding: 0 var(--edge) var(--edge);
     overflow: hidden;
+    scroll-margin-top: var(--nav-h, 80px);
+}
+
+/* Only used when the navbar is position: fixed and overlaps the hero */
+.logo-hero.has-fixed-nav {
+    padding-top: calc(var(--nav-h, 80px) + var(--edge));
 }
 
 .logo-hero__frame {
@@ -19,15 +25,13 @@
     isolation: isolate;
     width: 100%;
     max-width: 1920px;
-    min-height: clamp(640px, 100vh, 980px);
-    min-height: clamp(640px, 100svh, 980px);
+    min-height: clamp(560px, calc(100svh - var(--nav-h, 80px) - var(--edge)), 980px);
     margin-inline: auto;
     border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    background: #171211;
+    justify-content: flex-start; 
 }
 
 /* ---------- Full-Bleed Crossfade + Blur Zoom Background ---------- */
@@ -46,14 +50,12 @@
     object-fit: cover;
     object-position: center;
     opacity: 0;
+    z-index: 1;
     transform: scale(1.22) translateX(2%);
     filter: blur(14px);
-    transition:
-        opacity 1.15s var(--ease),
-        transform 7.2s ease-out,
-        filter 1.2s ease-out;
     pointer-events: none;
     -webkit-user-drag: none;
+    transition: none;
 }
 
 .logo-hero__bg-img.is-entering {
@@ -63,10 +65,60 @@
     transition: none;
 }
 
-.logo-hero__bg-img.is-active {
+/* Outgoing stays solid underneath so dark background never bleeds through */
+.logo-hero__bg-img.is-prev {
     opacity: 1;
+    z-index: 2;
     transform: scale(1) translateX(0);
     filter: blur(0);
+    transition: none;
+}
+
+/* Incoming fades in + sharpens quickly, while the zoom keeps drifting */
+.logo-hero__bg-img.is-active {
+    opacity: 1;
+    z-index: 3;
+    transform: scale(1) translateX(0);
+    filter: blur(0);
+    animation:
+        logoHeroBgFade 1.35s ease both,
+        logoHeroBgSharpen 1.575s ease both,
+        logoHeroBgZoom 5.85s ease both;
+}
+
+/* Previous slide keeps zooming underneath the incoming one */
+.logo-hero__bg-img.is-active.is-prev {
+    z-index: 2;
+}
+
+@keyframes logoHeroBgFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes logoHeroBgSharpen {
+    from {
+        filter: blur(14px);
+    }
+
+    to {
+        filter: blur(0);
+    }
+}
+
+@keyframes logoHeroBgZoom {
+    from {
+        transform: scale(1.22) translateX(2%);
+    }
+
+    to {
+        transform: scale(1) translateX(0);
+    }
 }
 
 /* Soft contrast veil */
@@ -91,7 +143,7 @@
 }
 
 .logo-hero__mist.is-pulsing {
-    animation: logoHeroMist 1.5s ease-out forwards;
+    animation: logoHeroMist 1s ease forwards;
 }
 
 @keyframes logoHeroMist {
@@ -99,7 +151,7 @@
         opacity: 0;
     }
 
-    30% {
+    27% {
         opacity: 0.7;
     }
 
@@ -112,14 +164,14 @@
 .logo-hero__inner {
     position: relative;
     z-index: 2;
+    flex: 1 0 auto;
     width: 100%;
-    padding: clamp(3rem, 3rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    min-height: 0;
+    padding: clamp(1.5rem, 7vh, 5.5rem) var(--gutter) clamp(0.75rem, 2vh, 1.25rem);
     display: flex;
     flex-direction: column;
-    min-height: clamp(540px, 88vh, 920px);
-    min-height: clamp(540px, 88svh, 920px);
     justify-content: space-between;
-    gap: clamp(2.5rem, 2rem + 3vw, 4.75rem);
+    gap: clamp(1.25rem, 4vh, 4rem);
 }
 
 .logo-hero__grid {
@@ -140,17 +192,17 @@
 
 .logo-hero__accent {
     font-size: 1.12em;
-    line-height: 1.05;
+    line-height: 1;
     font-style: italic;
     font-weight: 400;
     color: #F1E8E0;
 }
 
 .logo-hero__lead {
-    margin: clamp(1rem, 0.8rem + 0.5vw, 1.35rem) 0 0;
-    max-width: 45em;
-    font-size: clamp(0.88rem, 0.82rem + 0.25vw, 1.02rem);
-    line-height: 1.2;
+    max-width: 60em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) auto 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem);
+    line-height: 1.3;
     color: #F1E8E0;
 }
 
@@ -224,109 +276,62 @@
     border-color: var(--brand-red);
 }
 
-/* ---------- Right Active Brand Logo (Soft Fade In + Soft Fade Out) ---------- */
+/* ---------- Right Active Brand Logo (Custom Per-Logo Sizing + Glide) ---------- */
 .logo-hero__brand-display {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: clamp(120px, 14vw, 220px);
+    width: 100%;
+    min-height: clamp(140px, 16vw, 240px);
     overflow: visible;
-    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    /* The frame clips the glide, so logos are not cut at this box edge */
 }
 
 .logo-hero__brand-logo {
-    max-width: clamp(160px, 13vw, 210px);
+    position: absolute;
+    inset: 0;
+    margin: auto;
     width: auto;
     height: auto;
+    max-width: var(--logo-max-w, 100%);
+    max-height: var(--logo-max-h, 100%);
     object-fit: contain;
     opacity: 0;
-    transform: translate3d(140px, 0, 0);
-    filter: blur(5px);
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
     pointer-events: none;
     -webkit-user-drag: none;
     backface-visibility: hidden;
     will-change: transform, opacity, filter;
-    transition:
-        opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
-        transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1),
-        filter 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.logo-hero__brand-logo.is-visible {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    filter: blur(0);
+/* One run per slide: wait 0.9s, glide in, hold, glide out (overlaps the next slide by 0.45s) */
+.logo-hero__brand-logo.is-active {
+    animation: logoHeroLogo 5.3s both;
 }
 
-.logo-hero__brand-logo.is-exit {
-    opacity: 0;
-    transform: translate3d(-140px, 0, 0);
-    filter: blur(5px);
-    transition:
-        opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.65s cubic-bezier(0.4, 0, 0.2, 1),
-        filter 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
+@keyframes logoHeroLogo {
 
-.logo-hero__brand-logo.is-prep {
-    opacity: 0;
-    transform: translate3d(140px, 0, 0);
-    filter: blur(5px);
-    transition: none;
-}
-
-.logo-hero__brand-logo.is-anim-in {
-    animation: logoHeroIn 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.logo-hero__brand-logo.is-anim-out {
-    animation: logoHeroOut 1.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes logoHeroIn {
-    0% {
+    0%,
+    18.18% {
         opacity: 0;
-        transform: translateX(120px);
-        filter: blur(8px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+        transform: translate3d(200px, 0, 0);
+        filter: blur(12px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
     }
 
-    25% {
-        opacity: 0.28;
-        transform: translateX(72px);
-        filter: blur(5px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
-    }
-
-    72% {
-        opacity: 0.92;
-        transform: translateX(10px);
-        filter: blur(1px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
-    }
-
-    100% {
+    45.45% {
         opacity: 1;
-        transform: translateX(0);
-        filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
-    }
-}
-
-@keyframes logoHeroOut {
-    0% {
-        opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
         filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
     }
 
-    45% {
-        opacity: 0.55;
-        transform: translateX(-45px);
-        filter: blur(3px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+    81.82% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
     }
 
     100% {
         opacity: 0;
-        transform: translateX(-95px);
-        filter: blur(8px) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+        transform: translate3d(-140px, 0, 0);
+        filter: blur(0) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
     }
 }
 
@@ -366,11 +371,12 @@
     opacity: 0.6;
     color: #F1E8E0;
     text-align: left;
-    transform: translateY(0); 
+    transform: translateY(0);
     transition:
-        transform 0.55s var(--ease),
-        opacity 0.5s ease,
-        border-color 0.45s ease;
+        transform 0.9s ease,
+        opacity 0.9s ease,
+        border-color 0.9s ease;
+    /* box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); */
 }
 
 .logo-hero__thumb::before {
@@ -438,6 +444,7 @@
     opacity: 1;
     border-color: rgba(241, 232, 224, 0.92);
     transform: translateY(-16px);
+    transition-duration: 0.675s;
 }
 
 .logo-hero__thumb-progress {
@@ -471,25 +478,27 @@
 @media (max-width: 991.98px) {
     .logo-hero__inner {
         padding: clamp(3rem, 3rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
-        gap: 5rem;
-        justify-content: flex-start;
+        gap: 1rem;
+        justify-content: space-evenly;
         min-height: 650px;
     }
 
     .logo-hero__grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 4rem;
     }
 
     .logo-hero__brand-display {
         justify-content: center;
-        min-height: 85px;
+        min-height: 100px;
     }
 
     .logo-hero__brand-logo {
-        max-width: 150px;
+        max-width: min(var(--logo-max-w, 150px), 180px);
+        max-height: min(var(--logo-max-h, 105px), 100px);
     }
 }
+
 @media (max-width: 767.98px) {
     .logo-hero__thumbs-wrap {
         overflow-x: auto;
@@ -523,13 +532,14 @@
         display: none;
     }
 }
+
 @media (max-width: 575.98px) {
     .logo-hero {
+        --edge: 1rem;
         padding: 0.5rem;
     }
 
     .logo-hero__frame {
-        min-height: clamp(700px, 99vh, 920px);
         min-height: clamp(700px, 99svh, 920px);
     }
 
@@ -544,7 +554,8 @@
     }
 
     .logo-hero__brand-logo {
-        max-width: 120px;
+        max-width: min(var(--logo-max-w, 120px), 140px);
+        max-height: min(var(--logo-max-h, 92px), 92px);
     }
 
     .logo-hero__thumb {

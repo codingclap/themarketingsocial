@@ -1,18 +1,32 @@
-/************************************** Logo Hero Owl Slider (Smooth Stylesheet-Matched Logo Glide) *******************************/
+/************************************** Logo Hero Owl Slider (Single 4.5s Clock) *******************************/
 jQuery(function ($) {
     const $section = $('#logoHero');
     if (!$section.length) return;
 
+    // Pass the real navbar height to CSS, so the hero fits in the space below it
+    const nav = document.getElementById('navbar-shadow-fixed');
+    if (nav) {
+        const setNavHeight = () => {
+            // Skip while the mobile menu is open, otherwise the hero would jump
+            if (nav.querySelector('.navbar-collapse.show, .collapsing')) return;
+            $section[0].style.setProperty('--nav-h', `${nav.offsetHeight}px`);
+            $section.toggleClass('has-fixed-nav', getComputedStyle(nav).position === 'fixed');
+        };
+        setNavHeight();
+        new ResizeObserver(setNavHeight).observe(nav);
+    }
+
     const $carousel = $section.find('.logo-hero__carousel');
     const $bgImages = $section.find('.logo-hero__bg-img');
-    const $activeLogo = $('#logoHeroActiveLogo');
+    const $brandDisplay = $section.find('.logo-hero__brand-display').addClass('is-manual');
+    const $logos = $brandDisplay.find('.logo-hero__brand-logo');
     const $mist = $section.find('.logo-hero__mist');
 
-    const SLIDE_DURATION = 7000;
+    const SLIDE_MS = 4500; // Must match --slide-dur: 4.5s
     const totalSlides = $bgImages.length;
+
     let currentIndex = -1;
-    let logoTimer = null;
-    let autoTimer = null;
+    let cycleTimer = null;
 
     function triggerMist() {
         if (!$mist.length) return;
@@ -30,100 +44,74 @@ jQuery(function ($) {
         });
     }
 
-    function animateBgIn(bgEl) {
-        bgEl.classList.remove('is-active');
-        bgEl.classList.add('is-entering');
-        void bgEl.offsetWidth;
-        requestAnimationFrame(() => {
-            bgEl.classList.remove('is-entering');
-            bgEl.classList.add('is-active');
+    function syncLogos(nextIndex, prevIndex, isManual) {
+        const next = $logos[nextIndex];
+
+        $logos.each(function (i) {
+            if (this === next) return;
+
+            // Auto-advance: let the previous logo finish its own glide-out
+            if (!isManual && i === prevIndex) return;
+
+            // Manual jump: glide out from wherever the logo is right now
+            if (isManual && this.classList.contains('is-active')) {
+                const now = getComputedStyle(this);
+                const from = { opacity: now.opacity, transform: now.transform };
+                this.classList.remove('is-active');
+                this.animate(
+                    [from, { opacity: 0, transform: 'translate3d(-140px, 0, 0)' }],
+                    { duration: 450, easing: 'ease' }
+                );
+                return;
+            }
+
+            this.classList.remove('is-active');
         });
+
+        if (!next) return;
+
+        next.getAnimations().forEach(animation => animation.cancel());
+        next.classList.remove('is-active');
+        void next.offsetWidth;
+        next.classList.add('is-active');
     }
 
-    function showLogoFromRight(logoEl, logoSrc, logoAlt) {
-        logoEl.classList.remove('is-visible', 'is-exit');
-        logoEl.classList.add('is-prep');
-        logoEl.setAttribute('src', logoSrc);
-        logoEl.setAttribute('alt', logoAlt || '');
+    function startCycle(nextIndex, isManual = false) {
+        clearTimeout(cycleTimer);
 
-        const start = () => {
-            void logoEl.offsetWidth;
-            requestAnimationFrame(() => {
-                logoEl.classList.remove('is-prep');
-                logoEl.classList.add('is-visible');
-            });
-        };
+        const prevIndex = currentIndex;
+        currentIndex = nextIndex;
 
-        if (logoEl.complete && logoEl.naturalWidth > 0) {
-            start();
-        } else {
-            logoEl.onload = logoEl.onerror = () => {
-                logoEl.onload = logoEl.onerror = null;
-                start();
-            };
-        }
-    }
-
-    function updateHero(bgIndex, logoSrc, logoAlt, isInitialLoad) {
-        if (bgIndex === currentIndex) return;
-        currentIndex = bgIndex;
-
-        // 1. Highlight active thumbnail + restart 7s progress bar
+        // 1. Highlight active thumbnail + restart 4.5s progress bar
         $section.find('.logo-hero__thumb').removeClass('is-active');
-        const $activeThumbs = $section.find(`.logo-hero__thumb[data-bg="${bgIndex}"]`).addClass('is-active');
+        const $activeThumbs = $section.find(`.logo-hero__thumb[data-bg="${nextIndex}"]`).addClass('is-active');
         restartProgressBar($activeThumbs);
 
-        // 2. Mist + background zoom/blur-in
+        // 2. Mist + layered background crossfade
         triggerMist();
-        const $nextBg = $bgImages.eq(bgIndex);
-        $bgImages.not($nextBg).removeClass('is-active is-entering');
+        const $nextBg = $bgImages.eq(nextIndex);
+        const $prevBg = $bgImages.eq(prevIndex >= 0 ? prevIndex : nextIndex).not($nextBg);
+        $bgImages.removeClass('is-prev');
+        $bgImages.not($nextBg).not($prevBg).removeClass('is-active');
+        $prevBg.addClass('is-prev');
+
         if ($nextBg.length) {
-            if (isInitialLoad) {
-                animateBgIn($nextBg[0]);
-            } else {
-                $nextBg.addClass('is-active');
-            }
+            $nextBg.removeClass('is-active');
+            void $nextBg[0].offsetWidth;
+            $nextBg.addClass('is-active');
         }
 
-        // 3. Logo: 1s delay on initial load, then smooth fade+glide from right; exit left with fade on switch
-        if (logoSrc && $activeLogo.length) {
-            clearTimeout(logoTimer);
-            const logoEl = $activeLogo[0];
+        // 3. Logo synced to the same tick as BG
+        syncLogos(nextIndex, prevIndex, isManual);
 
-            if (isInitialLoad) {
-                logoEl.classList.remove('is-visible', 'is-exit');
-                logoEl.classList.add('is-prep');
-                logoTimer = setTimeout(() => {
-                    showLogoFromRight(logoEl, logoSrc, logoAlt);
-                }, 1000);
-            } else {
-                logoEl.classList.remove('is-visible', 'is-prep');
-                logoEl.classList.add('is-exit');
-
-                logoTimer = setTimeout(() => {
-                    showLogoFromRight(logoEl, logoSrc, logoAlt);
-                }, 1050);
+        // 4. Single source of truth for auto-advance
+        cycleTimer = setTimeout(() => {
+            const upcoming = (currentIndex + 1) % totalSlides;
+            if (window.innerWidth < 1200) {
+                $carousel.trigger('to.owl.carousel', [upcoming, 550, true]);
             }
-        }
-    }
-
-    function scheduleAutoNext() {
-        clearTimeout(autoTimer);
-        autoTimer = setTimeout(() => {
-            const nextIndex = (currentIndex + 1) % totalSlides;
-            const $nextThumb = $section.find(`.logo-hero__thumb[data-bg="${nextIndex}"]`).first();
-            if ($nextThumb.length) {
-                updateHero(
-                    nextIndex,
-                    $nextThumb.data('logo'),
-                    $nextThumb.data('alt') || ''
-                );
-                if (window.innerWidth < 1200) {
-                    $carousel.trigger('to.owl.carousel', [nextIndex, 550, true]);
-                }
-            }
-            scheduleAutoNext();
-        }, SLIDE_DURATION);
+            startCycle(upcoming);
+        }, SLIDE_MS);
     }
 
     $carousel.owlCarousel({
@@ -144,49 +132,34 @@ jQuery(function ($) {
         }
     });
 
+    // Manual click -> jump & reset single 4.5s clock
     $section.on('click', '.logo-hero__thumb', function (e) {
         e.preventDefault();
         this.blur();
         $carousel.find('.owl-stage-outer').scrollLeft(0);
 
-        const $thumb = $(this);
-        const bgIndex = Number($thumb.data('bg'));
-        updateHero(bgIndex, $thumb.data('logo'), $thumb.data('alt') || '');
-        scheduleAutoNext();
+        const bgIndex = Number($(this).data('bg'));
+        // Re-clicking the live slide would flash it to black, so ignore it
+        if (bgIndex === currentIndex) return;
+        startCycle(bgIndex, true);
 
         if (window.innerWidth < 1200) {
-            const $item = $thumb.closest('.owl-item');
-            const $stageOuter = $carousel.find('.owl-stage-outer');
-            const outerRect = $stageOuter[0].getBoundingClientRect();
-            const itemRect = $item[0].getBoundingClientRect();
+            $carousel.trigger('to.owl.carousel', [bgIndex, 550, true]);
+        }
+    });
 
-            if (itemRect.left < outerRect.left + 8 || itemRect.right > outerRect.right - 8) {
-                $carousel.trigger('to.owl.carousel', [bgIndex, 550, true]);
+    // Mobile/tablet drag sync
+    $carousel.on('translated.owl.carousel', function () {
+        const $firstActive = $carousel.find('.owl-item.active').first().find('.logo-hero__thumb');
+        if ($firstActive.length && window.innerWidth < 1200) {
+            const bgIndex = Number($firstActive.data('bg'));
+            if (bgIndex !== currentIndex) {
+                startCycle(bgIndex, true);
             }
         }
     });
 
-    $carousel.on('translated.owl.carousel', function () {
-        const $firstActive = $carousel.find('.owl-item.active').first().find('.logo-hero__thumb');
-        if ($firstActive.length && window.innerWidth < 1200) {
-            updateHero(
-                Number($firstActive.data('bg')),
-                $firstActive.data('logo'),
-                $firstActive.data('alt') || ''
-            );
-            scheduleAutoNext();
-        }
-    });
-
-    const $initial = $section.find('.logo-hero__thumb.is-active').first();
-    if ($initial.length) {
-        updateHero(
-            Number($initial.data('bg')),
-            $initial.data('logo'),
-            $initial.data('alt') || '',
-            true
-        );
-    }
-    scheduleAutoNext();
+    // Initial load
+    startCycle(0);
 });
 /************************************** Logo Hero Owl Slider - END *******************************/
