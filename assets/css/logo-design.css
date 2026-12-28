@@ -7,7 +7,7 @@
     --brand-red: #6D2732;
     --bg: #F1E8E0;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --slide-dur: 4.5s; 
+    --slide-dur: 4.5s;
     position: relative;
     background: var(--bg);
     padding: 0 var(--edge) var(--edge);
@@ -31,7 +31,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
+    justify-content: flex-start;
 }
 
 /* ---------- Full-Bleed Crossfade + Blur Zoom Background ---------- */
@@ -285,6 +285,31 @@
     /* The frame clips the glide, so logos are not cut at this box edge */
 }
 
+.logo-hero__brand-logo:nth-child(1) {
+    --logo-max-w: 250px;
+    --logo-max-h: 150px;
+}
+
+.logo-hero__brand-logo:nth-child(2) {
+    --logo-max-w: 300px;
+    --logo-max-h: 120px;
+}
+
+.logo-hero__brand-logo:nth-child(3) {
+    --logo-max-w: 280px;
+    --logo-max-h: 145px;
+}
+
+.logo-hero__brand-logo:nth-child(4) {
+    --logo-max-w: 130px;
+    --logo-max-h: 130px;
+}
+
+.logo-hero__brand-logo:nth-child(5) {
+    --logo-max-w: 240px;
+    --logo-max-h: 120px;
+}
+
 .logo-hero__brand-logo {
     position: absolute;
     inset: 0;
@@ -500,6 +525,8 @@
 }
 
 @media (max-width: 767.98px) {
+    
+
     .logo-hero__thumbs-wrap {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
