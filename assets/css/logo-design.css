@@ -362,9 +362,9 @@
     display: block;
     width: 100%;
     aspect-ratio: 4 / 6;
-    max-height: 130px;
+    max-height: 135px;
     padding: 0;
-    border: 1px solid rgba(241, 232, 224, 0.4);
+    border: 1px solid rgba(241, 232, 224, 0.1);
     border-radius: 18px;
     overflow: hidden;
     cursor: pointer;
@@ -384,7 +384,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(180deg, rgba(20, 16, 18, 0.08), rgba(20, 16, 18, 0.72));
+    background: linear-gradient(rgba(20, 16, 18, .05), rgba(20, 16, 18, .72));
     transition: background 0.4s ease;
     pointer-events: none;
 }
@@ -425,20 +425,20 @@
     pointer-events: none;
 }
 
-.logo-hero__thumb:hover,
+/* .logo-hero__thumb:hover,
 .logo-hero__thumb:focus-visible {
     opacity: 0.92;
     outline: none;
-}
+} */
 
-.logo-hero__thumb:hover::before,
+/* .logo-hero__thumb:hover::before,
 .logo-hero__thumb.is-active::before {
     background: linear-gradient(180deg, rgba(20, 16, 18, 0.05), rgba(20, 16, 18, 0.58));
-}
+} */
 
-.logo-hero__thumb:hover img {
+/* .logo-hero__thumb:hover img {
     transform: scale(1.03);
-}
+} */
 
 .logo-hero__thumb.is-active {
     opacity: 1;
@@ -478,14 +478,14 @@
 @media (max-width: 991.98px) {
     .logo-hero__inner {
         padding: clamp(3rem, 3rem + 3vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
-        gap: 1rem;
+        gap: 2rem;
         justify-content: space-evenly;
         min-height: 650px;
     }
 
     .logo-hero__grid {
         grid-template-columns: 1fr;
-        gap: 4rem;
+        gap: 2rem;
     }
 
     .logo-hero__brand-display {
