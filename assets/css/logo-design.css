@@ -7,7 +7,7 @@
     --brand-red: #6D2732;
     --bg: #F1E8E0;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --slide-dur: 4.5s; 
+    --slide-dur: 4.5s;
     position: relative;
     background: var(--bg);
     padding: 0 var(--edge) var(--edge);
@@ -31,7 +31,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
+    justify-content: flex-start;
 }
 
 /* ---------- Full-Bleed Crossfade + Blur Zoom Background ---------- */
@@ -284,11 +284,31 @@
     overflow: visible;
     /* The frame clips the glide, so logos are not cut at this box edge */
 }
-.logo-hero__brand-logo:nth-child(1) { --logo-max-w: 250px; --logo-max-h: 180px; }
-.logo-hero__brand-logo:nth-child(2) { --logo-max-w: 300px; --logo-max-h: 150px; }
-.logo-hero__brand-logo:nth-child(3) { --logo-max-w: 300px; --logo-max-h: 175px; }
-.logo-hero__brand-logo:nth-child(4) { --logo-max-w: 150px; --logo-max-h: 150px; }
-.logo-hero__brand-logo:nth-child(5) { --logo-max-w: 250px; --logo-max-h: 140px; }
+
+.logo-hero__brand-logo:nth-child(1) {
+    --logo-max-w: 250px;
+    --logo-max-h: 180px;
+}
+
+.logo-hero__brand-logo:nth-child(2) {
+    --logo-max-w: 300px;
+    --logo-max-h: 150px;
+}
+
+.logo-hero__brand-logo:nth-child(3) {
+    --logo-max-w: 300px;
+    --logo-max-h: 175px;
+}
+
+.logo-hero__brand-logo:nth-child(4) {
+    --logo-max-w: 150px;
+    --logo-max-h: 150px;
+}
+
+.logo-hero__brand-logo:nth-child(5) {
+    --logo-max-w: 250px;
+    --logo-max-h: 140px;
+}
 
 .logo-hero__brand-logo {
     position: absolute;
@@ -582,3 +602,518 @@
 /* ==========================================================================
    Logo Design Agency Hero -- END
    ========================================================================== */
+
+
+/* ==========================================================================
+    Logo Design Services  
+   ========================================================================== */
+.logo-services {
+    --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --brand-red: #6D2732;
+    --ink: #322D2A;
+    --muted: #4F4843;
+    --bg: #F1E8E0;
+    --pill-bg: #DBD2C8;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    padding-inline: 0;
+    background: var(--bg);
+    color: var(--ink);
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+    overflow: hidden;
+}
+
+.logo-services__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+
+.logo-services__head,
+.logo-services__dots {
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header Row ---------- */
+.logo-services__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.logo-services__intro {
+    max-width: 1100px;
+}
+
+.logo-services__title {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.3rem + 1.9vw, 44px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+.logo-services__accent {
+    color: var(--brand-red);
+    font-size: 1.15em;
+    font-style: italic;
+    line-height: 1.05;
+    font-weight: 400;
+    margin-right: 0.18em;
+}
+
+.logo-services__lead {
+    margin: clamp(0.85rem, 1.5vw, 1.15rem) 0 0;
+    max-width: 95ch;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.3;
+    color: #4F4843;
+}
+
+/* ---------- Square Dark Nav Arrows ---------- */
+.logo-services__nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-services__arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--ink);
+    color: #F1E8E0;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background-color 0.3s var(--ease),
+        transform 0.3s var(--ease),
+        opacity 0.25s ease;
+}
+
+.logo-services__arrow:hover,
+.logo-services__arrow:focus-visible {
+    background: var(--brand-red);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.logo-services__arrow:active {
+    transform: scale(0.95);
+}
+
+.logo-services__arrow.is-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* ---------- Owl Carousel & Peek-Right Framing ---------- */
+.logo-services__carousel {
+    margin-inline: var(--gutter);
+}
+
+.logo-services__carousel .owl-stage-outer {
+    overflow: hidden;
+    /* padding-left: var(--gutter); */
+    padding-top: 6px;
+    padding-bottom: 14px;
+    box-sizing: border-box;
+}
+
+.logo-services__carousel .owl-stage {
+    display: flex;
+    align-items: stretch;
+}
+
+.logo-services__carousel .owl-item {
+    display: flex;
+    align-items: stretch;
+    transition: opacity 0.45s var(--ease);
+}
+
+.logo-services__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    transition: transform 0.55s var(--ease);
+}
+
+.logo-services__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.7;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #D1C7BC;
+    margin-bottom: 16px;
+}
+
+.logo-services__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.01);
+    transition: transform 0.8s var(--ease), filter 0.6s ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.logo-services__card:hover .logo-services__media img {
+    transform: scale(1.06);
+}
+
+.logo-services__num {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6D2732;
+    margin-bottom: 12px;
+}
+
+.logo-services__card-title {
+    margin: 0 0 10px;
+    font-size: clamp(1.2rem, 1rem + 0.55vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #322D2A;
+    transition: color 0.3s ease;
+}
+
+.logo-services__card:hover .logo-services__card-title {
+    /* color: var(--brand-red); */
+}
+
+.logo-services__card-text {
+    margin: 0;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
+    color: #4F4843;
+    max-width: 36ch;
+}
+
+/* ---------- Bottom Numbered Pill Pagination ---------- */
+.logo-services__dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: clamp(2rem, 3.5vw, 3rem);
+    font-family: 'Gotham-Medium', sans-serif;
+}
+
+.logo-services__dot {
+    width: 45px;
+    height: 44px;
+    border: 0;
+    border-radius: 15px;
+    background: #D1C7BC;
+    color: #322D2A;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background-color 0.35s var(--ease),
+        color 0.35s var(--ease),
+        transform 0.35s var(--ease);
+}
+
+.logo-services__dot:hover,
+.logo-services__dot:focus-visible {
+    /* background: #C9BEB3; */
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.logo-services__dot.is-active {
+    background: var(--brand-red);
+    color: #F1E8E0;
+    /* transform: translateY(-2px); */
+}
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 991.98px) {
+    .logo-services__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .logo-services__arrow,
+    .logo-services__dot {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+}
+
+/* ==========================================================================
+    Logo Design Services  
+   ========================================================================== */
+
+/* ==========================================================================
+   Different Types of Logos We Design (Flex Accordion Bento)
+   ========================================================================== */
+.logo-types {
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --brand-red: #6D2732;
+    --bg: #fff;
+    --card-dark: #2F2A27;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--bg);
+    color: #000;
+    overflow: hidden;
+}
+
+.logo-types__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* ---------- Header ---------- */
+.logo-types__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 2vw, 3rem);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+}
+
+.logo-types__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 1rem + 2.5vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000;
+    text-transform: uppercase;
+}
+
+.logo-types__accent {
+    font-size: 1.15em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--brand-red);
+}
+
+
+.logo-types__lead {
+    margin: 0;
+    max-width: 75ch;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    line-height: 1.35;
+    color: #4F4843;
+    text-align: right;
+}
+
+/* Pill CTA (matches .web-hero__btn wipe) */
+.logo-types__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem);
+    padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
+    border: 1px solid var(--brand-red);
+    border-radius: 999px;
+    background: var(--brand-red);
+    color: #F1E8E0;
+    font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.38s ease, border-color 0.38s ease;
+}
+
+.logo-types__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: -1;
+    transition: left 0.38s var(--ease);
+}
+
+.logo-types__cta:hover,
+.logo-types__cta:focus-visible {
+    color: var(--brand-red);
+    border-color: var(--brand-red);
+    outline: none;
+}
+
+.logo-types__cta:hover::before,
+.logo-types__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Accordion Rows ---------- */
+.logo-types__rows {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem);
+}
+
+.logo-types__row {
+    display: flex;
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem);
+    min-height: clamp(280px, 30vw, 400px);
+}
+
+.logo-types__card {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 0%;
+    min-width: 0;
+    padding: clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
+    border-radius: 24px;
+    background: #322D2A;
+    color: #F1E8E0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex-grow .6s cubic-bezier(.4, 0, .2, 1);
+    outline-offset: 3px;
+}
+
+/* Expanded / Active card inside each row */
+.logo-types__card.is-active {
+    flex-grow: 2.3;
+}
+
+/* Background Artwork Reveal */
+.logo-types__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.5s var(--ease), transform 0.75s var(--ease);
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.logo-types__card.is-active .logo-types__bg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.logo-types__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(25, 21, 19, .72), rgba(25, 21, 19, .1) 38%, rgba(25, 21, 19, .15) 58%, rgba(25, 21, 19, .82));
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+    pointer-events: none;
+}
+
+.logo-types__card.is-active .logo-types__overlay {
+    opacity: 1;
+}
+
+/* Content */
+.logo-types__body {
+    position: absolute;
+    inset: 0;
+    padding: 28px;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo-types__card-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 0.95rem + 0.65vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #F1E8E0;
+}
+
+.logo-types__card-text {
+    margin: 0;
+    max-width: 38ch;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.3;
+    color: #fff;
+}
+
+@media (max-width: 1500px) {
+    .logo-types__head {
+        gap: clamp(1.5rem, 2vw, 1.5rem);
+    }
+
+    .logo-types__lead {
+        max-width: 60ch;
+    }
+}
+
+@media (max-width: 1350px) {
+
+    .logo-types__lead {
+        max-width: 50ch;
+    }
+}
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 991.98px) {
+    .logo-types__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo-types__lead {
+        text-align: left;
+        max-width: 90ch;
+    }
+
+    .logo-types__row {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .logo-types__card,
+    .logo-types__card.is-active {
+        flex: 0 0 auto;
+        min-height: 300px;
+    }
+
+    .logo-types__card .logo-types__bg,
+    .logo-types__card .logo-types__overlay {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

@@ -163,3 +163,142 @@ jQuery(function ($) {
     startCycle(0);
 });
 /************************************** Logo Hero Owl Slider - END *******************************/
+
+/************************************** Logo Services Owl Slider *******************************/
+/************************************** Logo Services Owl Slider *******************************/
+jQuery(function ($) {
+    const $section = $('#logoServices');
+    if (!$section.length) return;
+
+    const $carousel = $section.find('.logo-services__carousel');
+    const $prevBtn = $section.find('.logo-services__arrow--prev');
+    const $nextBtn = $section.find('.logo-services__arrow--next');
+    const $dots = $section.find('.logo-services__dot');
+    const totalSlides = $dots.length;
+
+    function getRealIndex(event) {
+        const owl = $carousel.data('owl.carousel');
+        if (!owl) return 0;
+
+        const rawIndex = event && event.item && typeof event.item.index === 'number'
+            ? event.item.index
+            : owl.current();
+
+        if (typeof owl.relative === 'function') {
+            return owl.relative(rawIndex);
+        }
+        return totalSlides ? ((rawIndex % totalSlides) + totalSlides) % totalSlides : 0;
+    }
+
+    function syncControls(event) {
+        const realIndex = getRealIndex(event);
+
+        $dots.removeClass('is-active').attr('aria-selected', 'false');
+        $dots.eq(realIndex).addClass('is-active').attr('aria-selected', 'true');
+
+        // Never lock out arrows when loop is enabled
+        $prevBtn.removeClass('is-disabled').prop('disabled', false);
+        $nextBtn.removeClass('is-disabled').prop('disabled', false);
+    }
+
+    // Bind BEFORE owlCarousel() so initialized.owl.carousel always fires
+    $carousel.on('initialized.owl.carousel changed.owl.carousel translated.owl.carousel', syncControls);
+
+    $carousel.owlCarousel({
+        loop: true,
+        items: 3,
+        margin: 22,
+        nav: false,
+        dots: false,
+        mouseDrag: true,
+        touchDrag: true,
+        smartSpeed: 650,
+        slideTransition: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        autoplay: true,
+        autoplayTimeout: 4500,
+        autoplayHoverPause: true,
+        responsive: {
+            0: { items: 1.30, margin: 14 },
+            320: { items: 1.30, margin: 14 },
+            400: { items: 1.70, margin: 14 },
+            425: { items: 1.70, margin: 14 },
+            450: { items: 1.70, margin: 14 },
+            500: { items: 1.90, margin: 14 },
+            576: { items: 2.30, margin: 16 },
+            768: { items: 2.50, margin: 18 },
+            800: { items: 2.65, margin: 18 },
+            992: { items: 3.30, margin: 18 },
+            1100: { items: 3.35, margin: 18 },
+            1200: { items: 3.50, margin: 18 },
+            1300: { items: 3.50, margin: 18 },
+            1400: { items: 4.30, margin: 18 },
+            1600: { items: 4.30, margin: 18 },
+            1920: { items: 4.50, margin: 18 }
+        }
+    });
+
+    function goToSlide(action, targetIndex) {
+        $carousel.trigger('stop.owl.autoplay');
+
+        if (action === 'prev') {
+            $carousel.trigger('prev.owl.carousel', [650]);
+        } else if (action === 'next') {
+            $carousel.trigger('next.owl.carousel', [650]);
+        } else if (action === 'to') {
+            const owl = $carousel.data('owl.carousel');
+            const dest = owl && typeof owl.normalize === 'function'
+                ? owl.normalize(targetIndex, true)
+                : targetIndex;
+            $carousel.trigger('to.owl.carousel', [dest, 650, true]);
+        }
+
+        $carousel.trigger('play.owl.autoplay', [4500]);
+    }
+
+    $prevBtn.on('click', function (e) {
+        e.preventDefault();
+        goToSlide('prev');
+    });
+
+    $nextBtn.on('click', function (e) {
+        e.preventDefault();
+        goToSlide('next');
+    });
+
+    $dots.on('click', function (e) {
+        e.preventDefault();
+        const target = Number($(this).data('index'));
+        if (Number.isNaN(target)) return;
+        goToSlide('to', target);
+    });
+});
+/************************************** Logo Services Owl Slider - END *******************************/
+
+
+/************************************** Logo Types Flex Accordion *******************************/
+jQuery(function ($) {
+    const $section = $('#logoTypes');
+    if (!$section.length) return;
+
+    $section.find('.logo-types__row').each(function () {
+        const $row = $(this);
+        const $cards = $row.find('.logo-types__card');
+        const $defaultActive = $cards.first();
+
+        function activate($target) {
+            if (window.innerWidth < 992) return;
+            $cards.removeClass('is-active');
+            $target.addClass('is-active');
+        }
+
+        $cards.on('mouseenter focusin', function () {
+            activate($(this));
+        });
+
+        // Reset back to Wordmark / Combination when mouse leaves the row
+        $row.on('mouseleave', function () {
+            activate($defaultActive);
+        });
+    });
+});
+/************************************** Logo Types Flex Accordion - END *******************************/
