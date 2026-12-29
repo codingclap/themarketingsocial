@@ -302,3 +302,101 @@ jQuery(function ($) {
     });
 });
 /************************************** Logo Types Flex Accordion - END *******************************/
+
+
+/************************************** Logo Portfolio Accordion Deck *******************************/
+
+jQuery(function ($) {
+    const $section = $('#logoPortfolio');
+    if (!$section.length) return;
+
+    const $panels = $section.find('.logo-portfolio__panel');
+    const $prevBtn = $section.find('.logo-portfolio__arrow--prev');
+    const $nextBtn = $section.find('.logo-portfolio__arrow--next');
+    const total = $panels.length;
+    const DECK_MS = 4500;
+
+    let activeIndex = 0;
+    let switchTimer = null;
+    let autoTimer = null;
+
+    function restartProgress($panel) {
+        const $bar = $panel.find('.logo-portfolio__progress > span');
+        if (!$bar.length) return;
+        $bar.css('animation', 'none');
+        void $bar[0].offsetWidth;
+        $bar.css('animation', '');
+    }
+
+    function scheduleAuto() {
+        clearTimeout(autoTimer);
+        if (total <= 1) return;
+        autoTimer = setTimeout(() => {
+            activatePanel(activeIndex + 1, true);
+        }, DECK_MS);
+    }
+
+    function activatePanel(nextIndex, withVeil = true) {
+        if (!total) return;
+        const normalized = ((nextIndex % total) + total) % total;
+        const $prev = $panels.eq(activeIndex);
+        const $next = $panels.eq(normalized);
+
+        activeIndex = normalized;
+
+        $panels
+            .removeClass('is-active is-switching is-paused')
+            .attr({ 'aria-selected': 'false', tabindex: '-1' });
+
+        $next
+            .addClass('is-active')
+            .attr({ 'aria-selected': 'true', tabindex: '0' });
+
+        restartProgress($next);
+
+        if (withVeil && !$prev.is($next)) {
+            void $next[0].offsetWidth;
+            $next.addClass('is-switching');
+            clearTimeout(switchTimer);
+            switchTimer = setTimeout(() => {
+                $next.removeClass('is-switching');
+            }, 220);
+
+            if (window.innerWidth < 992) {
+                $next[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        scheduleAuto();
+    }
+
+    $panels.on('click', function () {
+        activatePanel(Number($(this).data('index')), true);
+    });
+
+    $panels.on('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activatePanel(Number($(this).data('index')), true);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            activatePanel(activeIndex + 1, true);
+            $panels.eq(activeIndex).trigger('focus');
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            activatePanel(activeIndex - 1, true);
+            $panels.eq(activeIndex).trigger('focus');
+        }
+    });
+
+    $prevBtn.on('click', function () {
+        activatePanel(activeIndex - 1, true);
+    });
+
+    $nextBtn.on('click', function () {
+        activatePanel(activeIndex + 1, true);
+    });
+
+    activatePanel(0, false);
+});
+/************************************** Logo Portfolio Accordion Deck - END *******************************/

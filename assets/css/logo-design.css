@@ -2,22 +2,22 @@
    Logo Design Agency Hero (4.5s Slide Loop + Custom Logo Sizing + Overlays)
    ========================================================================== */
 .logo-hero {
-    --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
-    --edge: clamp(0.65rem, 1.4vw, 1.25rem);
-    --brand-red: #6D2732;
-    --bg: #F1E8E0;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --slide-dur: 4.5s;
+    --lh-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --lh-edge: clamp(0.65rem, 1.4vw, 1.25rem);
+    --lh-brand-red: #6D2732;
+    --lh-bg: #F1E8E0;
+    --lh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --lh-slide-dur: 4.5s;
     position: relative;
-    background: var(--bg);
-    padding: 0 var(--edge) var(--edge);
+    background: var(--lh-bg);
+    padding: 0 var(--lh-edge) var(--lh-edge);
     overflow: hidden;
     scroll-margin-top: var(--nav-h, 80px);
 }
 
 /* Only used when the navbar is position: fixed and overlaps the hero */
 .logo-hero.has-fixed-nav {
-    padding-top: calc(var(--nav-h, 80px) + var(--edge));
+    padding-top: calc(var(--nav-h, 80px) + var(--lh-edge));
 }
 
 .logo-hero__frame {
@@ -25,7 +25,7 @@
     isolation: isolate;
     width: 100%;
     max-width: 1920px;
-    min-height: clamp(560px, calc(100svh - var(--nav-h, 80px) - var(--edge)), 980px);
+    min-height: clamp(560px, calc(100svh - var(--nav-h, 80px) - var(--lh-edge)), 980px);
     margin-inline: auto;
     border-radius: 20px;
     overflow: hidden;
@@ -81,9 +81,9 @@
     transform: scale(1) translateX(0);
     filter: blur(0);
     animation:
-        logoHeroBgFade 1.35s ease both,
-        logoHeroBgSharpen 1.575s ease both,
-        logoHeroBgZoom 5.85s ease both;
+        lh-bg-fade 1.35s ease both,
+        lh-bg-sharpen 1.575s ease both,
+        lh-bg-zoom 5.85s ease both;
 }
 
 /* Previous slide keeps zooming underneath the incoming one */
@@ -91,7 +91,7 @@
     z-index: 2;
 }
 
-@keyframes logoHeroBgFade {
+@keyframes lh-bg-fade {
     from {
         opacity: 0;
     }
@@ -101,7 +101,7 @@
     }
 }
 
-@keyframes logoHeroBgSharpen {
+@keyframes lh-bg-sharpen {
     from {
         filter: blur(14px);
     }
@@ -111,7 +111,7 @@
     }
 }
 
-@keyframes logoHeroBgZoom {
+@keyframes lh-bg-zoom {
     from {
         transform: scale(1.22) translateX(2%);
     }
@@ -143,10 +143,10 @@
 }
 
 .logo-hero__mist.is-pulsing {
-    animation: logoHeroMist 1s ease forwards;
+    animation: lh-mist-pulse 1s ease forwards;
 }
 
-@keyframes logoHeroMist {
+@keyframes lh-mist-pulse {
     0% {
         opacity: 0;
     }
@@ -167,7 +167,7 @@
     flex: 1 0 auto;
     width: 100%;
     min-height: 0;
-    padding: clamp(1.5rem, 7vh, 5.5rem) var(--gutter) clamp(0.75rem, 2vh, 1.25rem);
+    padding: clamp(1.5rem, 7vh, 5.5rem) var(--lh-gutter) clamp(0.75rem, 2vh, 1.25rem);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -223,9 +223,9 @@
     align-items: center;
     justify-content: center;
     padding: clamp(0.7rem, 0.6rem + 0.3vw, 0.85rem) clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
-    border: 1px solid var(--brand-red);
+    border: 1px solid var(--lh-brand-red);
     border-radius: 999px;
-    background: var(--brand-red);
+    background: var(--lh-brand-red);
     color: #fff;
     font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
     font-weight: 400;
@@ -244,12 +244,12 @@
     height: 100%;
     background: #fff;
     z-index: -1;
-    transition: left 0.38s var(--ease);
+    transition: left 0.38s var(--lh-ease);
 }
 
 .logo-hero__btn:hover,
 .logo-hero__btn:focus-visible {
-    color: var(--brand-red);
+    color: var(--lh-brand-red);
     border-color: #fff;
 }
 
@@ -267,13 +267,13 @@
 }
 
 .logo-hero__btn--outline::before {
-    background: var(--brand-red);
+    background: var(--lh-brand-red);
 }
 
 .logo-hero__btn--outline:hover,
 .logo-hero__btn--outline:focus-visible {
     color: #fff;
-    border-color: var(--brand-red);
+    border-color: var(--lh-brand-red);
 }
 
 /* ---------- Right Active Brand Logo (Custom Per-Logo Sizing + Glide) ---------- */
@@ -282,32 +282,31 @@
     width: 100%;
     min-height: clamp(140px, 16vw, 240px);
     overflow: visible;
-    /* The frame clips the glide, so logos are not cut at this box edge */
 }
 
 .logo-hero__brand-logo:nth-child(1) {
-    --logo-max-w: 250px;
-    --logo-max-h: 180px;
+    --lh-logo-max-w: 250px;
+    --lh-logo-max-h: 180px;
 }
 
 .logo-hero__brand-logo:nth-child(2) {
-    --logo-max-w: 300px;
-    --logo-max-h: 150px;
+    --lh-logo-max-w: 300px;
+    --lh-logo-max-h: 150px;
 }
 
 .logo-hero__brand-logo:nth-child(3) {
-    --logo-max-w: 300px;
-    --logo-max-h: 175px;
+    --lh-logo-max-w: 300px;
+    --lh-logo-max-h: 175px;
 }
 
 .logo-hero__brand-logo:nth-child(4) {
-    --logo-max-w: 150px;
-    --logo-max-h: 150px;
+    --lh-logo-max-w: 150px;
+    --lh-logo-max-h: 150px;
 }
 
 .logo-hero__brand-logo:nth-child(5) {
-    --logo-max-w: 250px;
-    --logo-max-h: 140px;
+    --lh-logo-max-w: 250px;
+    --lh-logo-max-h: 140px;
 }
 
 .logo-hero__brand-logo {
@@ -316,8 +315,8 @@
     margin: auto;
     width: auto;
     height: auto;
-    max-width: var(--logo-max-w, 100%);
-    max-height: var(--logo-max-h, 100%);
+    max-width: var(--lh-logo-max-w, 100%);
+    max-height: var(--lh-logo-max-h, 100%);
     object-fit: contain;
     opacity: 0;
     filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
@@ -327,13 +326,11 @@
     will-change: transform, opacity, filter;
 }
 
-/* One run per slide: wait 0.9s, glide in, hold, glide out (overlaps the next slide by 0.45s) */
 .logo-hero__brand-logo.is-active {
-    animation: logoHeroLogo 5.3s both;
+    animation: lh-logo-glide 5.3s both;
 }
 
-@keyframes logoHeroLogo {
-
+@keyframes lh-logo-glide {
     0%,
     18.18% {
         opacity: 0;
@@ -401,7 +398,6 @@
         transform 0.9s ease,
         opacity 0.9s ease,
         border-color 0.9s ease;
-    /* box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28); */
 }
 
 .logo-hero__thumb::before {
@@ -409,7 +405,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(rgba(20, 16, 18, .05), rgba(20, 16, 18, .72));
+    background: linear-gradient(rgba(20, 16, 18, 0.05), rgba(20, 16, 18, 0.72));
     transition: background 0.4s ease;
     pointer-events: none;
 }
@@ -419,7 +415,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s var(--ease);
+    transition: transform 0.6s var(--lh-ease);
     pointer-events: none;
     -webkit-user-drag: none;
 }
@@ -450,21 +446,6 @@
     pointer-events: none;
 }
 
-/* .logo-hero__thumb:hover,
-.logo-hero__thumb:focus-visible {
-    opacity: 0.92;
-    outline: none;
-} */
-
-/* .logo-hero__thumb:hover::before,
-.logo-hero__thumb.is-active::before {
-    background: linear-gradient(180deg, rgba(20, 16, 18, 0.05), rgba(20, 16, 18, 0.58));
-} */
-
-/* .logo-hero__thumb:hover img {
-    transform: scale(1.03);
-} */
-
 .logo-hero__thumb.is-active {
     opacity: 1;
     border-color: rgba(241, 232, 224, 0.92);
@@ -486,10 +467,10 @@
 }
 
 .logo-hero__thumb.is-active .logo-hero__thumb-progress {
-    animation: logoHeroFill var(--slide-dur) linear forwards;
+    animation: lh-thumb-fill var(--lh-slide-dur) linear forwards;
 }
 
-@keyframes logoHeroFill {
+@keyframes lh-thumb-fill {
     from {
         transform: scaleX(0);
     }
@@ -502,7 +483,7 @@
 /* ---------- Tablet & Mobile ---------- */
 @media (max-width: 991.98px) {
     .logo-hero__inner {
-        padding: clamp(1rem, 1rem + 2vw, 5.5rem) var(--gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+        padding: clamp(1rem, 1rem + 2vw, 5.5rem) var(--lh-gutter) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
         gap: 2rem;
         justify-content: space-evenly;
         min-height: 650px;
@@ -519,8 +500,8 @@
     }
 
     .logo-hero__brand-logo {
-        max-width: min(var(--logo-max-w, 150px), 180px);
-        max-height: min(var(--logo-max-h, 105px), 100px);
+        max-width: min(var(--lh-logo-max-w, 150px), 180px);
+        max-height: min(var(--lh-logo-max-h, 105px), 100px);
     }
 }
 
@@ -560,7 +541,7 @@
 
 @media (max-width: 575.98px) {
     .logo-hero {
-        --edge: 1rem;
+        --lh-edge: 1rem;
         padding: 0.5rem;
     }
 
@@ -579,8 +560,8 @@
     }
 
     .logo-hero__brand-logo {
-        max-width: min(var(--logo-max-w, 120px), 140px);
-        max-height: min(var(--logo-max-h, 92px), 92px);
+        max-width: min(var(--lh-logo-max-w, 120px), 140px);
+        max-height: min(var(--lh-logo-max-h, 92px), 92px);
     }
 
     .logo-hero__thumb {
@@ -608,16 +589,16 @@
     Logo Design Services  
    ========================================================================== */
 .logo-services {
-    --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
-    --brand-red: #6D2732;
-    --ink: #322D2A;
-    --muted: #4F4843;
-    --bg: #F1E8E0;
-    --pill-bg: #DBD2C8;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ls-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --ls-brand-red: #6D2732;
+    --ls-ink: #322D2A;
+    --ls-muted: #4F4843;
+    --ls-bg: #F1E8E0;
+    --ls-pill-bg: #DBD2C8;
+    --ls-ease: cubic-bezier(0.22, 1, 0.36, 1);
     padding-inline: 0;
-    background: var(--bg);
-    color: var(--ink);
+    background: var(--ls-bg);
+    color: var(--ls-ink);
     padding: clamp(3.5rem, 6vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
     overflow: hidden;
 }
@@ -631,7 +612,7 @@
 
 .logo-services__head,
 .logo-services__dots {
-    padding-inline: var(--gutter);
+    padding-inline: var(--ls-gutter);
 }
 
 /* ---------- Header Row ---------- */
@@ -652,11 +633,11 @@
     font-size: clamp(1.85rem, 1.3rem + 1.9vw, 44px);
     font-weight: 400;
     line-height: 1.2;
-    color: var(--ink);
+    color: var(--ls-ink);
 }
 
 .logo-services__accent {
-    color: var(--brand-red);
+    color: var(--ls-brand-red);
     font-size: 1.15em;
     font-style: italic;
     line-height: 1.05;
@@ -669,7 +650,7 @@
     max-width: 95ch;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
     line-height: 1.3;
-    color: #4F4843;
+    color: var(--ls-muted);
 }
 
 /* ---------- Square Dark Nav Arrows ---------- */
@@ -685,7 +666,7 @@
     height: 44px;
     border: 0;
     border-radius: 15px;
-    background: var(--ink);
+    background: var(--ls-ink);
     color: #F1E8E0;
     font-size: 18px;
     line-height: 1;
@@ -694,14 +675,14 @@
     justify-content: center;
     cursor: pointer;
     transition:
-        background-color 0.3s var(--ease),
-        transform 0.3s var(--ease),
+        background-color 0.3s var(--ls-ease),
+        transform 0.3s var(--ls-ease),
         opacity 0.25s ease;
 }
 
 .logo-services__arrow:hover,
 .logo-services__arrow:focus-visible {
-    background: var(--brand-red);
+    background: var(--ls-brand-red);
     transform: translateY(-2px);
     outline: none;
 }
@@ -717,12 +698,11 @@
 
 /* ---------- Owl Carousel & Peek-Right Framing ---------- */
 .logo-services__carousel {
-    margin-inline: var(--gutter);
+    margin-inline: var(--ls-gutter);
 }
 
 .logo-services__carousel .owl-stage-outer {
     overflow: hidden;
-    /* padding-left: var(--gutter); */
     padding-top: 6px;
     padding-bottom: 14px;
     box-sizing: border-box;
@@ -736,14 +716,14 @@
 .logo-services__carousel .owl-item {
     display: flex;
     align-items: stretch;
-    transition: opacity 0.45s var(--ease);
+    transition: opacity 0.45s var(--ls-ease);
 }
 
 .logo-services__card {
     display: flex;
     flex-direction: column;
     width: 100%;
-    transition: transform 0.55s var(--ease);
+    transition: transform 0.55s var(--ls-ease);
 }
 
 .logo-services__media {
@@ -762,7 +742,7 @@
     height: 100%;
     object-fit: cover;
     transform: scale(1.01);
-    transition: transform 0.8s var(--ease), filter 0.6s ease;
+    transition: transform 0.8s var(--ls-ease), filter 0.6s ease;
     pointer-events: none;
     -webkit-user-drag: none;
 }
@@ -775,7 +755,7 @@
     display: block;
     font-size: 12px;
     font-weight: 500;
-    color: #6D2732;
+    color: var(--ls-brand-red);
     margin-bottom: 12px;
 }
 
@@ -784,19 +764,15 @@
     font-size: clamp(1.2rem, 1rem + 0.55vw, 1.55rem);
     font-weight: 600;
     line-height: 1.2;
-    color: #322D2A;
+    color: var(--ls-ink);
     transition: color 0.3s ease;
-}
-
-.logo-services__card:hover .logo-services__card-title {
-    /* color: var(--brand-red); */
 }
 
 .logo-services__card-text {
     margin: 0;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
     line-height: 1.35;
-    color: #4F4843;
+    color: var(--ls-muted);
     max-width: 36ch;
 }
 
@@ -817,7 +793,7 @@
     border: 0;
     border-radius: 15px;
     background: #D1C7BC;
-    color: #322D2A;
+    color: var(--ls-ink);
     font-size: 12px;
     font-weight: 500;
     display: inline-flex;
@@ -825,22 +801,20 @@
     justify-content: center;
     cursor: pointer;
     transition:
-        background-color 0.35s var(--ease),
-        color 0.35s var(--ease),
-        transform 0.35s var(--ease);
+        background-color 0.35s var(--ls-ease),
+        color 0.35s var(--ls-ease),
+        transform 0.35s var(--ls-ease);
 }
 
 .logo-services__dot:hover,
 .logo-services__dot:focus-visible {
-    /* background: #C9BEB3; */
     transform: translateY(-2px);
     outline: none;
 }
 
 .logo-services__dot.is-active {
-    background: var(--brand-red);
+    background: var(--ls-brand-red);
     color: #F1E8E0;
-    /* transform: translateY(-2px); */
 }
 
 /* ---------- Tablet & Mobile ---------- */
@@ -852,7 +826,6 @@
 }
 
 @media (max-width: 575.98px) {
-
     .logo-services__arrow,
     .logo-services__dot {
         width: 38px;
@@ -866,18 +839,17 @@
    ========================================================================== */
 
 /* ==========================================================================
-   Different Types of Logos We Design (Flex Accordion Bento)
+    Logos Types - Section 
    ========================================================================== */
 .logo-types {
-    --gutter: clamp(1.25rem, 5vw, 5rem);
-    --brand-red: #6D2732;
-    --bg: #fff;
-    --card-dark: #2F2A27;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
+    --lt-gutter: clamp(1.25rem, 5vw, 5rem);
+    --lt-brand-red: #6D2732;
+    --lt-bg: #fff;
+    --lt-card-dark: #2F2A27;
+    --lt-ease: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
     padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
-    background: var(--bg);
+    background: var(--lt-bg);
     color: #000;
     overflow: hidden;
 }
@@ -886,7 +858,7 @@
     width: 100%;
     max-width: 1920px;
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: var(--lt-gutter);
 }
 
 /* ---------- Header ---------- */
@@ -913,15 +885,13 @@
     font-style: italic;
     font-weight: 400;
     text-transform: none;
-    color: var(--brand-red);
+    color: var(--lt-brand-red);
 }
 
-
 .logo-types__lead {
-    margin: 0;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     max-width: 75ch;
     font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
-    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
     line-height: 1.35;
     color: #4F4843;
     text-align: right;
@@ -937,9 +907,9 @@
     justify-content: center;
     margin-top: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem);
     padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
-    border: 1px solid var(--brand-red);
+    border: 1px solid var(--lt-brand-red);
     border-radius: 999px;
-    background: var(--brand-red);
+    background: var(--lt-brand-red);
     color: #F1E8E0;
     font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
     font-weight: 400;
@@ -958,13 +928,13 @@
     height: 100%;
     background: #fff;
     z-index: -1;
-    transition: left 0.38s var(--ease);
+    transition: left 0.38s var(--lt-ease);
 }
 
 .logo-types__cta:hover,
 .logo-types__cta:focus-visible {
-    color: var(--brand-red);
-    border-color: var(--brand-red);
+    color: var(--lt-brand-red);
+    border-color: var(--lt-brand-red);
     outline: none;
 }
 
@@ -977,12 +947,12 @@
 .logo-types__rows {
     display: flex;
     flex-direction: column;
-    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem);
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1rem);
 }
 
 .logo-types__row {
     display: flex;
-    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem);
+    gap: clamp(0.9rem, 0.7rem + 0.8vw, 1rem);
     min-height: clamp(280px, 30vw, 400px);
 }
 
@@ -997,7 +967,7 @@
     color: #F1E8E0;
     overflow: hidden;
     cursor: pointer;
-    transition: flex-grow .6s cubic-bezier(.4, 0, .2, 1);
+    transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     outline-offset: 3px;
 }
 
@@ -1017,7 +987,7 @@
     object-position: center;
     opacity: 0;
     transform: scale(1.06);
-    transition: opacity 0.5s var(--ease), transform 0.75s var(--ease);
+    transition: opacity 0.5s var(--lt-ease), transform 0.75s var(--lt-ease);
     pointer-events: none;
     -webkit-user-drag: none;
 }
@@ -1032,9 +1002,9 @@
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(rgba(25, 21, 19, .72), rgba(25, 21, 19, .1) 38%, rgba(25, 21, 19, .15) 58%, rgba(25, 21, 19, .82));
+        linear-gradient(rgba(25, 21, 19, 0.72), rgba(25, 21, 19, 0.1) 38%, rgba(25, 21, 19, 0.15) 58%, rgba(25, 21, 19, 0.82));
     opacity: 0;
-    transition: opacity 0.45s var(--ease);
+    transition: opacity 0.45s var(--lt-ease);
     pointer-events: none;
 }
 
@@ -1082,7 +1052,6 @@
 }
 
 @media (max-width: 1350px) {
-
     .logo-types__lead {
         max-width: 50ch;
     }
@@ -1117,3 +1086,476 @@
         transform: scale(1);
     }
 }
+
+/* ==========================================================================
+    Logos Types - Section 
+   ========================================================================== */
+
+
+/* ==========================================================================
+    Logo Portfolio - Section
+   ========================================================================== */
+
+.logo-portfolio {
+    --lp-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --lp-brand-red: #6D2732;
+    --lp-ink: #F1E8E0;
+    --lp-muted: rgba(241, 232, 224, 0.78);
+    --lp-bg: #322D2A;
+    --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --lp-deck-dur: 4.5s;
+    --lp-deck-ease: cubic-bezier(0.65, 0, 0.25, 1);
+    position: relative;
+    background: var(--lp-bg);
+    color: var(--lp-ink);
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    overflow: hidden;
+}
+
+.logo-portfolio__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--lp-gutter);
+}
+
+/* ---------- Header Row ---------- */
+.logo-portfolio__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    margin-bottom: clamp(3rem, 4.2vw, 4.75rem);
+}
+
+.logo-portfolio__title {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.3rem + 1.9vw, 44px);
+    font-weight: 400;
+    line-height: 1.18;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.logo-portfolio__accent {
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: #fff;
+}
+
+.logo-portfolio__lead {
+    margin: clamp(0.65rem, 1vw, 0.95rem) 0 0;
+    max-width: 76ch;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
+    color: #fff;
+}
+
+/* ---------- Nav Arrows ---------- */
+.logo-portfolio__nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-portfolio__arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--lp-ink);
+    color: var(--lp-bg);
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        background-color 0.3s var(--lp-ease),
+        color 0.3s var(--lp-ease),
+        transform 0.3s var(--lp-ease);
+}
+
+.logo-portfolio__arrow:hover,
+.logo-portfolio__arrow:focus-visible {
+    background: var(--lp-brand-red);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.logo-portfolio__arrow:hover svg path {
+    stroke: #fff;
+}
+
+/* ---------- Expanding Strip Deck ---------- */
+.logo-portfolio__deck {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(0.55rem, 0.9vw, 0.95rem);
+    height: clamp(380px, 35vw, 550px);
+}
+
+.logo-portfolio__panel {
+    position: relative;
+    isolation: isolate;
+    flex: 1.6 1 0;
+    min-width: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #F1E8E0;
+    cursor: pointer;
+    outline: none;
+    transition:
+        flex-grow 0.9s var(--lp-deck-ease),
+        box-shadow 0.45s var(--lp-deck-ease);
+}
+
+.logo-portfolio__panel.is-active {
+    flex-grow: 7;
+}
+
+.logo-portfolio__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1);
+    transition: transform 0.85s var(--lp-deck-ease), filter 0.6s ease;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__bg {
+    transform: scale(1.1);
+}
+
+/* Burgundy tint on collapsed panels; dark scrim on active panel */
+.logo-portfolio__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+    pointer-events: none;
+}
+
+.logo-portfolio__overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(109, 39, 50, 0.75), rgba(109, 39, 50, 0.75));
+    opacity: 1;
+    will-change: opacity;
+    transition: opacity 0.75s var(--lp-deck-ease);
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__overlay::after {
+    opacity: 0;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+    transition: background 0.6s ease;
+}
+
+.logo-portfolio__panel.is-switching .logo-portfolio__overlay {
+    transition-duration: 0.25s;
+}
+
+/* Centered vertical label on collapsed panels */
+.logo-portfolio__vertical-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    z-index: 2;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    transform-origin: center center;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    font-size: clamp(1rem, 2.05vw, 1.5rem);
+    font-weight: 400;
+    color: var(--lp-ink);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__vertical-label {
+    opacity: 0;
+}
+
+/* Expanded Card Content (Industry / Brand name / Concept) */
+.logo-portfolio__content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: clamp(1.35rem, 2.2vw, 2.25rem) clamp(1.35rem, 2.2vw, 2.25rem) clamp(1.45rem, 3vw, 2.55rem) clamp(1.35rem, 2.2vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s linear 0.25s;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition:
+        opacity 0.6s ease 0.55s,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+        visibility 0s linear 0.55s;
+}
+
+.logo-portfolio__panel.is-switching .logo-portfolio__content {
+    opacity: 0.15;
+    transition: opacity 0.2s ease 0s;
+}
+
+.logo-portfolio__meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding-top: 0.85rem;
+}
+
+.logo-portfolio__meta dt {
+    font-family: 'Helvetica-Regular', Helvetica, Arial, sans-serif;
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    font-weight: 200;
+    color: #FFFFFF;
+    margin-bottom: 0.2rem;
+}
+
+.logo-portfolio__meta dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--lp-ink);
+}
+
+/* Bottom Progress Bar (pauses without resetting on hover) */
+.logo-portfolio__progress {
+    position: absolute;
+    left: clamp(1.25rem, 2vw, 2.25rem);
+    right: clamp(1.25rem, 2vw, 2.25rem);
+    bottom: clamp(0.85rem, 1.3vw, 1.25rem);
+    z-index: 3;
+    height: 2px;
+    border-radius: 3px;
+    background: rgba(241, 232, 224, 0.31);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__progress {
+    opacity: 1;
+}
+
+.logo-portfolio__progress>span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--lp-ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+    animation: lp-progress-fill var(--lp-deck-dur) linear forwards;
+    animation-play-state: paused;
+}
+
+.logo-portfolio__panel.is-active .logo-portfolio__progress>span {
+    animation: lp-progress-fill var(--lp-deck-dur) linear forwards;
+    animation-play-state: running;
+}
+
+.logo-portfolio__panel.is-active.is-paused .logo-portfolio__progress>span {
+    animation-play-state: paused;
+}
+
+@keyframes lp-progress-fill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------- Bottom CTA ---------- */
+.logo-portfolio__footer {
+    margin-top: clamp(1.75rem, 2.6vw, 2.35rem);
+}
+
+.logo-portfolio__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
+    border: 1px solid var(--lp-brand-red);
+    border-radius: 999px;
+    background: var(--lp-brand-red);
+    color: var(--lp-ink);
+    font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.38s ease, border-color 0.38s ease;
+}
+
+.logo-portfolio__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: -1;
+    transition: left 0.38s var(--lp-ease);
+}
+
+.logo-portfolio__cta:hover,
+.logo-portfolio__cta:focus-visible {
+    color: var(--lp-brand-red);
+    border-color: #fff;
+    outline: none;
+}
+
+.logo-portfolio__cta:hover::before,
+.logo-portfolio__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 991.98px) {
+    .logo-portfolio__deck {
+        flex-direction: column;
+        height: auto;
+        gap: 0.75rem;
+    }
+
+    .logo-portfolio__panel {
+        flex: none;
+        height: 68px;
+        min-height: 68px;
+        border-radius: 16px;
+        transition: height 0.7s var(--lp-deck-ease);
+    }
+
+    .logo-portfolio__panel.is-active {
+        height: 460px;
+        min-height: 460px;
+    }
+
+    /* Show burgundy tint on collapsed mobile strips like the screenshot */
+    .logo-portfolio__panel:not(.is-active) .logo-portfolio__overlay::after {
+        opacity: 1;
+        background: linear-gradient(
+            90deg,
+            rgba(109, 39, 50, 0.86) 0%,
+            rgba(109, 39, 50, 0.58) 55%,
+            rgba(50, 45, 42, 0.52) 100%
+        );
+    }
+
+    .logo-portfolio__panel:not(.is-active) .logo-portfolio__bg {
+        transform: scale(1.05);
+        filter: saturate(0.75);
+    }
+
+    /* Horizontal left-aligned strip label for collapsed panels */
+    .logo-portfolio__vertical-label {
+        display: flex;
+        align-items: center;
+        left: 20px;
+        right: 20px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%) rotate(0deg);
+        writing-mode: horizontal-tb;
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 1;
+    }
+
+    .logo-portfolio__panel.is-active .logo-portfolio__vertical-label {
+        opacity: 0;
+    }
+
+    /* Keep content hidden until active on mobile so collapsed strips stay clean */
+    .logo-portfolio__content {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        pointer-events: none;
+        padding: 1.25rem 1.15rem 2rem;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .logo-portfolio__panel.is-active .logo-portfolio__content {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+        transition: opacity 0.45s ease 0.35s, transform 0.5s var(--lp-ease) 0.35s, visibility 0s linear 0.35s;
+    }
+
+    .logo-portfolio__progress {
+        left: 1.15rem;
+        right: 1.15rem;
+        bottom: 0.75rem;
+        opacity: 0;
+    }
+
+    .logo-portfolio__panel.is-active .logo-portfolio__progress {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .logo-portfolio__head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo-portfolio__panel.is-active {
+        height: 430px;
+        min-height: 430px;
+    }
+
+    .logo-portfolio__meta {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+    }
+
+    .logo-portfolio__arrow {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ==========================================================================
+    Logo Portfolio - Section
+   ========================================================================== */
