@@ -305,7 +305,6 @@ jQuery(function ($) {
 
 
 /************************************** Logo Portfolio Accordion Deck *******************************/
-
 jQuery(function ($) {
     const $section = $('#logoPortfolio');
     if (!$section.length) return;
@@ -319,6 +318,7 @@ jQuery(function ($) {
     let activeIndex = 0;
     let switchTimer = null;
     let autoTimer = null;
+    let inView = !('IntersectionObserver' in window);
 
     function restartProgress($panel) {
         const $bar = $panel.find('.logo-portfolio__progress > span');
@@ -330,13 +330,14 @@ jQuery(function ($) {
 
     function scheduleAuto() {
         clearTimeout(autoTimer);
-        if (total <= 1) return;
+        if (total <= 1 || !inView) return;
         autoTimer = setTimeout(() => {
-            activatePanel(activeIndex + 1, true);
+            activatePanel(activeIndex + 1, true, false);
         }, DECK_MS);
     }
 
-    function activatePanel(nextIndex, withVeil = true) {
+    // byUser is true only for a click, tap or key press
+    function activatePanel(nextIndex, withVeil = true, byUser = false) {
         if (!total) return;
         const normalized = ((nextIndex % total) + total) % total;
         const $prev = $panels.eq(activeIndex);
@@ -362,7 +363,8 @@ jQuery(function ($) {
                 $next.removeClass('is-switching');
             }, 220);
 
-            if (window.innerWidth < 992) {
+            // Never move the page during autoplay
+            if (byUser && window.innerWidth < 992) {
                 $next[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
@@ -371,32 +373,288 @@ jQuery(function ($) {
     }
 
     $panels.on('click', function () {
-        activatePanel(Number($(this).data('index')), true);
+        activatePanel(Number($(this).data('index')), true, true);
     });
 
     $panels.on('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            activatePanel(Number($(this).data('index')), true);
-        } else if (e.key === 'ArrowRight') {
+            activatePanel(Number($(this).data('index')), true, true);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
             e.preventDefault();
-            activatePanel(activeIndex + 1, true);
-            $panels.eq(activeIndex).trigger('focus');
-        } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            activatePanel(activeIndex - 1, true);
+            activatePanel(activeIndex + (e.key === 'ArrowRight' ? 1 : -1), true, true);
             $panels.eq(activeIndex).trigger('focus');
         }
     });
 
     $prevBtn.on('click', function () {
-        activatePanel(activeIndex - 1, true);
+        activatePanel(activeIndex - 1, true, true);
     });
 
     $nextBtn.on('click', function () {
-        activatePanel(activeIndex + 1, true);
+        activatePanel(activeIndex + 1, true, true);
     });
 
     activatePanel(0, false);
+
+    // Autoplay only while the slider is on screen
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            const $current = $panels.eq(activeIndex);
+
+            $current.toggleClass('is-paused', !inView);
+            if (inView) restartProgress($current);
+            scheduleAuto();
+        }, { threshold: 0.2 }).observe($section[0]);
+    }
 });
 /************************************** Logo Portfolio Accordion Deck - END *******************************/
+
+
+/************************************** Logo Design Slider   *******************************/
+/* Logo Design by Industry: autoplay showcase (vanilla JS) */
+document.querySelectorAll('.logo-design-industries').forEach(section => {
+    const SLIDE_MS = 4500;
+
+    const cards = [...section.querySelectorAll('.logo-design-industries__card')];
+    const infos = [...section.querySelectorAll('.logo-design-industries__info')];
+
+    let active = 0;
+    let timer = null;
+
+    function show(index) {
+        active = index;
+
+        cards.forEach((card, i) => {
+            const slot = (i - active + cards.length) % cards.length;
+            const oldSlot = Number(card.style.getPropertyValue('--ldi-slot'));
+
+            card.classList.toggle('is-active', slot === 0);
+            card.classList.toggle('is-leaving', slot > oldSlot);
+            card.style.setProperty('--ldi-slot', slot);
+            card.setAttribute('aria-current', slot === 0 ? 'true' : 'false');
+        });
+
+        infos.forEach((info, i) => info.classList.toggle('is-on', i === active));
+    }
+
+    function start() {
+        clearInterval(timer);
+        timer = setInterval(() => show((active + 1) % cards.length), SLIDE_MS);
+    }
+
+    // Clicking a card shows it and restarts the countdown
+    cards.forEach((card, i) => card.addEventListener('click', () => {
+        show(i);
+        start();
+    }));
+
+    show(0);
+    requestAnimationFrame(() => section.classList.add('is-ready'));
+    start();
+});
+
+/************************************** Logo Design Slider - End *******************************/
+
+
+/************************************** Logo Visual Identity   *******************************/
+jQuery(function ($) {
+    const $section = $('#logoVisualIdentity');
+    if (!$section.length) return;
+
+    const $stack = $section.find('.logo-visual-identity__stack');
+    const $cards = $section.find('.logo-visual-identity__card');
+    const $prevBtn = $section.find('.logo-visual-identity__btn--prev');
+    const $nextBtn = $section.find('.logo-visual-identity__btn--next');
+    const total = $cards.length;
+    if (!total) return;
+
+    let order = $cards.map((_, el) => Number($(el).data('index'))).get();
+    let dragState = null;
+
+    function renderStack() {
+        $cards.each(function () {
+            const idx = Number($(this).data('index'));
+            const depth = order.indexOf(idx);
+            $(this)
+                .removeClass('is-depth-0 is-depth-1 is-depth-2 is-depth-3 is-depth-4 is-hidden is-dragging')
+                .css('transform', '');
+
+            if (depth >= 0 && depth <= 4) {
+                $(this).addClass('is-depth-' + depth);
+            } else {
+                $(this).addClass('is-hidden');
+            }
+        });
+    }
+
+    function nextCard() {
+        order.push(order.shift());
+        renderStack();
+    }
+
+    function prevCard() {
+        order.unshift(order.pop());
+        renderStack();
+    }
+
+    $nextBtn.on('click', nextCard);
+    $prevBtn.on('click', prevCard);
+
+    $stack.on('pointerdown', '.logo-visual-identity__card.is-depth-0', function (e) {
+        if ($(e.target).closest('button').length) return;
+        dragState = {
+            el: this,
+            startX: e.clientX,
+            deltaX: 0
+        };
+        this.setPointerCapture(e.pointerId);
+        $(this).addClass('is-dragging');
+    });
+
+    $stack.on('pointermove', function (e) {
+        if (!dragState) return;
+        dragState.deltaX = e.clientX - dragState.startX;
+        const rotate = dragState.deltaX * 0.04;
+        dragState.el.style.transform = `translate3d(${dragState.deltaX}px, 0, 0) rotate(${rotate}deg)`;
+    });
+
+    function finishDrag() {
+        if (!dragState) return;
+        const { el, deltaX } = dragState;
+        dragState = null;
+        $(el).removeClass('is-dragging');
+
+        if (Math.abs(deltaX) > 90) {
+            el.style.transform = `translate3d(${deltaX > 0 ? 420 : -420}px, 0, 0) rotate(${deltaX > 0 ? 14 : -14}deg)`;
+            setTimeout(deltaX > 0 ? prevCard : nextCard, 180);
+        } else {
+            el.style.transform = '';
+        }
+    }
+
+    $stack.on('pointerup pointercancel', finishDrag);
+
+    renderStack();
+});
+/************************************** Logo Visual Identity   *******************************/
+
+/************************************** Logo Design Process  *******************************/
+jQuery(function ($) {
+    const $process = $('#logoDesignProcess');
+    if (!$process.length) return;
+
+    const $row = $process.find('.logo-design-process__row');
+    const $steps = $process.find('.logo-design-process__step');
+    const total = $steps.length;
+    const STEP_MS = 4000;
+
+    let activeIndex = 0;
+    let timer = null;
+    let cycleStart = 0;
+    let remainingMs = STEP_MS;
+    let isHovered = false;
+
+    function resetBar($step) {
+        const el = $step[0];
+        if (!el) return;
+        $step.removeClass('is-active is-paused');
+        void el.offsetWidth;
+    }
+
+    function clearTimer() {
+        clearTimeout(timer);
+        timer = null;
+    }
+
+    function scheduleNext(durationMs) {
+        clearTimer();
+        if (total <= 1 || isHovered) return;
+        cycleStart = Date.now();
+        timer = setTimeout(() => {
+            setStep((activeIndex + 1) % total);
+        }, Math.max(50, durationMs));
+    }
+
+    function setStep(nextIndex) {
+        if (!total) return;
+        activeIndex = ((nextIndex % total) + total) % total;
+        remainingMs = STEP_MS;
+
+        $steps.each(function (i) {
+            const $s = $(this);
+            const isCurrent = i === activeIndex;
+            $s.attr({
+                'aria-selected': isCurrent ? 'true' : 'false',
+                tabindex: isCurrent ? '0' : '-1'
+            });
+            resetBar($s);
+        });
+
+        const $current = $steps.eq(activeIndex);
+        $current.addClass('is-active');
+        if (isHovered) {
+            $current.addClass('is-paused');
+        } else {
+            scheduleNext(STEP_MS);
+        }
+    }
+
+    // Click to switch steps (hover does NOT switch)
+    $steps.on('click', function () {
+        const idx = Number($(this).data('step'));
+        if (!Number.isNaN(idx)) {
+            setStep(idx);
+        }
+    });
+
+    // Keyboard support for tabs
+    $steps.on('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setStep(activeIndex + 1);
+            $steps.eq(activeIndex).trigger('focus');
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setStep(activeIndex - 1);
+            $steps.eq(activeIndex).trigger('focus');
+        }
+    });
+
+    // Hover pause (preserves remaining progress without reversing)
+    $row.on('mouseenter', function () {
+        if (isHovered) return;
+        isHovered = true;
+        if (cycleStart) {
+            remainingMs = Math.max(50, remainingMs - (Date.now() - cycleStart));
+        }
+        clearTimer();
+        $steps.eq(activeIndex).addClass('is-paused');
+    }).on('mouseleave', function () {
+        if (!isHovered) return;
+        isHovered = false;
+        $steps.eq(activeIndex).removeClass('is-paused');
+        scheduleNext(remainingMs);
+    });
+
+    // Always start from Step 1
+    setStep(0);
+});
+/************************************** Logo Design Process  *******************************/
+
+
+const ldiSection = document.querySelector(".logo-design-identity");
+const ldiGroups = ldiSection?.querySelectorAll(".atrack .agroup");
+
+if (ldiGroups && ldiGroups.length === 2 && ldiGroups[1].children.length === 0) {
+  ldiGroups[1].innerHTML = ldiGroups[0].innerHTML;
+}
+
+/************************************** Why Choose Agency  *******************************/
+document.querySelectorAll('.why-choose-agency .atrack').forEach((track) => {
+  const groups = track.querySelectorAll('.agroup');
+  if (groups.length === 2 && groups[1].children.length === 0) {
+    groups[1].innerHTML = groups[0].innerHTML;
+  }
+});

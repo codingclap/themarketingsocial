@@ -331,6 +331,7 @@
 }
 
 @keyframes lh-logo-glide {
+
     0%,
     18.18% {
         opacity: 0;
@@ -791,7 +792,7 @@
     width: 45px;
     height: 44px;
     border: 0;
-    border-radius: 15px;
+    border-radius: clamp(12px, 0.5rem + 0.8vw, 15px);
     background: #D1C7BC;
     color: var(--ls-ink);
     font-size: 12px;
@@ -826,6 +827,7 @@
 }
 
 @media (max-width: 575.98px) {
+
     .logo-services__arrow,
     .logo-services__dot {
         width: 38px;
@@ -842,7 +844,7 @@
     Logos Types - Section 
    ========================================================================== */
 .logo-types {
-    --lt-gutter: clamp(1.25rem, 5vw, 5rem);
+    --lt-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
     --lt-brand-red: #6D2732;
     --lt-bg: #fff;
     --lt-card-dark: #2F2A27;
@@ -1165,7 +1167,7 @@
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: 15px;
+    border-radius: clamp(12px, 0.5rem + 0.8vw, 15px);
     background: var(--lp-ink);
     color: var(--lp-bg);
     font-size: 18px;
@@ -1472,12 +1474,10 @@
     /* Show burgundy tint on collapsed mobile strips like the screenshot */
     .logo-portfolio__panel:not(.is-active) .logo-portfolio__overlay::after {
         opacity: 1;
-        background: linear-gradient(
-            90deg,
-            rgba(109, 39, 50, 0.86) 0%,
-            rgba(109, 39, 50, 0.58) 55%,
-            rgba(50, 45, 42, 0.52) 100%
-        );
+        background: linear-gradient(90deg,
+                rgba(109, 39, 50, 0.86) 0%,
+                rgba(109, 39, 50, 0.58) 55%,
+                rgba(50, 45, 42, 0.52) 100%);
     }
 
     .logo-portfolio__panel:not(.is-active) .logo-portfolio__bg {
@@ -1558,4 +1558,1847 @@
 
 /* ==========================================================================
     Logo Portfolio - Section
+   ========================================================================== */
+
+/* ==========================================================================
+    Logo Design-industries - Section
+   ========================================================================== */
+
+.logo-design-industries {
+    --ldi-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --ldi-brand-red: #6D2732;
+    --ldi-bg: #D9D9D9;
+    --ldi-ink: #322D2A;
+    --ldi-muted: #322D2A;
+    --ldi-card-dark: #322D2A;
+    --ldi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ldi-move-ease: cubic-bezier(0.65, 0, 0.25, 1);
+    --ldi-move-dur: 0.9s;
+    --ldi-gap: clamp(0.5rem, 0.2rem + 0.7vw, 0.75rem);
+    --ldi-radius: clamp(12px, 0.5rem + 0.8vw, 20px);
+    --ldi-serif: 'Playfair-MediumItalic', 'Playfair Display', Georgia, serif;
+    --ldi-sans: 'Helventica-Regular', Helvetica, Arial, sans-serif;
+
+    padding: clamp(3.5rem, 3rem + 3.5vw, 6rem) 0;
+    background: var(--ldi-bg);
+    color: var(--ldi-ink);
+    overflow: hidden;
+}
+
+.logo-design-industries__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--ldi-gutter);
+}
+
+/* ---------- Header ---------- */
+.logo-design-industries__title {
+    margin: 0;
+    font-family: var(--ldi-sans);
+    font-size: clamp(1.6rem, 0.9rem + 2.3vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--ldi-ink);
+}
+
+.logo-design-industries__accent {
+    font-family: var(--ldi-serif);
+    font-size: 1.15em;
+    font-style: italic;
+    text-transform: none;
+    color: var(--ldi-ink);
+}
+
+.logo-design-industries__lead {
+    max-width: 41rem;
+    margin: clamp(1rem, 0.7rem + 1vw, 1.9rem) 0 clamp(2rem, 1.2rem + 3vw, 4.4rem);
+    font-family: var(--ldi-sans);
+    font-size: clamp(0.92rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.35;
+    color: var(--ldi-muted);
+}
+
+/* ---------- Showcase ---------- */
+.logo-design-industries__showcase {
+    position: relative;
+    container-type: inline-size;
+}
+
+.logo-design-industries__stage {
+    --ldi-feat-w: 25.25cqw;
+    --ldi-feat-h: calc(var(--ldi-feat-w) * 1.26);
+    --ldi-thumb-w: calc((100cqw - var(--ldi-feat-w) - 6 * var(--ldi-gap)) / 6);
+    --ldi-thumb-h: calc(var(--ldi-thumb-w) * 1.21);
+
+    position: relative;
+    isolation: isolate;
+    height: var(--ldi-feat-h);
+}
+
+/* Every card lives in a "slot": 0 = large card, 1 to 6 = thumbnails */
+.logo-design-industries__card {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--ldi-feat-w) + var(--ldi-gap) + (var(--ldi-slot) - 1) * (var(--ldi-thumb-w) + var(--ldi-gap)));
+    top: calc(var(--ldi-feat-h) - var(--ldi-thumb-h));
+    width: var(--ldi-thumb-w);
+    height: var(--ldi-thumb-h);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ldi-radius);
+    background: #322d2a00;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.logo-design-industries__card.is-active {
+    z-index: 3;
+    left: 0;
+    top: 0;
+    width: var(--ldi-feat-w);
+    height: var(--ldi-feat-h);
+    cursor: default;
+}
+
+/* Card travelling to the back of the row passes behind the others */
+.logo-design-industries__card.is-leaving {
+    z-index: 1;
+}
+
+.logo-design-industries.is-ready .logo-design-industries__card {
+    transition:
+        left var(--ldi-move-dur) var(--ldi-move-ease),
+        top var(--ldi-move-dur) var(--ldi-move-ease),
+        width var(--ldi-move-dur) var(--ldi-move-ease),
+        height var(--ldi-move-dur) var(--ldi-move-ease);
+}
+
+.logo-design-industries__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.55);
+    transition: filter 0.7s;
+    pointer-events: none;
+}
+
+.logo-design-industries__card.is-active img,
+.logo-design-industries__card:hover img {
+    filter: none;
+}
+
+.logo-design-industries__card:focus-visible {
+    outline: 2px solid var(--ldi-brand-red);
+    outline-offset: 3px;
+}
+
+/* ---------- Industry text: all seven are stacked, only .is-on shows ---------- */
+.logo-design-industries__infos {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    left: calc(25.25cqw + clamp(1rem, 2cqw, 1.5rem));
+    right: 0;
+    max-width: 600px;
+}
+
+.logo-design-industries__info {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 0.5cqw, 0.5rem);
+    visibility: hidden;
+    transition: visibility 0s 0.35s;
+}
+
+.logo-design-industries__info.is-on {
+    visibility: visible;
+    transition: none;
+}
+
+.logo-design-industries__info>* {
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(12px);
+    transition: opacity 0.3s, transform 0.35s, filter 0.35s;
+}
+
+.logo-design-industries__info.is-on>* {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+    transition: opacity 0.8s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s;
+}
+
+.logo-design-industries__info.is-on> :nth-child(1) {
+    transition-delay: 0.35s;
+}
+
+.logo-design-industries__info.is-on> :nth-child(2) {
+    transition-delay: 0.48s;
+}
+
+.logo-design-industries__info.is-on> :nth-child(3) {
+    transition-delay: 0.61s;
+}
+
+.logo-design-industries__count {
+    font-family: var(--ldi-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ldi-brand-red);
+}
+
+.logo-design-industries__name {
+    margin: 0;
+    font-family: var(--ldi-sans);
+    font-size: clamp(1.25rem, 0.6rem + 1.7vw, 1.95rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ldi-brand-red);
+}
+
+.logo-design-industries__text {
+    margin: 0;
+    font-family: var(--ldi-sans);
+    font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1.0625rem);
+    line-height: 1.35;
+    color: var(--ldi-muted);
+}
+
+/* ---------- Tablet & Mobile ---------- */
+@media (max-width: 991.98px) {
+    .logo-design-industries__infos {
+        position: static;
+        max-width: none;
+        margin-top: 28px;
+    }
+
+    .logo-design-industries__stage {
+        --ldi-feat-w: 100cqw;
+        --ldi-feat-h: clamp(300px, 100cqw, 520px);
+        --ldi-thumb-w: calc((100cqw - 3 * var(--ldi-gap)) / 3.4);
+        height: calc(var(--ldi-feat-h) + var(--ldi-gap) + var(--ldi-thumb-h));
+    }
+
+    .logo-design-industries__card {
+        left: calc((var(--ldi-slot) - 1) * (var(--ldi-thumb-w) + var(--ldi-gap)));
+        top: calc(var(--ldi-feat-h) + var(--ldi-gap));
+    }
+
+    .logo-design-industries__card.is-active {
+        left: 0;
+        top: 0;
+    }
+}
+
+/* ==========================================================================
+    Logo Design-industries - Section
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Logo Visual Identity - Section (Namespaced --lvi-* Tokens)
+   ========================================================================== */
+.logo-visual-identity {
+    --lvi-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --lvi-brand-red: #6D2732;
+    --lvi-ink: #F1E8E0;
+    --lvi-muted: #D1C7BC;
+    --lvi-card-ink: #322D2A;
+    --lvi-card-muted: #4F4843;
+    --lvi-ease: cubic-bezier(0.3, 0.8, 0.25, 1);
+
+    position: relative;
+    background: var(--lvi-brand-red);
+    color: var(--lvi-ink);
+    padding: clamp(3.5rem, 6vw, 6.5rem) 0;
+    overflow: hidden;
+}
+
+.logo-visual-identity__inner {
+    width: 100%;
+    max-width: 1172px;
+    margin-inline: auto;
+    padding-inline: var(--lvi-gutter);
+}
+
+.logo-visual-identity__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.logo-visual-identity__title {
+    margin: 0;
+    max-width: 780px;
+    font-size: clamp(2rem, 1.3rem + 2vw, 54px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: var(--lvi-ink);
+}
+
+.logo-visual-identity__accent {
+    font-style: italic;
+    font-weight: 400;
+}
+
+.logo-visual-identity__lead {
+    margin: 0;
+    max-width: 700px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--lvi-muted);
+}
+
+/* ---------- Stacked Deck ---------- */
+.logo-visual-identity__stack {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    height: 460px;
+    margin: 118px auto 0;
+}
+
+.logo-visual-identity__card {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 28px;
+    background: var(--lvi-ink);
+    color: var(--lvi-card-ink);
+    box-shadow: 0 18px 44px rgba(20, 8, 10, 0.35);
+    transform-origin: 50% 0;
+    transition: transform 0.55s var(--lvi-ease), opacity 0.45s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    will-change: transform, opacity;
+}
+
+.logo-visual-identity__card.is-depth-0 {
+    z-index: 5;
+    cursor: grab;
+}
+
+.logo-visual-identity__card.is-dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.logo-visual-identity__card.is-depth-1 {
+    z-index: 4;
+    transform: translateY(-22px) scale(0.955) rotate(-1.6deg);
+}
+
+.logo-visual-identity__card.is-depth-2 {
+    z-index: 3;
+    transform: translateY(-42px) scale(0.91) rotate(1.6deg);
+}
+
+.logo-visual-identity__card.is-depth-3 {
+    z-index: 2;
+    transform: translateY(-58px) scale(0.865) rotate(-1deg);
+}
+
+.logo-visual-identity__card.is-depth-4 {
+    z-index: 1;
+    transform: translateY(-70px) scale(0.82) rotate(1deg);
+}
+
+.logo-visual-identity__card.is-hidden {
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-70px) scale(0.82);
+}
+
+.logo-visual-identity__txt {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px 28px 26px 22px;
+}
+
+.logo-visual-identity__count {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--lvi-brand-red);
+}
+
+.logo-visual-identity__card-title {
+    margin: 0 0 14px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--lvi-card-ink);
+}
+
+.logo-visual-identity__card-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--lvi-card-muted);
+}
+
+.logo-visual-identity__img {
+    position: relative;
+    min-height: 0;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.logo-visual-identity__img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+.logo-visual-identity__img--contain img {
+    object-fit: contain;
+}
+
+/* ---------- Controls ---------- */
+.logo-visual-identity__controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.logo-visual-identity__btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    border: 0;
+    background: var(--lvi-ink);
+    color: var(--lvi-card-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.logo-visual-identity__btn:hover,
+.logo-visual-identity__btn:focus-visible {
+    background: #fff;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.logo-visual-identity__hint {
+    font-size: 13px;
+    color: var(--lvi-muted);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+    .logo-visual-identity__stack {
+        height: 560px;
+        margin-top: 120px;
+    }
+
+    .logo-visual-identity__card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .logo-visual-identity__img {
+        order: -1;
+    }
+
+    .logo-visual-identity__txt {
+        gap: 12px;
+        padding: 18px 10px 8px;
+    }
+
+    .logo-visual-identity__card-title {
+        font-size: 26px;
+    }
+}
+
+/* ==========================================================================
+   Logo Visual Identity - Section  
+   ========================================================================== */
+
+/* ==========================================================================
+   Logo Design Process - Section (Matched to 24s .prow / .pc Loop)
+   ========================================================================== */
+.logo-design-process {
+    --ldp-gutter: clamp(1.25rem, 4.5vw, 4rem);
+    --ldp-brand-red: #6D2732;
+    --ldp-ink: #322D2A;
+    --ldp-muted: #4F4843;
+    --ldp-cream: #F1E8E0;
+    --ldp-num-muted: #D1C7BC;
+    --ldp-rule: #D9D9D9;
+    --ldp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: #fff;
+    color: var(--ldp-ink);
+    overflow: hidden;
+}
+
+.logo-design-process__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding: clamp(4rem, 7vw, 6.875rem) var(--ldp-gutter) clamp(4.5rem, 8vw, 7.5rem);
+    box-sizing: border-box;
+}
+
+/* ---------- Header Row ---------- */
+.logo-design-process__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.logo-design-process__title {
+    margin: 0 0 20px;
+    font-size: clamp(1.875rem, 1.3rem + 2vw, 43px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ldp-ink);
+}
+
+.logo-design-process__accent {
+    font-style: italic;
+}
+
+.logo-design-process__lead {
+    margin: 0;
+    max-width: 560px;
+    font-size: clamp(0.95rem, 0.88rem + 0.25vw, 17px);
+    line-height: 1.55;
+    color: var(--ldp-muted);
+}
+
+.logo-design-process__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: var(--ldp-brand-red);
+    border: 1px solid var(--ldp-brand-red);
+    color: var(--ldp-cream);
+    font-size: clamp(0.875rem, 0.82rem + 0.25vw, 20px);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.logo-design-process__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--ldp-cream);
+    z-index: -1;
+    transition: left 0.38s var(--ldp-ease);
+}
+
+.logo-design-process__cta:hover,
+.logo-design-process__cta:focus-visible {
+    color: var(--ldp-brand-red);
+    border-color: var(--ldp-ink);
+    outline: none;
+}
+
+.logo-design-process__cta:hover::before,
+.logo-design-process__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- 6-Step Accordion Strip ---------- */
+.logo-design-process__row {
+    position: relative;
+    display: flex;
+    gap: 0;
+    width: 100%;
+    border-top: 1px solid var(--ldp-rule);
+}
+
+.logo-design-process__step {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 30px clamp(24px, 3.8vw, 68px) 0 0;
+    overflow: hidden;
+    animation: ldp-grow 24s infinite;
+}
+
+.logo-design-process__step:last-child {
+    padding-right: 0;
+}
+
+.logo-design-process__step::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 2px;
+    width: calc(100% - clamp(24px, 3.8vw, 68px));
+    background: var(--ldp-brand-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: ldp-bar 24s linear infinite;
+}
+
+.logo-design-process__step:last-child::before {
+    width: 100%;
+}
+
+.logo-design-process__num {
+    flex: none;
+    font-size: clamp(4.25rem, 8.5vw, 132px);
+    line-height: 0.9;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    color: var(--ldp-num-muted);
+    padding-right: 10px;
+    animation: ldp-col 24s infinite;
+}
+
+.logo-design-process__body {
+    flex: none;
+    width: 310px;
+    padding-top: 14px;
+    opacity: 0;
+    animation: ldp-txt 24s infinite;
+}
+
+.logo-design-process__step-title {
+    margin: 0 0 14px;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: var(--ldp-ink);
+}
+
+.logo-design-process__step-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ldp-muted);
+}
+
+/* Hover pause across the strip */
+.logo-design-process__row:hover *,
+.logo-design-process__row:hover .logo-design-process__step::before {
+    animation-play-state: paused;
+}
+
+/* Negative delays to match .pc:nth-child(1..6) */
+.logo-design-process__step:nth-child(1),
+.logo-design-process__step:nth-child(1)::before,
+.logo-design-process__step:nth-child(1) .logo-design-process__num,
+.logo-design-process__step:nth-child(1) .logo-design-process__body {
+    animation-delay: 0s;
+}
+
+.logo-design-process__step:nth-child(2),
+.logo-design-process__step:nth-child(2)::before,
+.logo-design-process__step:nth-child(2) .logo-design-process__num,
+.logo-design-process__step:nth-child(2) .logo-design-process__body {
+    animation-delay: -20s;
+}
+
+.logo-design-process__step:nth-child(3),
+.logo-design-process__step:nth-child(3)::before,
+.logo-design-process__step:nth-child(3) .logo-design-process__num,
+.logo-design-process__step:nth-child(3) .logo-design-process__body {
+    animation-delay: -16s;
+}
+
+.logo-design-process__step:nth-child(4),
+.logo-design-process__step:nth-child(4)::before,
+.logo-design-process__step:nth-child(4) .logo-design-process__num,
+.logo-design-process__step:nth-child(4) .logo-design-process__body {
+    animation-delay: -12s;
+}
+
+.logo-design-process__step:nth-child(5),
+.logo-design-process__step:nth-child(5)::before,
+.logo-design-process__step:nth-child(5) .logo-design-process__num,
+.logo-design-process__step:nth-child(5) .logo-design-process__body {
+    animation-delay: -8s;
+}
+
+.logo-design-process__step:nth-child(6),
+.logo-design-process__step:nth-child(6)::before,
+.logo-design-process__step:nth-child(6) .logo-design-process__num,
+.logo-design-process__step:nth-child(6) .logo-design-process__body {
+    animation-delay: -4s;
+}
+
+@keyframes ldp-grow {
+    0% {
+        flex-grow: 1;
+    }
+
+    3%,
+    16.67% {
+        flex-grow: 4.2;
+    }
+
+    19.67%,
+    100% {
+        flex-grow: 1;
+    }
+}
+
+@keyframes ldp-bar {
+    0% {
+        transform: scaleX(0);
+    }
+
+    16.67% {
+        transform: scaleX(1);
+    }
+
+    16.68%,
+    100% {
+        transform: scaleX(0);
+    }
+}
+
+@keyframes ldp-col {
+
+    0%,
+    16.67% {
+        color: var(--ldp-ink);
+    }
+
+    16.68%,
+    83.3% {
+        color: var(--ldp-num-muted);
+    }
+
+    83.31%,
+    100% {
+        color: var(--ldp-brand-red);
+    }
+}
+
+@keyframes ldp-txt {
+
+    0%,
+    2% {
+        opacity: 0;
+    }
+
+    6%,
+    15% {
+        opacity: 1;
+    }
+
+    18%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes ldp-mobile-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+    .logo-design-process__inner {
+        padding: 4rem 1.5rem 4.5rem;
+    }
+
+    .logo-design-process__head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        margin-bottom: 2.5rem;
+    }
+
+    .logo-design-process__row {
+        flex-direction: column;
+        border-top: none;
+    }
+
+    .logo-design-process__row:hover *,
+    .logo-design-process__row:hover .logo-design-process__step::before {
+        animation-play-state: running;
+    }
+
+    .logo-design-process__step {
+        position: relative;
+        flex: none;
+        width: 100%;
+        gap: 18px;
+        padding: 22px 0;
+        border-top: 1px solid var(--ldp-rule);
+        overflow: visible;
+        cursor: pointer;
+        animation: none;
+    }
+
+    .logo-design-process__step::before {
+        display: block;
+        left: 0;
+        top: -1px;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: none;
+    }
+
+    .logo-design-process__step.is-active::before {
+        animation: ldp-mobile-progress 4000ms linear forwards;
+    }
+
+    .logo-design-process__step.is-active.is-paused::before {
+        animation-play-state: paused;
+    }
+
+    .logo-design-process__num {
+        font-size: 72px;
+        line-height: 0.95;
+        color: var(--ldp-num-muted);
+        min-width: 56px;
+        padding-right: 0;
+        animation: none;
+        transition: color 0.25s ease;
+    }
+
+    .logo-design-process__step.is-active .logo-design-process__num {
+        color: var(--ldp-brand-red);
+    }
+
+    .logo-design-process__body {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        max-width: 100%;
+        opacity: 1;
+        padding-top: 4px;
+        animation: none;
+    }
+
+    .logo-design-process__step-title,
+    .logo-design-process__step-text {
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    .logo-design-process__step-title {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================================================
+   Logo Design Process - Section (Matched to 24s .prow / .pc Loop)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Logo Design Identity - Section  
+   ========================================================================== */
+.logo-design-identity {
+    --bg-section: #efe9e2;
+    --card-bg: #ffffff;
+    --ink: #231f1d;
+    --muted: #5c5550;
+    --gap: 20px;
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--bg-section);
+    color: var(--ink);
+    padding: clamp(56px, 6vw, 88px) 0 clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
+    overflow-x: clip;
+}
+
+.logo-design-identity .ldi-layout {
+    max-width: 1920px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, clamp(320px, 30vw, 500px)) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+}
+
+.logo-design-identity .ldi-title {
+    margin: 0 0 18px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.logo-design-identity .ldi-title-italic {
+    display: inline;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(2.05rem, 3vw, 2.85rem);
+    letter-spacing: -0.02em;
+}
+
+.logo-design-identity .ldi-title-caps {
+    display: inline;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: clamp(1.55rem, 2.35vw, 2.25rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-left: 6px;
+}
+
+.logo-design-identity .ldi-description {
+    margin: 0;
+    max-width: 38ch;
+    color: var(--muted);
+    font-size: clamp(0.9rem, 1vw, 0.96rem);
+    line-height: 1.6;
+}
+
+.logo-design-identity .marquee-viewport {
+    min-width: 0;
+    overflow: hidden;
+    width: 100%;
+    padding: 12px 0 24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 190px, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 190px, #000 100%);
+}
+
+.logo-design-identity .atrack {
+    display: flex;
+    width: max-content;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: transform;
+    animation: ldiSlide 25s linear infinite;
+}
+
+.logo-design-identity .agroup {
+    display: flex;
+    gap: var(--gap);
+    padding-right: var(--gap);
+}
+
+.logo-design-identity .marquee-viewport:hover .atrack {
+    animation-play-state: paused;
+}
+
+.logo-design-identity .ldi-card {
+    flex: 0 0 clamp(260px, 22vw, 315px);
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 14px 14px 22px;
+    box-shadow: 0 12px 30px rgba(35, 31, 29, 0.05);
+    border: 1px solid rgba(35, 31, 29, 0.04);
+    transform: translate3d(0, 0, 0);
+    transition:
+        transform 420ms var(--ease-premium),
+        box-shadow 420ms var(--ease-premium),
+        border-color 420ms var(--ease-premium);
+}
+
+/* Subtle, premium hover on the card being inspected */
+.logo-design-identity .ldi-card:hover {
+    transform: translate3d(0, -6px, 0);
+    box-shadow: 0 22px 44px rgba(35, 31, 29, 0.11);
+    border-color: rgba(35, 31, 29, 0.1);
+}
+
+.logo-design-identity .ldi-media {
+    width: 100%;
+    aspect-ratio: 1 / 1.08;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    background: #141416;
+}
+
+.logo-design-identity .ldi-media>*,
+.logo-design-identity .ldi-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 550ms var(--ease-premium);
+}
+
+.logo-design-identity .ldi-card:hover .ldi-media>*,
+.logo-design-identity .ldi-card:hover .ldi-media img {
+    transform: scale(1.03);
+}
+
+.logo-design-identity .ldi-card-title {
+    margin: 0 0 6px 4px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: transform 360ms var(--ease-premium);
+}
+
+.logo-design-identity .ldi-card:hover .ldi-card-title {
+    transform: translate3d(2px, 0, 0);
+}
+
+.logo-design-identity .ldi-card-caption {
+    margin: 0 4px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+/* Placeholder mock styling (swap for <img> exports) */
+.logo-design-identity .mock-webcare {
+    height: 100%;
+    padding: 20px;
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-design-identity .mock-webcare-bar {
+    text-align: center;
+    font-weight: 600;
+    color: #a3e635;
+}
+
+.logo-design-identity .mock-webcare-sub {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #cbd5e1;
+}
+
+.logo-design-identity .mock-favicons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #a3e635;
+}
+
+.logo-design-identity .mock-social-card {
+    height: 100%;
+    padding: 18px;
+    background: #0d0e11;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.logo-design-identity .mock-social-glow {
+    border-radius: 10px;
+    padding: 22px 14px;
+    text-align: right;
+    font-size: 0.65rem;
+    color: #fff;
+    background: linear-gradient(120deg, #090d16 25%, #1d4ed8 75%, #38bdf8 100%);
+}
+
+.logo-design-identity .mock-social-mark {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.logo-design-identity .mock-biz-card {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #d6d3d1 0%, #f5f5f4 55%, #a8a29e 100%);
+    color: #18181b;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+}
+
+@keyframes ldiSlide {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* Tablets & smaller laptops */
+@media (max-width: 1100px) {
+    .logo-design-identity .ldi-layout {
+        grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .logo-design-identity .marquee-viewport {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 110px, #000 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 110px, #000 100%);
+    }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .logo-design-identity {
+        padding: 52px 0 52px 20px;
+    }
+
+    .logo-design-identity .ldi-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .logo-design-identity .marquee-viewport {
+        padding-top: 8px;
+        padding-bottom: 18px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32px, #000 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 32px, #000 100%);
+    }
+
+    .logo-design-identity .ldi-card {
+        flex: 0 0 265px;
+    }
+}
+
+/* ==========================================================================
+   Logo Design Identity - Section  
+   ========================================================================== */
+
+/* ==========================================================================
+   Why Chppse Agency (Sticky Case-Study Stack)
+   ========================================================================== */
+.why-choose-agency {
+    --wca-bg: #6e2833;
+    --wca-bg-dark: #49161e;
+    --wca-bar: rgba(26, 12, 16, 0.72);
+    --wca-text: #f7f2ee;
+    --wca-muted: rgba(247, 242, 238, 0.84);
+    --wca-gap: 36px;
+
+    position: relative;
+    overflow: hidden;
+    color: var(--wca-text);
+    padding: clamp(72px, 9vw, 128px) 0;
+    background:
+        radial-gradient(circle at 22% 28%, rgba(255, 210, 216, 0.14), transparent 48%),
+        radial-gradient(circle at 80% 72%, rgba(20, 6, 9, 0.45), transparent 55%),
+        linear-gradient(145deg, #7a2d39 0%, var(--wca-bg) 52%, var(--wca-bg-dark) 100%);
+}
+
+/* Subtle halftone/grain overlay matching the reference texture */
+.why-choose-agency::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image: radial-gradient(rgba(255, 238, 240, 0.35) 1px, transparent 1px);
+    background-size: 6px 6px;
+}
+
+.why-choose-agency .wca-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.why-choose-agency .wca-header {
+    max-width: 820px;
+    margin: 0 auto clamp(44px, 5vw, 68px);
+    padding: 0 24px;
+    text-align: center;
+}
+
+.why-choose-agency .wca-kicker {
+    margin: 0 0 8px;
+    font-size: clamp(0.85rem, 1.4vw, 1.35rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--wca-text);
+}
+
+.why-choose-agency .wca-title {
+    margin: 0 0 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.2vw, 3.65rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--wca-text);
+}
+
+.why-choose-agency .wca-lead {
+    margin: 0 auto;
+    max-width: 62ch;
+    font-size: clamp(0.86rem, 1.05vw, 1rem);
+    line-height: 1.6;
+    color: var(--wca-muted);
+}
+
+.why-choose-agency .wca-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.why-choose-agency .wca-strip {
+    width: 100%;
+    overflow: hidden;
+    background: var(--wca-bar);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-mask-image: linear-gradient(90deg,
+            transparent 0%,
+            #000 6%,
+            #000 94%,
+            transparent 100%);
+    mask-image: linear-gradient(90deg,
+            transparent 0%,
+            #000 6%,
+            #000 94%,
+            transparent 100%);
+}
+
+.why-choose-agency .atrack {
+    display: flex;
+    width: max-content;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+.why-choose-agency .agroup {
+    display: flex;
+    align-items: center;
+    gap: var(--wca-gap);
+    padding: 12px var(--wca-gap) 12px 0;
+}
+
+/* Strip 1: Right -> Left */
+.why-choose-agency .wca-strip[data-direction="rtl"] .atrack {
+    animation: wcaSlideRtl 28s linear infinite;
+}
+
+/* Strip 2: Left -> Right */
+.why-choose-agency .wca-strip[data-direction="ltr"] .atrack {
+    animation: wcaSlideLtr 32s linear infinite;
+}
+
+.why-choose-agency .wca-strip:hover .atrack {
+    animation-play-state: paused;
+}
+
+.why-choose-agency .wca-pill {
+    flex: none;
+    font-size: clamp(0.82rem, 1.2vw, 1.05rem);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--wca-text);
+}
+
+@keyframes wcaSlideRtl {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes wcaSlideLtr {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .why-choose-agency {
+        --wca-gap: 24px;
+        padding: 60px 0;
+    }
+
+    .why-choose-agency .agroup {
+        padding: 10px var(--wca-gap) 10px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .why-choose-agency .atrack {
+        animation: none;
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Why Chppse Agency (Sticky Case-Study Stack)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Logo Design Branding (Sticky Case-Study Stack)
+   ========================================================================== */
+
+.logo-design-branding {
+    --ldb-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --ldb-brand-red: #6D2732;
+    --ldb-bg: #F1E8E0;
+    --ldb-ink: #000000;
+    --ldb-muted: #4F4843;
+    --ldb-stack-base-top: 90px;
+    --ldb-stack-step: 16px;
+    --ldb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    padding: clamp(56px, 6vw, 88px) 0 clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
+    background: var(--ldb-bg);
+    color: var(--ldb-ink);
+    overflow: visible;
+    /* Required for position: sticky */
+}
+
+.logo-design-branding__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--ldb-gutter);
+    box-sizing: border-box;
+}
+
+.logo-design-branding__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin-bottom: clamp(2rem, 2.5vw, 3.5rem);
+}
+
+.logo-design-branding__heading {
+    margin: 0;
+    font-size: clamp(2rem, 1.1rem + 2.8vw, 60px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ldb-ink);
+}
+
+.logo-design-branding__accent {
+    font-size: 1.15em;
+    line-height: 1;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--ldb-brand-red);
+}
+
+.logo-design-branding__lead {
+    max-width: 60em;
+    margin: clamp(0.85rem, 0.6rem + 0.8vw, 1.25rem) 0 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem);
+    line-height: 1.35;
+    color: var(--ldb-ink);
+}
+
+.logo-design-branding__cta {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    line-height: normal;
+    padding: clamp(0.7rem, 0.6rem + 0.4vw, 0.85rem) clamp(1.5rem, 0.9rem + 2vw, 2rem);
+    border: 1px solid var(--ldb-brand-red);
+    border-radius: 999px;
+    background: var(--ldb-brand-red);
+    color: #fff;
+    font-size: clamp(0.78rem, 0.72rem + 0.25vw, 1rem);
+    font-weight: 300;
+    text-decoration: none;
+    text-transform: capitalize;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.4s ease;
+}
+
+.logo-design-branding__cta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.logo-design-branding__cta:hover,
+.logo-design-branding__cta:focus-visible {
+    color: var(--ldb-brand-red);
+    outline: none;
+}
+
+.logo-design-branding__cta:hover::before,
+.logo-design-branding__cta:focus-visible::before {
+    left: 0;
+}
+
+/* ---------- Sticky Stack ---------- */
+.logo-design-branding__stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: visible;
+}
+
+.logo-design-branding__slide {
+    --ldb-slide-i: 0;
+    --ldb-slide-bg: var(--ldb-brand-red);
+    --ldb-slide-fg: #F1E8E0;
+    --ldb-slide-border: color-mix(in srgb, currentColor 24%, transparent);
+
+    position: sticky;
+    top: calc(var(--ldb-stack-base-top) + (var(--ldb-slide-i) * var(--ldb-stack-step)));
+    z-index: calc(1 + var(--ldb-slide-i));
+    width: 100%;
+    min-height: clamp(360px, 34vw, 540px);
+    display: flex;
+    align-items: center;
+    padding: clamp(2rem, 3vw, 3.5rem) 0;
+    background: var(--ldb-slide-bg);
+    color: var(--ldb-slide-fg);
+    border-radius: 18px;
+    border: 1px solid var(--ldb-slide-border);
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    transition: transform 0.35s var(--ldb-ease), box-shadow 0.35s var(--ldb-ease);
+}
+
+.logo-design-branding__slide--colorOne {
+    --ldb-slide-bg: #6D2732;
+    --ldb-slide-fg: #F1E8E0;
+}
+
+.logo-design-branding__slide--colorTwo {
+    --ldb-slide-bg: #D1C7BC;
+    --ldb-slide-fg: #322D2A;
+}
+
+.logo-design-branding__slide--colorThree {
+    --ldb-slide-bg: #AA9D8E;
+    --ldb-slide-fg: #1D1917;
+}
+
+.logo-design-branding__slide--colorFour {
+    --ldb-slide-bg: #322D2A;
+    --ldb-slide-fg: #F1E8E0;
+}
+
+.logo-design-branding__slide--colorFive {
+    --ldb-slide-bg: #D9D9D9;
+    --ldb-slide-fg: #000000;
+}
+
+.logo-design-branding__slide:hover {
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.22);
+}
+
+.logo-design-branding__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.08));
+}
+
+.logo-design-branding__slide .logo-design-branding__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.logo-design-branding__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+}
+
+.logo-design-branding__label {
+    display: block;
+    font-size: clamp(0.78rem, 0.72rem + 0.25vw, 0.9rem);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.82;
+    margin-bottom: 0.4rem;
+}
+
+.logo-design-branding__title {
+    margin: 0 0 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    font-size: clamp(2rem, 1.35rem + 2vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: currentColor;
+}
+
+.logo-design-branding__dl {
+    margin: 0;
+    display: grid;
+}
+
+.logo-design-branding__dl>div {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.logo-design-branding__dl>div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.logo-design-branding__dl dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.82;
+}
+
+.logo-design-branding__dl dd {
+    margin: 0.3rem 0 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.45;
+    opacity: 0.95;
+}
+
+.logo-design-branding__media {
+    margin: 0;
+    padding: 10px;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    overflow: hidden;
+}
+
+.logo-design-branding__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.65s var(--ldb-ease);
+}
+
+.logo-design-branding__slide:hover .logo-design-branding__img {
+    transform: scale(1.025);
+}
+
+/* ---------- Tablet & Mobile Responsiveness ---------- */
+@media (max-width: 991.98px) {
+    .logo-design-branding__header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .logo-design-branding__grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .logo-design-branding {
+        --ldb-stack-base-top: 72px;
+        --ldb-stack-step: 10px;
+    }
+
+    .logo-design-branding__slide {
+        min-height: 260px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .logo-design-branding__cta {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Logo Design Branding (Sticky Case-Study Stack)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Logo Design Services  
+   ========================================================================== */
+.logo-design-services {
+    --lds-gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+    --lds-brand-red: #6D2732;
+    --lds-bg: #F1E8E0;
+    --lds-bg-top: #FFFFFF;
+    --lds-bg-bottom: #F1E8E0;
+    --lds-split: 41%;
+    --lds-tile-bg: #E7DDD3;
+    --lds-ink: #322D2A;
+    --lds-muted: #212121;
+    --lds-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --lds-dots-bg: url("../images/logodesign/logo-design-services-dots.svg");
+    --lds-hover-bg:
+        linear-gradient(90deg, rgba(20, 4, 6, 0.78) 0%, rgba(20, 4, 6, 0.35) 48%, rgba(20, 4, 6, 0.86) 100%),
+        var(--lds-dots-bg) center / cover no-repeat;
+    background: linear-gradient(180deg,
+            var(--lds-bg-top) 0%,
+            var(--lds-bg-top) var(--lds-split),
+            var(--lds-bg-bottom) var(--lds-split),
+            var(--lds-bg-bottom) 100%);
+    color: var(--lds-ink);
+    padding: clamp(56px, 6vw, 88px) 0 clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
+}
+
+.logo-design-services__inner {
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--lds-gutter);
+    box-sizing: border-box;
+}
+
+.logo-design-services__header {
+    margin-bottom: clamp(1.75rem, 2.5vw, 2.5rem);
+}
+
+.logo-design-services__heading {
+    margin: 0 0 12px;
+    font-size: clamp(1.85rem, 1.3rem + 1.9vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--lds-ink);
+}
+
+.logo-design-services__accent {
+    font-style: italic;
+    font-size: 1.15em;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--lds-ink);
+}
+
+.logo-design-services__handle {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lds-brand-red);
+}
+
+.logo-design-services__lead {
+    margin: 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.5;
+    color: var(--lds-muted);
+}
+
+/* Bento Grid */
+.logo-design-services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(170px, auto);
+    gap: 12px;
+}
+
+.logo-design-services__item {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--lds-tile-bg);
+    color: var(--lds-ink);
+    overflow: hidden;
+    outline: none;
+    cursor: default;
+    transition: color 0.35s ease;
+}
+
+.logo-design-services__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--lds-hover-bg);
+    opacity: 0;
+    transform: scale(1.06);
+    clip-path: inset(48% 0 48% 0 round 16px);
+    transition: opacity 0.35s ease, transform 0.8s ease, clip-path 0.5s var(--lds-ease);
+}
+
+.logo-design-services__item:hover,
+.logo-design-services__item:focus-visible {
+    color: var(--lds-bg);
+}
+
+.logo-design-services__item:hover::before,
+.logo-design-services__item:focus-visible::before {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 16px);
+}
+
+.logo-design-services__item--featured::before {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 16px);
+}
+
+.logo-design-services__title {
+    margin: 0;
+    font-family: 'Playfair-MediumItalic', sans-serif;
+    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6875rem);
+    font-weight: 400;
+    line-height: 1.05;
+}
+
+.logo-design-services__desc {
+    font-family: 'Helventica-Regular', sans-serif;
+    margin: 0;
+    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
+    line-height: 1.4;
+    opacity: 0;
+    color: #fff;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.logo-design-services__item:hover .logo-design-services__desc,
+.logo-design-services__item:focus-visible .logo-design-services__desc {
+    opacity: 1;
+    transform: none;
+}
+
+/* Featured First & Last Tiles (Span 2 Columns) */
+.logo-design-services__item--featured {
+    grid-column: span 2;
+    color: var(--lds-bg);
+}
+
+.logo-design-services__item--featured::before {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 16px);
+}
+
+.logo-design-services__item--featured .logo-design-services__title {
+    font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.375rem);
+    font-family: 'Playfair-MediumItalic', sans-serif;
+}
+
+.logo-design-services__item--featured .logo-design-services__desc {
+    opacity: 1;
+    transform: none;
+    font-family: 'Helventica-Regular', sans-serif;
+    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
+    max-width: 340px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .logo-design-services {
+        --lds-split: 28%;
+    }
+
+    .logo-design-services__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .logo-design-services {
+        --lds-split: 18%;
+        padding: 56px 0;
+    }
+
+    .logo-design-services__heading {
+        font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.125rem);
+    }
+
+    .logo-design-services__list {
+        gap: 8px;
+        grid-auto-rows: minmax(104px, auto);
+    }
+
+    .logo-design-services__item {
+        padding: 14px;
+    }
+
+    .logo-design-services__title {
+        font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.375rem);
+    }
+
+    .logo-design-services__item--featured .logo-design-services__title {
+        font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.75rem);
+    }
+}
+
+
+/* ==========================================================================
+   Logo Design Services  
    ========================================================================== */
