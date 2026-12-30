@@ -3257,8 +3257,9 @@
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(170px, auto);
-    gap: 12px;
+    grid-auto-rows: minmax(190px, auto);
+    align-items: stretch;
+    gap: 10px;
 }
 
 .logo-design-services__item {
@@ -3269,7 +3270,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
-    padding: 18px;
+    padding: 20px;
     border-radius: 16px;
     background: var(--lds-tile-bg);
     color: var(--lds-ink);
@@ -3277,6 +3278,17 @@
     outline: none;
     cursor: default;
     transition: color 0.35s ease;
+}
+
+.logo-design-services__item:not(.logo-design-services__item--featured) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 0;
+    padding: 18px;
+    border-radius: 16px;
+    background: #e7ddd3;
 }
 
 .logo-design-services__item::before {
@@ -3292,18 +3304,14 @@
 }
 
 .logo-design-services__item:hover,
-.logo-design-services__item:focus-visible {
+.logo-design-services__item:focus-visible,
+.logo-design-services__item.is-open {
     color: var(--lds-bg);
 }
 
 .logo-design-services__item:hover::before,
-.logo-design-services__item:focus-visible::before {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 0 0 0 round 16px);
-}
-
-.logo-design-services__item--featured::before {
+.logo-design-services__item:focus-visible::before,
+.logo-design-services__item.is-open::before {
     opacity: 1;
     transform: none;
     clip-path: inset(0 0 0 0 round 16px);
@@ -3312,7 +3320,7 @@
 .logo-design-services__title {
     margin: 0;
     font-family: 'Playfair-MediumItalic', sans-serif;
-    font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6875rem);
+    font-size: clamp(1.55rem, 1rem + 0.9vw, 1.6875rem);
     font-weight: 400;
     line-height: 1.05;
 }
@@ -3321,23 +3329,80 @@
     font-family: 'Helventica-Regular', sans-serif;
     margin: 0;
     font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
-    line-height: 1.4;
-    opacity: 0;
+    line-height: 1.3;
     color: #fff;
+    opacity: 0;
     transform: translateY(8px);
     transition: opacity 0.35s ease, transform 0.45s ease;
 }
 
-.logo-design-services__item:hover .logo-design-services__desc,
-.logo-design-services__item:focus-visible .logo-design-services__desc {
+/* Zero space when collapsed; expands row height cleanly on click/hover */
+.logo-design-services__item:not(.logo-design-services__item--featured) .logo-design-services__desc {
+    display: none;
+    margin-top: 0;
+}
+
+.logo-design-services__item:not(.logo-design-services__item--featured):hover .logo-design-services__desc,
+.logo-design-services__item:not(.logo-design-services__item--featured):focus-visible .logo-design-services__desc,
+.logo-design-services__item:not(.logo-design-services__item--featured).is-open .logo-design-services__desc {
+    display: block;
+    margin-top: auto;
     opacity: 1;
     transform: none;
 }
 
-/* Featured First & Last Tiles (Span 2 Columns) */
+@supports (transition-behavior: allow-discrete) {
+    .logo-design-services__item:not(.logo-design-services__item--featured) .logo-design-services__desc {
+        transition:
+            opacity 0.35s ease,
+            transform 0.45s ease,
+            display 0.45s ease allow-discrete;
+    }
+
+    .logo-design-services__item:not(.logo-design-services__item--featured):hover .logo-design-services__desc,
+    .logo-design-services__item:not(.logo-design-services__item--featured):focus-visible .logo-design-services__desc,
+    .logo-design-services__item:not(.logo-design-services__item--featured).is-open .logo-design-services__desc {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+
+        @starting-style {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}
+
+@supports not (transition-behavior: allow-discrete) {
+
+    .logo-design-services__item:not(.logo-design-services__item--featured):hover .logo-design-services__desc,
+    .logo-design-services__item:not(.logo-design-services__item--featured):focus-visible .logo-design-services__desc,
+    .logo-design-services__item:not(.logo-design-services__item--featured).is-open .logo-design-services__desc {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: ldsDescUp 0.42s var(--lds-ease) both;
+    }
+}
+
+@keyframes ldsDescUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Featured First & Last Tiles (Span 2 Columns — Untouched) */
 .logo-design-services__item--featured {
     grid-column: span 2;
+    justify-content: space-between;
     color: var(--lds-bg);
+    cursor: default;
 }
 
 .logo-design-services__item--featured::before {
@@ -3352,10 +3417,11 @@
 }
 
 .logo-design-services__item--featured .logo-design-services__desc {
+    display: block;
     opacity: 1;
     transform: none;
     font-family: 'Helventica-Regular', sans-serif;
-    font-size: clamp(0.95rem, 0.85rem + 0.3vw, 1.0625rem);
+    font-size: clamp(0.85rem, 0.85rem + 0.3vw, 1.0625rem);
     max-width: 340px;
 }
 
@@ -3367,6 +3433,15 @@
 
     .logo-design-services__list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(155px, auto);
+    }
+
+    .logo-design-services__item--featured .logo-design-services__desc {
+        font-size: 15px;
+    }
+
+    .logo-design-services__desc {
+        font-size: 14px;
     }
 }
 
@@ -3381,23 +3456,41 @@
     }
 
     .logo-design-services__list {
-        gap: 8px;
-        grid-auto-rows: minmax(104px, auto);
+        gap: 10px;
+        grid-auto-rows: minmax(105px, auto);
     }
 
-    .logo-design-services__item {
-        padding: 14px;
+    .logo-design-services__item:not(.logo-design-services__item--featured) {
+        padding: 14px 16px;
+    }
+
+    .logo-design-services__item:not(.logo-design-services__item--featured).is-open .logo-design-services__desc,
+    .logo-design-services__item:not(.logo-design-services__item--featured):focus-visible .logo-design-services__desc {
+        margin-top: 8px;
+    }
+
+    .logo-design-services__item--featured {
+        padding: 20px;
     }
 
     .logo-design-services__title {
-        font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.375rem);
+        font-size: clamp(1.225rem, 0.95rem + 0.8vw, 1.375rem);
     }
 
     .logo-design-services__item--featured .logo-design-services__title {
-        font-size: clamp(1.45rem, 1.15rem + 1.2vw, 1.75rem);
+        font-size: clamp(1.60rem, 1.15rem + 1.2vw, 1.75rem);
     }
 }
 
+@media (max-width: 500px) {
+    .logo-design-services__item--featured .logo-design-services__desc {
+        font-size: 13px;
+    }
+
+    .logo-design-services__desc {
+        font-size: 12px;
+    }
+}
 
 /* ==========================================================================
    Logo Design Services  
