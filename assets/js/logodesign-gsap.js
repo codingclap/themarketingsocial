@@ -310,15 +310,29 @@ jQuery(function ($) {
     if (!$section.length) return;
 
     const $panels = $section.find('.logo-portfolio__panel');
+    const $deck = $section.find('.logo-portfolio__deck');
     const $prevBtn = $section.find('.logo-portfolio__arrow--prev');
     const $nextBtn = $section.find('.logo-portfolio__arrow--next');
     const total = $panels.length;
     const DECK_MS = 4500;
+    const MOBILE_MQ = window.matchMedia('(max-width: 991.98px)');
 
     let activeIndex = 0;
     let switchTimer = null;
     let autoTimer = null;
     let inView = !('IntersectionObserver' in window);
+
+    function syncMobileDeckHeight() {
+        if (!MOBILE_MQ.matches) {
+            $deck.css('min-height', '');
+            return;
+        }
+        // Reserve space so expanding/collapsing a panel doesn't push the page down
+        const currentH = $deck.outerHeight();
+        if (currentH) {
+            $deck.css('min-height', currentH + 'px');
+        }
+    }
 
     function restartProgress($panel) {
         const $bar = $panel.find('.logo-portfolio__progress > span');
@@ -342,7 +356,9 @@ jQuery(function ($) {
         const normalized = ((nextIndex % total) + total) % total;
         const $prev = $panels.eq(activeIndex);
         const $next = $panels.eq(normalized);
+        const prevScrollY = MOBILE_MQ.matches ? window.scrollY : null;
 
+        syncMobileDeckHeight();
         activeIndex = normalized;
 
         $panels
@@ -362,11 +378,13 @@ jQuery(function ($) {
             switchTimer = setTimeout(() => {
                 $next.removeClass('is-switching');
             }, 220);
+        }
 
-            // Never move the page during autoplay
-            if (byUser && window.innerWidth < 992) {
-                $next[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+        // Preserve scroll position on mobile unless the user explicitly clicked a panel
+        if (prevScrollY !== null && !byUser) {
+            requestAnimationFrame(() => {
+                window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+            });
         }
 
         scheduleAuto();
@@ -383,7 +401,10 @@ jQuery(function ($) {
         } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
             e.preventDefault();
             activatePanel(activeIndex + (e.key === 'ArrowRight' ? 1 : -1), true, true);
-            $panels.eq(activeIndex).trigger('focus');
+            const el = $panels.eq(activeIndex)[0];
+            if (el && typeof el.focus === 'function') {
+                el.focus({ preventScroll: true });
+            }
         }
     });
 
@@ -396,6 +417,12 @@ jQuery(function ($) {
     });
 
     activatePanel(0, false);
+
+    $(window).on('resize orientationchange', function () {
+        if (!MOBILE_MQ.matches) {
+            $deck.css('min-height', '');
+        }
+    });
 
     // Autoplay only while the slider is on screen
     if ('IntersectionObserver' in window) {
